@@ -2,6 +2,11 @@
 
 Only verified, reusable product changes belong here. Repository changes do not imply installation or activation in an owner's existing OS.
 
+## 2026-12-07
+
+- Add five starter playbooks that route work by the result the owner needs. Both language guides link to the catalog, and a template helps owners document procedures they repeat.
+- Include the catalog in every generated workspace, including builds with no optional areas.
+
 ## Guided setup
 
 - Propose a starting OS and ask about areas, existing folders, access and the first task. Deploy selected starter areas with owner-chosen labels and leave a personalized guide in the OS.

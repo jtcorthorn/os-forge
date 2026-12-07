@@ -4,6 +4,7 @@ Personal workspace. Intake records current source locations and coverage; names 
 | Need | Read |
 |---|---|
 | Start on your station | [EMPIEZA_AQUI.md](EMPIEZA_AQUI.md) |
+| Choose a procedure by the result you need | [Playbooks](00_System/Playbooks/MAPA.md) |
 | Existing material and coverage | [Intake](00_System/Intake/MAPA.md) |
 | Identity, priorities and unanswered setup | [Profile](00_System/Identity/PROFILE.md) |
 | Agents, methods, design and continuity | [System](00_System/MAPA.md) |

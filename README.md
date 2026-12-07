@@ -1,6 +1,6 @@
 # OS Forge
 
-Build and run a personal operating system around the way you work. OS Forge proposes a structure inspired by my own JT OS, then adapts it to your files, projects, businesses and routines. It includes playbooks for maintaining the OS and assigning work to AI assistants as it grows.
+Build a personal operating system around your work. OS Forge adapts to the files, projects and routines you already have. Each new workspace includes a small set of playbooks for doing work and picking it up later.
 
 Built on Jake Van Clief’s [ICM Architect](https://github.com/RinDig/icm-architect). OS Forge includes the [method](assets/blueprint/00_System/Skills/icm-architect/SKILL.md) and its [MIT license](assets/blueprint/00_System/Skills/icm-architect/LICENSE).
 
@@ -17,6 +17,7 @@ Use an assistant that can read the full repo and write to your chosen folder. If
 ## What you get
 
 - A map of your own areas and an `EMPIEZA_AQUI.md` guide in your language.
+- [Five starter playbooks](assets/blueprint/00_System/Playbooks/MAPA.md) to organize material, answer a question with sources, make a decision, resume work and maintain the OS. Use the [template](assets/blueprint/_templates/playbook/PLAYBOOK.md) to add a procedure you use regularly.
 - Source-linked knowledge and a route for bringing in new material. Originals stay where they are unless you ask Forge to reorganize them.
 - The [maintenance playbook](assets/blueprint/00_System/Skills/os-maintenance/SKILL.md) to check routes, handoffs and recovery.
 - The [Agent Fleet playbook](assets/blueprint/00_System/Skills/agent-fleet/SKILL.md) to use a general assistant and add dedicated roles when the work calls for them.
@@ -25,7 +26,7 @@ Use an assistant that can read the full repo and write to your chosen folder. If
 
 > Usa OS Forge desde https://github.com/jtcorthorn/os-forge para ayudarme a construir mi propio OS. Muéstrame primero la estructura que propones y hazme las preguntas necesarias para adaptarla. Al terminar, déjame una guía breve para usar y mantener mi OS.
 
-Abre una carpeta privada en un asistente con acceso a archivos. Dile qué áreas te sirven, qué carpetas ya funcionan, qué vas a compartir y cuál es tu primera tarea. Forge te deja un mapa, una guía de uso y los playbooks para mantener el OS y distribuir responsabilidades. Empieza con los archivos que necesitas para esa tarea.
+Abre una carpeta privada en un asistente con acceso a archivos. Dile qué áreas te sirven, qué carpetas ya funcionan, qué vas a compartir y cuál es tu primera tarea. Empieza con los archivos que necesitas para esa tarea. Tu guía enlaza el [catálogo de playbooks](assets/blueprint/00_System/Playbooks/MAPA.md) para elegir un procedimiento según el resultado que buscas.
 
 ## Verify the repository
 

@@ -1,0 +1,15 @@
+# Maintain or recover the OS
+
+**Use when** a route fails, a routine produces the wrong result, or an update needs a recovery path.
+
+**Requires** the affected entry point, the expected result and the current source or generator. The maintainer works within the approved scope. The accountable owner authorizes changes to policy, permissions or external operation.
+
+1. Reproduce the symptom from the entry people use. Set a check that would show the problem is fixed.
+2. Find the owning source and the affected consumers. Follow the [maintenance method](../Skills/os-maintenance/SKILL.md) and [workshop contract](../Workshop/CONTEXT.md). Preserve the prior version and apply the smallest reversible correction to the owning source. Regenerate derived material with its existing tool where applicable.
+3. Walk the original route again. For a consequential change, rehearse restoring the prior version in a separate copy. Record any part you could only check locally.
+
+**Save** the correction and its verification in the owning area's history. Link the recovery copy or instructions and name unresolved access or runtime checks.
+
+**Check** that the normal user entry leads to the correct result and that recovery is possible for the scope changed.
+
+**Example** A project map points to a superseded checklist. Update the route to the current checklist, keep the older version in history and verify that a fresh walk reaches the current source.

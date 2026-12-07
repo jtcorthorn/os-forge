@@ -21,7 +21,7 @@ Use answers already provided and ask only for decisions still needed. Confirm th
 
 ## Compose the methods
 
-This skill orchestrates the workflow. Load each applicable method directly in the assistant doing the work.
+Start new work from the requested result and the owning area. Use the recipient's [playbook catalog](assets/blueprint/00_System/Playbooks/MAPA.md) to choose the first procedure, then load its applicable method in the assistant doing the work. Continue existing cases from their recorded route, answer simple lookups from the applicable source and use the owning area's contract when no playbook fits.
 
 - **ICM Architect** is the structural foundation. Read the [bundled skill](assets/blueprint/00_System/Skills/icm-architect/SKILL.md), then its relevant form and migration references. Its MIT license travels with it. If the host already provides another version, choose and record one authority rather than silently mixing versions.
 - **Agent Fleet** defines task routing and ownership. Read [the portable fleet method](assets/blueprint/00_System/Skills/agent-fleet/SKILL.md) to choose shared methods, optional specialist consultation or dedicated agents. One general assistant is the default.
@@ -40,7 +40,7 @@ Read [build](references/build.md) for the end-to-end workflow; [organization](re
 
 ## First useful implementation
 
-For a new owner without a broader approved scope, start with one useful task and only its necessary sources. Keep originals in place. Use the current assistant and the relevant shared skill. Generate the neutral scaffold, then finish one useful task before expanding the inventory, connecting accounts or provisioning dedicated agents. Adapt to the owner's existing commitments when a broader build or reorganization was explicitly requested.
+For a new owner without a broader approved scope, start with one useful task and only its necessary sources. Keep originals in place. Use the current assistant with the matching playbook and shared skill when applicable. Generate the neutral scaffold, then finish one useful task before expanding the inventory, connecting accounts or provisioning dedicated agents. Adapt to the owner's existing commitments when a broader build or reorganization was explicitly requested.
 
 Confirm actual read/write capability before promising construction. A chat-only surface can prepare a proposal or files for download, but cannot certify a local deployment. Keep each recipient's root and accounts separate, including within a family; sharing the neutral method grants no access to another person's records.
 
@@ -64,7 +64,7 @@ See [runtime requirements](references/runtime.md). Use deterministic helpers for
 
 ## Accept and deliver
 
-Deliver `EMPIEZA_AQUI.md` as the owner's short operating guide. Add their actual areas, where to put new material, how to resume their first project and what to ask the assistant to run the maintenance and Agent Fleet playbooks. Link working paths in the recipient OS. Include a knowledge entry, an assistant and capability entry, reproducible local search and concise coverage. Link claims to the dated original and its exact locator. Keep proposals, unsigned drafts, historical reports, stored calculations and current confirmed facts distinct.
+Deliver `EMPIEZA_AQUI.md` as the owner's short operating guide. Add their actual areas, where to put new material, how to choose a playbook, how to resume their first task and how to use the maintenance and Agent Fleet methods. Link working paths in the recipient OS. Include a knowledge entry, an assistant and capability entry, reproducible local search and concise coverage. Link claims to the dated original and its exact locator. Keep proposals, unsigned drafts, historical reports, stored calculations and current confirmed facts distinct.
 
 Require original-byte verification for supplied originals, active navigation and one useful task walk. With no supplied files, record that coverage explicitly and complete an owner-chosen task without inventing personal facts. A new session should find the saved result through the entry and domain map, without a hint containing its exact path; if no new session is available, record continuation as unverified. Reopen only for a changed requirement or material new evidence. Do not hold a useful first implementation for historical cleanup or optional fleet expansion. Probe direct skill selection, context boundaries and any specialist handoff the owner needs. Record warm smoke checks, fresh-session behavior and real task results separately.
 
