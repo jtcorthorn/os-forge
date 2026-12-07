@@ -3,6 +3,7 @@
 |---|---|
 | Owner and preferences | [Identity](Identity/PROFILE.md) |
 | Existing-source orientation | [Intake](Intake/MAPA.md) |
+| Choose a procedure by the result you need | [Playbooks](Playbooks/MAPA.md) |
 | Roles and coordination | [Agents](Agents/MAPA.md) |
 | Portable methods | [Skills](Skills/MAPA.md) |
 | Extract source text locally | [Tools](Tools/CONTEXT.md) |

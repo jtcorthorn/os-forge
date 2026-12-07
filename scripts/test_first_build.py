@@ -3,6 +3,7 @@ import hashlib
 import importlib.util
 import tempfile
 import unittest
+from itertools import product
 from pathlib import Path
 
 spec = importlib.util.spec_from_file_location('first_build_forge', Path(__file__).with_name('forge.py'))
@@ -12,11 +13,13 @@ spec.loader.exec_module(forge)
 
 class FirstBuildTests(unittest.TestCase):
     def test_shipped_blueprint_deploys_without_sources_or_connectors(self):
-        for language in ('es', 'en'):
-            with self.subTest(language=language), tempfile.TemporaryDirectory(prefix='forge-first-') as folder:
+        area_configs = {'all': {}, 'selected': {'domains': {'30_Projects': 'Studio'}}, 'core': {'domains': {}}}
+        for language, (areas, area_config) in product(('es', 'en'), area_configs.items()):
+            with self.subTest(language=language, areas=areas), tempfile.TemporaryDirectory(prefix='forge-first-') as folder:
                 root = Path(folder).resolve()
                 self.assertTrue(root.is_relative_to(Path(tempfile.gettempdir()).resolve()))
-                config = {'owner': 'Example Owner', 'entry_language': language, 'external_intake': False}
+                config = {'owner': 'Example Owner', 'entry_language': language,
+                          'external_intake': False, **area_config}
                 preview = forge.deploy(config, root)
                 self.assertFalse(preview['applied'])
                 self.assertEqual(list(root.iterdir()), [])
@@ -28,6 +31,17 @@ class FirstBuildTests(unittest.TestCase):
                 self.assertIn('00_System/Skills/MAPA.md', entry)
                 self.assertIn('00_System/Skills/os-maintenance/SKILL.md', entry)
                 self.assertIn('00_System/Skills/agent-fleet/SKILL.md', entry)
+                self.assertIn('](00_System/Playbooks/MAPA.md)', entry)
+                for name in ('AGENTS.md', 'MAPA.md'):
+                    self.assertIn('](00_System/Playbooks/MAPA.md)', (root / name).read_text(encoding='utf-8'))
+                system_map = (root / '00_System/MAPA.md').read_text(encoding='utf-8')
+                self.assertIn('](Playbooks/MAPA.md)', system_map)
+                catalog = (root / '00_System/Playbooks/MAPA.md').read_text(encoding='utf-8')
+                for name in ('CONTEXT', 'INTAKE', 'RESEARCH', 'DECIDE', 'CONTINUE', 'MAINTAIN'):
+                    self.assertIn(f']({name}.md)', catalog)
+                self.assertTrue((root / '_templates/playbook/PLAYBOOK.md').is_file())
+                self.assertEqual((root / '30_Projects').is_dir(), areas in ('all', 'selected'))
+                self.assertEqual((root / '60_Travel').is_dir(), areas == 'all')
                 fleet = (root / '00_System/Agents/FLEET.md').read_text(encoding='utf-8')
                 role_rows = [line for line in fleet.splitlines() if '(operators/' in line]
                 self.assertEqual(len(role_rows), 1)
@@ -52,14 +66,19 @@ class FirstBuildTests(unittest.TestCase):
             result.write_text('# First result\n\nSource: [plan](../Sources/plan.txt).\n', encoding='utf-8')
             domain = root / '30_Projects' / 'MAPA.md'
             domain.write_text(domain.read_text(encoding='utf-8') + '\n[First result](first-result.md)\n', encoding='utf-8')
-            saved_result, saved_map = result.read_bytes(), domain.read_bytes()
-            self.assertTrue(forge.deploy(config, root, apply=True)['applied'])
+            catalog = root / '00_System/Playbooks/MAPA.md'
+            catalog.write_text(catalog.read_text(encoding='utf-8') + '\nUse the project map for local decisions.\n',
+                               encoding='utf-8')
+            saved_result, saved_map, saved_catalog = result.read_bytes(), domain.read_bytes(), catalog.read_bytes()
+            self.assertTrue(forge.deploy(config, root, apply=True)['no_op'])
             self.assertEqual(result.read_bytes(), saved_result)
             self.assertEqual(domain.read_bytes(), saved_map)
+            self.assertEqual(catalog.read_bytes(), saved_catalog)
             self.assertEqual(hashlib.sha256(source.read_bytes()).hexdigest(), original_hash)
             verified = forge.verify(root)
             self.assertTrue(verified['pass'], verified)
             self.assertIn('30_Projects/MAPA.md', verified['locally_modified'])
+            self.assertIn('00_System/Playbooks/MAPA.md', verified['locally_modified'])
 
     def test_selected_domains_keep_matching_routes_and_a_personalized_entry(self):
         with tempfile.TemporaryDirectory(prefix='forge-first-') as folder:

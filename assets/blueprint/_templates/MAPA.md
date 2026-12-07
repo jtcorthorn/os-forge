@@ -8,6 +8,7 @@ Copy only what the current work needs, then fill its contract and repair relativ
 - [Decision or lesson](<memory/RECORD.md>)
 - [Knowledge](<knowledge/NOTE.md>)
 - [Checkpoint](<checkpoint/CHECKPOINT.md>)
+- [Playbook](playbook/PLAYBOOK.md)
 - [Automation](<automation/AUTOMATION.md>)
 - [Meeting](<meeting/MEETING.md>)
 - [Brand](<brand/BRAND.md>)
