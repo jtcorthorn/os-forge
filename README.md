@@ -1,8 +1,18 @@
 # OS Forge
 
-Build a personal operating system around your work. OS Forge adapts to the files, projects and routines you already have. Each new workspace includes a small set of playbooks for doing work and picking it up later.
+Pick up a project in a fresh chat. Find the decision that still applies, open its source and see what needs doing next. OS Forge builds a personal workspace in ordinary folders and Markdown files, alongside the work you already have.
 
-Built on Jake Van Clief’s [ICM Architect](https://github.com/RinDig/icm-architect). OS Forge includes the [method](assets/blueprint/00_System/Skills/icm-architect/SKILL.md) and its [MIT license](assets/blueprint/00_System/Skills/icm-architect/LICENSE).
+OS Forge builds on Jake Van Clief’s [ICM Architect](https://github.com/RinDig/icm-architect) and the [Interpretable Context Methodology](https://arxiv.org/abs/2603.16021) by Jake Van Clief and David McDermott. It includes the [skill](assets/blueprint/00_System/Skills/icm-architect/SKILL.md) with its [MIT license](assets/blueprint/00_System/Skills/icm-architect/LICENSE). Forge adds a generator, editable playbooks, updates that protect local edits and checks you can run on the result.
+
+## Try a meeting that moved
+
+The meeting moved from 14 May to 16 May. Both briefs still open. Which one will the next person find? From a [complete copy of this repository](https://github.com/jtcorthorn/os-forge/archive/refs/heads/main.zip), run this with Python 3.10 or later. The example uses temporary files and needs no account.
+
+```text
+python scripts/check_handoff.py --demo
+```
+
+Both maps pass the link check. The old brief gives `different`. After the map is corrected, the receiver's copy gives `match`. [Try it on your own work and measure the result](references/field-notes.md).
 
 ## Start here
 
@@ -23,6 +33,8 @@ Use an assistant that can read the full repo and write to your chosen folder. If
 - The [Agent Fleet playbook](assets/blueprint/00_System/Skills/agent-fleet/SKILL.md) to use a general assistant and add dedicated roles when the work calls for them.
 
 ## Guía breve en español
+
+La reunión cambió del 14 al 16 de mayo. Las dos fichas siguen disponibles. [Descarga el repositorio](https://github.com/jtcorthorn/os-forge/archive/refs/heads/main.zip), descomprímelo y ejecuta `python scripts/check_handoff.py --demo` desde esa carpeta. Verás qué fecha encuentra quien retoma el trabajo antes y después de corregir el mapa. El ejemplo usa archivos ficticios.
 
 > Usa OS Forge desde https://github.com/jtcorthorn/os-forge para ayudarme a construir mi propio OS. Muéstrame primero la estructura que propones y hazme las preguntas necesarias para adaptarla. Al terminar, déjame una guía breve para usar y mantener mi OS.
 

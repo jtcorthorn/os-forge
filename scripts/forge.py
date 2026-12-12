@@ -10,7 +10,7 @@ from pathlib import Path
 from urllib.parse import unquote
 
 FACTORY = Path(__file__).resolve().parents[1]
-VERSION = '1.0.0'
+VERSION = '1.1.0+20261212'
 STARTER_DOMAINS = ('10_Finances', '20_Ventures', '30_Projects', '40_Health',
                    '50_Learning', '60_Travel', '70_Records', '80_Library', '90_Archive')
 DOMAIN_LINK = re.compile(r'\[([^\]]+)\]\((\d{2}_[A-Za-z]+)/MAPA\.md\)')
@@ -43,6 +43,9 @@ def render_domain_routes(text, domains):
 
 def render(config):
     blueprint = blueprint_root()
+    if not (blueprint / 'MAPA.md').is_file():
+        raise ValueError('Missing assets/blueprint/MAPA.md. Open the complete OS Forge package '
+                         'with scripts and assets together before deploying.')
     domains = config.get('domains')
     if domains is not None:
         if not isinstance(domains, dict) or set(domains) - set(STARTER_DOMAINS):
@@ -225,11 +228,14 @@ def verify(target):
                 external.append({'file':p.relative_to(target).as_posix(),'link':link})
             if not destination.exists():
                 broken.append({'file':p.relative_to(target).as_posix(),'link':link})
+    has_map = 'MAPA.md' in manifest['files']
     return {'target':str(target),'managed_files':len(manifest['files']), 'markdown_checked':len(docs),
+            'deployed_version':manifest.get('version'), 'checker_version':VERSION,
+            'root_map_managed':has_map, 'source_currency':'not verified',
             'missing_managed':missing,'locally_modified':modified,'broken_links':broken,
             'outside_root_links':external,'unresolved_tokens':unresolved,'maps_over_60_lines':long_maps,
             'runtime_adoption':'not verified','cloud_permissions':'not verified',
-            'pass':bool(manifest['files']) and not (missing or broken or unresolved or external or long_maps)}
+            'pass':has_map and not (missing or broken or unresolved or external or long_maps)}
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -241,7 +247,10 @@ def main():
     v = sub.add_parser('verify')
     v.add_argument('--target',type=Path,required=True)
     args = parser.parse_args()
-    result = deploy(read_json(args.config,{}),args.target,args.apply) if args.command=='deploy' else verify(args.target)
+    try:
+        result = deploy(read_json(args.config,{}),args.target,args.apply) if args.command=='deploy' else verify(args.target)
+    except ValueError as error:
+        parser.error(str(error))
     print(json.dumps(result,ensure_ascii=False,indent=2))
     if result.get('conflicts') or result.get('pass') is False:
         raise SystemExit(2)

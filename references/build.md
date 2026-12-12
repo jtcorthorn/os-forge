@@ -1,5 +1,9 @@
 # Build or continue an OS
 
+Use the complete package. Keep `scripts/` and `assets/` together. A standalone copy of `forge.py` lacks the workspace templates. If verification reports `root_map_managed: false`, preserve the existing folder, preview a complete build in a separate location and reconcile the owner's files before applying anything.
+
+The dated build identifier `1.1.0+20261212` distinguishes this development snapshot from the v1.1.0 release. Verification reads `deployed_version` from the workspace manifest and reports `checker_version` separately. Earlier builds reused the label `1.0.0`. Use the recorded file hashes to identify their contents. Running a check leaves the installed version unchanged.
+
 1. Resolve the owner's root, read its maps and contracts and use the setup questions in [SKILL.md](../SKILL.md). Present the starting structure and ask only about open choices. Preserve working folders, owner-authored instructions, generators and business boundaries. Check actual read/write access. Agree on one useful first result and the minimum sources needed. A family relationship does not grant access to another recipient's root or account.
 2. Inventory explicit source paths before adding generated material:
 
@@ -31,6 +35,6 @@ The recipient must be outside this skill and its ancestors. Private data never e
 python <skill>/scripts/forge.py verify --target <root>
 ```
 
-This checks managed files and local Markdown links in the standard areas. Walk the new routes in custom or unmanaged areas using the [maintenance playbook](../assets/blueprint/00_System/Skills/os-maintenance/SKILL.md). Check original hashes, Office dependencies, effective access and accuracy where the task calls for them. Retain historical snapshots in root `_archive/`.
+This checks managed files and local Markdown links in the standard areas. An older file may still open. Run a [receiving-side check](field-notes.md) against the reviewed version for an exact copy. For a summary, compare the answer and open questions against the governing source. Walk routes in custom or unmanaged areas using the [maintenance playbook](../assets/blueprint/00_System/Skills/os-maintenance/SKILL.md). Check original hashes, Office dependencies, effective access and accuracy where the task calls for them. Retain historical snapshots in root `_archive/`.
 
 10. Walk from the entry through the applicable playbook and owning contract to the actual source and a useful answer or editable artifact. Compare one consequential synthesis with original content, verify original bytes, and exercise direct skill routing and any applicable handoff. Deliver the entry guide, knowledge and assistant routes, coverage and station requirements. Append owning history. For continuation, ask a fresh session to find the saved result from the root entry and domain map without giving its file path. Record missing runtime access as unverified rather than simulating a pass. Stop when the agreed acceptance passes; optional cleanup and dormant roles do not block use. Reopen for material new evidence or changed requirements.

@@ -2,6 +2,13 @@
 
 Only verified, reusable product changes belong here. Repository changes do not imply installation or activation in an owner's existing OS.
 
+## 2026-12-12
+
+- Try a meeting-date correction in a temporary workspace. Both links open, but only one brief matches the approved copy. The [handoff example](references/field-notes.md) also covers checking a real delivery and measuring effort.
+- Stop a standalone generator before it writes an incomplete workspace when its blueprint map is missing. Flag older manifests that lack a managed root map.
+- Report the recorded workspace build and the version of the checker separately. New deployments use the dated build identifier `1.1.0+20261212`.
+- Check a recurring report at the receiving end and distinguish a one-time test from a regular run.
+
 ## 2026-12-07
 
 - Add five starter playbooks that route work by the result the owner needs. Both language guides link to the catalog, and a template helps owners document procedures they repeat.
