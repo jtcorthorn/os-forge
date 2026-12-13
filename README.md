@@ -1,70 +1,57 @@
 # OS Forge
 
-Give a teammate one place to start. Can they find the approved decision, open its source and tell you what still needs doing?
+**Build your own personal operating system with AI.**
 
-OS Forge builds a workspace from ordinary folders and Markdown files. You get a project map, editable procedures and a starting guide in your language. Keep the workspace under your control and use it with an assistant that can read and write there.
+OS Forge helps you turn your existing files, projects and knowledge into a personal workspace that you and your AI assistant can use, maintain and build on over time. Everything lives in ordinary folders and Markdown files, under your control.
 
-## See what a handoff looks like
-
-[Try the interactive demo in Spanish](https://jtcorthorn.github.io/os-forge/)
-
-The organizer moved a meeting to **16 May**. The room is still undecided. Your project page still links to the original brief for **14 May**. Both files open.
-
-| What your teammate opens | Date they see | What they still need to do |
-| --- | --- | --- |
-| Original link | 14 May | Find the approved change before confirming the date |
-| Corrected link | 16 May | Confirm the room |
-
-Keep the old brief for history. Point the project page to the approved one. Now ask a teammate to start from that page and explain the next step without your help.
-
-[Open the interactive example in Spanish on GitHub](references/relevo.html) and select **Download raw file**. Open the saved HTML file in a browser. It uses fictional examples and works offline. [Read the field guide in English](references/field-notes.md).
-
-## Start here
-
-Give your assistant the link to this repo and copy this request:
-
-> Use OS Forge from https://github.com/jtcorthorn/os-forge to help me build my own OS. Show me the structure you propose and ask the questions needed to adapt it. At the end, leave me a short guide to using and maintaining my OS.
-
-The assistant starts by proposing areas such as projects, businesses, travel and a library. Tell it what to keep, add or rename, what already works, who can access each area and the first task you want to do. Your OS lives in a separate folder under your control.
-
-Use an assistant that can read the full repo and write to your chosen folder. If your assistant cannot read the repository from the link, clone it and point the assistant at its [SKILL.md](SKILL.md). For Codex skill discovery, place the complete folder under `~/.agents/skills/os-forge` or a project’s `.agents/skills/os-forge`. The core scripts use Python 3.10+. [Runtime requirements](references/runtime.md)
+OS Forge is a skill you give to an AI assistant with file access. You install the skill once and build your own workspace in a separate folder. You can open that folder in any text editor, or pick up your work with another assistant that can read it.
 
 ## What you get
 
-- A map of your own areas and an `EMPIEZA_AQUI.md` guide in your language.
-- [Five starter playbooks](assets/blueprint/00_System/Playbooks/MAPA.md) to organize material, answer a question with sources, make a decision, resume work and maintain the OS. Use the [template](assets/blueprint/_templates/playbook/PLAYBOOK.md) to add a procedure you use regularly.
-- Source-linked knowledge and a route for bringing in new material. Originals stay where they are unless you ask Forge to reorganize them.
-- The [maintenance playbook](assets/blueprint/00_System/Skills/os-maintenance/SKILL.md) to check routes, handoffs and recovery.
-- The [Agent Fleet playbook](assets/blueprint/00_System/Skills/agent-fleet/SKILL.md) to use a general assistant and add dedicated roles when the work calls for them.
+- **A workspace that fits your life.** Choose areas such as Projects, Travel or Library. A [map](assets/blueprint/MAPA.md) connects them, and a short [start guide](assets/entries/en.md) explains how to use your setup.
+- **Memory you can inspect.** Save decisions, open questions and next steps as notes. Link each important claim back to the document and passage it came from. The included tools can inventory files, extract text, search it and check that your originals are intact.
+- **[Five editable playbooks](assets/blueprint/00_System/Playbooks/MAPA.md).** Organize new material, answer a question with sources, make a decision, resume work and maintain the workspace. [Add your own](assets/blueprint/_templates/playbook/PLAYBOOK.md) for the work you repeat.
+- **A [library of skills](assets/blueprint/00_System/Skills/MAPA.md).** Bring in methods for research, writing, spreadsheets, presentations and more as you need them.
+- **An assistant that knows where to start.** Begin with one assistant. The [Agent Fleet guide](assets/blueprint/00_System/Skills/agent-fleet/SKILL.md) helps you define specialist roles if a responsibility needs its own context. Running separate agents depends on the tools and permissions you provide.
 
-## Guía breve en español
+## How it works
 
-[Abre la muestra interactiva](references/relevo.html) descargando el archivo HTML y abriéndolo en tu navegador. El ejercicio incluye una práctica para tu asistente.
+1. **Choose a first task.** Tell your assistant what you want to accomplish, which files matter, which folders already work and what should stay private.
+2. **Review the structure.** Your assistant proposes the areas and shows where things will go. Keep, rename or drop areas before it builds. Your originals stay in place unless you explicitly ask to move them.
+3. **Use it on real work.** Your assistant creates the workspace, helps complete the first task and saves the result with its sources. It leaves a guide called `EMPIEZA_AQUI.md` in your language.
 
-Si la organizadora cambió la fecha al 16, la ficha del 14 debe conservarse como antecedente. Enlaza la ficha aprobada y pide a un compañero que te diga qué falta confirmar. La prueba técnica opcional está al final.
+For example, give your assistant two quotes for a studio move. Ask what each price includes and which costs are still open. A useful result is a comparison linked to both quotes, with the remaining question saved under Projects. In a new session you can ask, “What do I still need to find out before I book the move?”
 
-> Usa OS Forge desde https://github.com/jtcorthorn/os-forge para ayudarme a construir mi propio OS. Muéstrame primero la estructura que propones y hazme las preguntas necesarias para adaptarla. Al terminar, déjame una guía breve para usar y mantener mi OS.
+## Getting started
 
-Abre una carpeta privada en un asistente con acceso a archivos. Dile qué áreas te sirven, qué carpetas ya funcionan, qué vas a compartir y cuál es tu primera tarea. Empieza con los archivos que necesitas para esa tarea. Tu guía enlaza el [catálogo de playbooks](assets/blueprint/00_System/Playbooks/MAPA.md) para elegir un procedimiento según el resultado que buscas.
+You need an AI assistant that can read the complete skill and write to a folder you choose, plus **Python 3.10 or later** for the scripts. The core tools use the Python standard library. PDF and spreadsheet extraction may need [optional packages](references/runtime.md). You can start without connecting any accounts.
 
-## Optional check for developers
-
-From the root of the [complete, unzipped repository](https://github.com/jtcorthorn/os-forge/archive/refs/heads/main.zip), run this with Python 3.10 or later. It uses temporary files and needs no account.
-
-```sh
-python scripts/check_handoff.py --demo
-```
-
-Both links pass the structural check. The first copy returns `different` and the corrected copy returns `match`. The script compares file hashes against a reference chosen in advance. It cannot decide which document was approved or verify that another person has access.
-
-## Credits
-
-OS Forge builds on Jake Van Clief’s [ICM Architect](https://github.com/RinDig/icm-architect) and the [Interpretable Context Methodology](https://arxiv.org/abs/2603.16021) by Jake Van Clief and David McDermott. It includes the [skill](assets/blueprint/00_System/Skills/icm-architect/SKILL.md) with its [MIT license](assets/blueprint/00_System/Skills/icm-architect/LICENSE). Forge adds a generator, editable playbooks, updates that protect local edits and checks you can run on the result.
-
-## Verify the repository
+1. [Download the complete ZIP](https://github.com/jtcorthorn/os-forge/archive/refs/heads/main.zip) and unzip it, or clone the repository. Keep `SKILL.md`, `scripts/`, `references/` and `assets/` together.
+2. **In Codex**, name the complete folder `os-forge` and place it under `~/.agents/skills/` for your user or `.agents/skills/` for one project. **With another assistant**, point it at [SKILL.md](SKILL.md) in the unzipped folder. Make sure it can read the supporting files.
+3. Open a separate private folder for your workspace. Give your assistant access only to the files you want to use. Paste this request.
 
 ```text
-python -m unittest discover -s scripts -p "test_*.py"
+Use OS Forge to build my personal OS. Ask what I want to work on first, which folders I already use and what should stay private. Show me the structure before you build it. Keep my originals in place. Help me finish one real task, save the result with links to its sources and leave me a short guide to using and maintaining my OS.
 ```
 
-For the full suite, install the optional extraction dependencies. Tests use synthetic data in temporary folders. [License and credits](THIRD_PARTY_NOTICES.md).
+If your assistant can only chat, it can propose a structure. To create and verify the workspace, use an assistant with file access. For a manual setup, see the [build guide](references/build.md).
+
+## What happens next
+
+| When you want to… | Try asking your assistant… |
+| --- | --- |
+| Bring in a document | “Read this new quote, link it to the project and show me what changed.” |
+| Pick up a project in a fresh chat | “Read my workspace map, find the studio move and show me the last decision and open questions.” |
+| Check your setup | “Use the maintenance playbook to check that the map leads to my work and that the source links still open.” |
+
+You can edit the Markdown yourself. When updating an existing workspace, preview changes first. The generator preserves local edits and flags conflicts for review. See [maintenance](assets/blueprint/00_System/Skills/os-maintenance/SKILL.md) and [how to organize originals](references/organization.md).
+
+## Credits and verification
+
+OS Forge builds on Jake Van Clief’s [ICM Architect](https://github.com/RinDig/icm-architect) and the [Interpretable Context Methodology](https://arxiv.org/abs/2603.16021) by Jake Van Clief and David McDermott. The [bundled skill](assets/blueprint/00_System/Skills/icm-architect/SKILL.md) includes its [MIT license](assets/blueprint/00_System/Skills/icm-architect/LICENSE). See [license and credits](THIRD_PARTY_NOTICES.md).
+
+Developers can install the optional extraction dependencies and run the test suite from the repository root. Tests use synthetic data in temporary folders.
+
+```sh
+python -m unittest discover -s scripts -p "test_*.py"
+```

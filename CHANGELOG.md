@@ -4,6 +4,7 @@ Only verified, reusable product changes belong here. Repository changes do not i
 
 ## 2026-12-13
 
+- Follow the [setup guide](README.md#getting-started) to install the skill, choose your own folders and finish a first task using your sources.
 - Separate the index and two meeting notes in the [interactive handoff](references/relevo.html). Choose the approved date, keep the old note and leave the room open for confirmation.
 - Try a handoff in an offline [Spanish exercise](references/relevo.html) before running the optional Python check.
 
