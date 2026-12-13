@@ -6,6 +6,8 @@ OS Forge helps you turn your existing files, projects and knowledge into a perso
 
 OS Forge is a skill you give to an AI assistant with file access. You install the skill once and build your own workspace in a separate folder. You can open that folder in any text editor, or pick up your work with another assistant that can read it.
 
+[Explore a sample workspace](https://jtcorthorn.github.io/os-forge/) or open [references/os-forge.html](references/os-forge.html) in a browser after unzipping the download to take the tour offline.
+
 ## What you get
 
 - **A workspace that fits your life.** Choose areas such as Projects, Travel or Library. A [map](assets/blueprint/MAPA.md) connects them, and a short [start guide](assets/entries/en.md) explains how to use your setup.
