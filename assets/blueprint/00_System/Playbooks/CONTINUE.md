@@ -5,7 +5,7 @@
 **Requires** the owning area, current result, original evidence and approved scope. The current owner authorizes a handoff. The receiving operator checks access before accepting responsibility.
 
 1. Use the [continuity contract](../Checkpoints/CONTEXT.md) and [checkpoint method](../Skills/task-checkpoint/SKILL.md). Record the goal, completed work with evidence, approved scope, open items and one exact next action.
-2. On resume, start from the owning map and checkpoint. Verify the current record and referenced outputs before acting. If an external action was attempted and its outcome is uncertain, read back the actual destination before considering a retry. Keep the outcome unresolved if it cannot be checked.
+2. On resume, start from the owning map and checkpoint. When an earlier correction could change the decision, follow the evidence it cites. Confirm that the same owner, scope and approval still apply. A later draft can leave an earlier approval in force. If two approved records conflict and neither supersedes the other, keep the affected decision open. Verify the current record and referenced outputs before acting. If an external action was attempted and its outcome is uncertain, read back the actual destination before considering a retry. Keep the outcome unresolved if it cannot be checked.
 3. Have the receiver start from the workspace entry, locate the result and report the decision, its source and the next open question. Compare their answer with the approved correction. For an exact copy, compare the received file with the reviewed original. For a summary, check the facts and qualifications. Record any access still needed.
 
 **Save** the checkpoint or handoff in the owning area according to its continuity contract.

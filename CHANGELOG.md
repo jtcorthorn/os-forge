@@ -2,6 +2,11 @@
 
 Only verified, reusable product changes belong here. Repository changes do not imply installation or activation in an owner's existing OS.
 
+## 2026-12-13
+
+- Check whether a correction carries over to a different task and stops at an exception. The [three-case exercise](references/field-notes.md#does-the-correction-carry-over) includes a local scorer for decisions, sources and open questions.
+- The handoff and maintenance playbooks now distinguish an approved replacement from a newer draft. Existing workspaces stay unchanged.
+
 ## 2026-12-12
 
 - Try a meeting-date correction in a temporary workspace. Both links open, but only one brief matches the approved copy. The [handoff example](references/field-notes.md) also covers checking a real delivery and measuring effort.
