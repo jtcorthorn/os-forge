@@ -4,6 +4,8 @@ Only verified, reusable product changes belong here. Repository changes do not i
 
 ## 2026-12-13
 
+- Try a handoff in an offline [Spanish exercise](references/relevo.html) before running the optional Python check.
+
 - Check whether a correction carries over to a different task and stops at an exception. The [three-case exercise](references/field-notes.md#does-the-correction-carry-over) includes a local scorer for decisions, sources and open questions.
 - The handoff and maintenance playbooks now distinguish an approved replacement from a newer draft. Existing workspaces stay unchanged.
 

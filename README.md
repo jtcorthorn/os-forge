@@ -1,18 +1,23 @@
 # OS Forge
 
-Pick up a project in a fresh chat. Find the decision that still applies, open its source and see what needs doing next. OS Forge builds a personal workspace in ordinary folders and Markdown files, alongside the work you already have.
+Give a teammate one place to start. Can they find the approved decision, open its source and tell you what still needs doing?
 
-OS Forge builds on Jake Van Clief’s [ICM Architect](https://github.com/RinDig/icm-architect) and the [Interpretable Context Methodology](https://arxiv.org/abs/2603.16021) by Jake Van Clief and David McDermott. It includes the [skill](assets/blueprint/00_System/Skills/icm-architect/SKILL.md) with its [MIT license](assets/blueprint/00_System/Skills/icm-architect/LICENSE). Forge adds a generator, editable playbooks, updates that protect local edits and checks you can run on the result.
+OS Forge builds a workspace from ordinary folders and Markdown files. You get a project map, editable procedures and a starting guide in your language. Keep the workspace under your control and use it with an assistant that can read and write there.
 
-## Try a meeting that moved
+## See what a handoff looks like
 
-The meeting moved from 14 May to 16 May. Both briefs still open. Which one will the next person find? From a [complete copy of this repository](https://github.com/jtcorthorn/os-forge/archive/refs/heads/main.zip), run this with Python 3.10 or later. The example uses temporary files and needs no account.
+[Try the interactive demo in Spanish](https://jtcorthorn.github.io/os-forge/)
 
-```text
-python scripts/check_handoff.py --demo
-```
+The organizer moved a meeting to **16 May**. The room is still undecided. Your project page still links to the original brief for **14 May**. Both files open.
 
-Both maps pass the link check. The old brief gives `different`. After the map is corrected, the receiver's copy gives `match`. [Try it on your own work and measure the result](references/field-notes.md).
+| What your teammate opens | Date they see | What they still need to do |
+| --- | --- | --- |
+| Original link | 14 May | Find the approved change before confirming the date |
+| Corrected link | 16 May | Confirm the room |
+
+Keep the old brief for history. Point the project page to the approved one. Now ask a teammate to start from that page and explain the next step without your help.
+
+[Open the interactive example in Spanish on GitHub](references/relevo.html) and select **Download raw file**. Open the saved HTML file in a browser. It uses fictional examples and works offline. [Read the field guide in English](references/field-notes.md).
 
 ## Start here
 
@@ -34,11 +39,27 @@ Use an assistant that can read the full repo and write to your chosen folder. If
 
 ## Guía breve en español
 
-La reunión cambió del 14 al 16 de mayo. Las dos fichas siguen disponibles. [Descarga el repositorio](https://github.com/jtcorthorn/os-forge/archive/refs/heads/main.zip), descomprímelo y ejecuta `python scripts/check_handoff.py --demo` desde esa carpeta. Verás qué fecha encuentra quien retoma el trabajo antes y después de corregir el mapa. El ejemplo usa archivos ficticios.
+[Abre la muestra interactiva](references/relevo.html) descargando el archivo HTML y abriéndolo en tu navegador. El ejercicio incluye una práctica para tu asistente.
+
+Si la organizadora cambió la fecha al 16, la ficha del 14 debe conservarse como antecedente. Enlaza la ficha aprobada y pide a un compañero que te diga qué falta confirmar. La prueba técnica opcional está al final.
 
 > Usa OS Forge desde https://github.com/jtcorthorn/os-forge para ayudarme a construir mi propio OS. Muéstrame primero la estructura que propones y hazme las preguntas necesarias para adaptarla. Al terminar, déjame una guía breve para usar y mantener mi OS.
 
 Abre una carpeta privada en un asistente con acceso a archivos. Dile qué áreas te sirven, qué carpetas ya funcionan, qué vas a compartir y cuál es tu primera tarea. Empieza con los archivos que necesitas para esa tarea. Tu guía enlaza el [catálogo de playbooks](assets/blueprint/00_System/Playbooks/MAPA.md) para elegir un procedimiento según el resultado que buscas.
+
+## Optional check for developers
+
+From the root of the [complete, unzipped repository](https://github.com/jtcorthorn/os-forge/archive/refs/heads/main.zip), run this with Python 3.10 or later. It uses temporary files and needs no account.
+
+```sh
+python scripts/check_handoff.py --demo
+```
+
+Both links pass the structural check. The first copy returns `different` and the corrected copy returns `match`. The script compares file hashes against a reference chosen in advance. It cannot decide which document was approved or verify that another person has access.
+
+## Credits
+
+OS Forge builds on Jake Van Clief’s [ICM Architect](https://github.com/RinDig/icm-architect) and the [Interpretable Context Methodology](https://arxiv.org/abs/2603.16021) by Jake Van Clief and David McDermott. It includes the [skill](assets/blueprint/00_System/Skills/icm-architect/SKILL.md) with its [MIT license](assets/blueprint/00_System/Skills/icm-architect/LICENSE). Forge adds a generator, editable playbooks, updates that protect local edits and checks you can run on the result.
 
 ## Verify the repository
 
