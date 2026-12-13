@@ -4,6 +4,7 @@ Only verified, reusable product changes belong here. Repository changes do not i
 
 ## 2026-12-13
 
+- Separate the index and two meeting notes in the [interactive handoff](references/relevo.html). Choose the approved date, keep the old note and leave the room open for confirmation.
 - Try a handoff in an offline [Spanish exercise](references/relevo.html) before running the optional Python check.
 
 - Check whether a correction carries over to a different task and stops at an exception. The [three-case exercise](references/field-notes.md#does-the-correction-carry-over) includes a local scorer for decisions, sources and open questions.
