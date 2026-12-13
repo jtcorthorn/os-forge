@@ -6,15 +6,13 @@ Only verified, reusable product changes belong here. Repository changes do not i
 
 - Explore the [interactive workspace](https://jtcorthorn.github.io/os-forge/), browse a sample project and copy the setup request. The [standalone HTML](references/os-forge.html) works offline.
 - Follow the [setup guide](README.md#getting-started) to install the skill, choose your own folders and finish a first task using your sources.
-- Separate the index and two meeting notes in the [interactive handoff](references/relevo.html). Choose the approved date, keep the old note and leave the room open for confirmation.
-- Try a handoff in an offline [Spanish exercise](references/relevo.html) before running the optional Python check.
-
+- The personal workspace tour supersedes the earlier handoff walkthrough. Existing links open the new tour. The [resume playbook](assets/blueprint/00_System/Playbooks/CONTINUE.md) now follows the same example as the setup guide.
 - Check whether a correction carries over to a different task and stops at an exception. The [three-case exercise](references/field-notes.md#does-the-correction-carry-over) includes a local scorer for decisions, sources and open questions.
 - The handoff and maintenance playbooks now distinguish an approved replacement from a newer draft. Existing workspaces stay unchanged.
 
 ## 2026-12-12
 
-- Try a meeting-date correction in a temporary workspace. Both links open, but only one brief matches the approved copy. The [handoff example](references/field-notes.md) also covers checking a real delivery and measuring effort.
+- Added a [technical check](references/field-notes.md) for a project map that opens an obsolete file. The test uses a temporary workspace and compares the retrieved copy with the approved source.
 - Stop a standalone generator before it writes an incomplete workspace when its blueprint map is missing. Flag older manifests that lack a managed root map.
 - Report the recorded workspace build and the version of the checker separately. New deployments use the dated build identifier `1.1.0+20261212`.
 - Check a recurring report at the receiving end and distinguish a one-time test from a regular run.

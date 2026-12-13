@@ -12,4 +12,4 @@
 
 **Check** that a fresh session can find the saved result through the OS entry and owning map without receiving its exact path.
 
-**Example** A volunteer opens the event map and finds a brief for 14 May. A correction moved the meeting to 16 May. Point the map to the revised brief, preserve the original and repeat the handoff. The next volunteer should find 16 May and know the room is still pending.
+**Example** You compared two quotes for a studio move. Save the comparison under Projects and link the two quotes. Start a fresh session from the workspace map. Ask what each price includes and what to check before booking. The assistant should find the packing costs in both quotes and flag the unanswered question about stairs.

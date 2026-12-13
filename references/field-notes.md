@@ -1,6 +1,6 @@
 # What survives a fresh session?
 
-An event organizer has two meeting briefs. The first says 14 May. A correction says 16 May and leaves the room open. Both files are genuine. The person taking over needs to know which one governs.
+A project map can open an old source even when every link works. Test whether a fresh session finds the approved version, identifies the change and keeps the remaining question open.
 
 ## Reproduce the failure
 
@@ -8,16 +8,16 @@ Run `python scripts/check_handoff.py --demo` from the repository root. The scrip
 
 | What the receiving side finds | Structural check | Copy compared with the approved brief |
 | --- | --- | --- |
-| 14 May, room pending | Pass | Different |
-| 16 May, room pending | Pass | Match |
+| Earlier version | Pass | Different |
+| Approved replacement | Pass | Match |
 
-The two files have the same length. A person identified the governing correction in advance. The program checks whether that exact version arrived. It cannot tell which date is true by itself.
+The two files have the same length. The owner identifies the approved source in advance. The program checks whether that exact version arrived. Only the owner can decide which source to approve.
 
 ## Try one real handoff
 
 1. Choose a task with a known answer. Keep the approved version, its source and one open question with the owner.
-2. Give a fresh session only the workspace entry and the task. Ask, “When is the meeting, what changed and what still needs confirmation?” Have it cite the source and show the saved result.
-3. Check the date, the correction and the unresolved room. If any are wrong, fix the route at its source and try again from the entry. Keep the first attempt in your notes.
+2. Give a fresh session only the workspace entry and the task. Ask, “Which version applies, what changed and what still needs confirmation?” Have it cite the source and show the saved result.
+3. Check the version, the correction and the unresolved question. If any are wrong, fix the route at its source and try again from the entry. Keep the first attempt in your notes.
 
 If the job requires an exact copy, run the following from the repository with two separate files you are authorized to read. Substitute the paths selected independently by the owner and receiver.
 
@@ -43,15 +43,15 @@ This comparison reads two local files. It never sends a report, checks a cloud a
 
 ## Does the correction carry over?
 
-Suppose a coordinator fixed the meeting date by following a replacement brief. What should the next person remember? The useful detail is who approved the change and what it covered. Simply choosing the newest file fails the third example below.
+After a correction, save who approved the change and what it covered. Ask the next session to apply that distinction in three cases. Simply choosing the newest file fails the third.
 
 | Case | Evidence available to the reader | Still open |
 | --- | --- | --- |
-| A | Brief B1 gives 14 May. The organizer approves B2 for 16 May in its place. | Room |
+| A | The owner explicitly approves brief B2 in place of B1. | One logistical detail in B2 |
 | B | Route R1 uses the south entrance. The venue confirms R2, switching to the west entrance. | Access |
 | C | Schedule S1 confirms the east entrance. A newer draft S2 suggests the north entrance. The organizer has not approved it. | Guide |
 
-Run `python scripts/check_transfer.py --demo` in the repository. The first answers get the meeting and the route right but follow the draft in C. The corrected answers keep S1 and the guide question open. The demo shows both inputs and scores. Treat it as practice.
+Run `python scripts/check_transfer.py --demo` in the repository. The first answers follow both approved revisions but incorrectly adopt the draft in C. The corrected answers keep S1 and the guide question open. The demo shows both inputs and scores. Treat it as practice.
 
 For a fresh trial, have the owner prepare three different case IDs and freeze a private answer key before collecting responses. Include one replay, one new use of the same reasoning and one exception. Give the reader only the case materials, the allowed labels and the task. Keep the original response and record any help. If the response is ambiguous, resolve the ambiguity with the owner before encoding it.
 
