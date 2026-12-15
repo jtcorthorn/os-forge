@@ -1,0 +1,20 @@
+{
+  "owner": "Forma Studio",
+  "workspace_type": "company",
+  "entry_language": "en",
+  "external_intake": false,
+  "areas": [
+    {"path": "10_Strategy", "label": "Strategy", "purpose": "Studio priorities and selection criteria"},
+    {"path": "20_Clients", "label": "Clients", "purpose": "Client relationships and agreements"},
+    {"path": "30_Projects", "label": "Projects", "purpose": "Project records and deliverables",
+     "projects": [
+       {"path": "River Pavilion", "owner": "Mia, lead architect", "outcome": "Prepare Friday's client presentation",
+        "routes": {"deliverables": "Deliverables", "drafts": "Drafts", "decisions": "Decisions.md", "history": "_meta/BITACORA.md"}}
+     ]},
+    {"path": "40_Operations", "label": "Operations", "purpose": "Scheduling and operating procedures"},
+    {"path": "50_Finance", "label": "Finance", "purpose": "Business invoices and collections"},
+    {"path": "60_People", "label": "People", "purpose": "Responsibilities and team resources"},
+    {"path": "80_Library", "label": "Library", "purpose": "Reusable materials and references"},
+    {"path": "90_Archive", "label": "Archive", "purpose": "Completed projects and retained history"}
+  ]
+}

@@ -17,7 +17,7 @@ Start with one assistant and a few files. Prepared roles and empty domains can w
 - New company/project: use [templates](_templates/MAPA.md) and preserve its own authority and boundaries.
 - Work with your AI assistant. Tell it what result you need so it can find the playbook and [shared method](00_System/Skills/MAPA.md) that fit. Use [agent routes](00_System/Agents/MAPA.md) when the work needs specialist judgment, a separate mandate or an authorized handoff.
 - New capability: select the relevant [skill](00_System/Skills/MAPA.md); a packaged method is not proof of runtime installation.
-- Continue later: save a checkpoint with goal, evidence, authorization and exact next step in the owning domain.
+- Continue later: reopen your project map and verify the current record. If you want a named handoff, request a checkpoint containing the goal, evidence, authorization and next step.
 - Review the OS: "Use the [maintenance playbook](00_System/Skills/os-maintenance/SKILL.md) to check my project's routes and handoffs. Tell me what you verified and who can address each finding."
 - Assign work: "Use [Agent Fleet](00_System/Skills/agent-fleet/SKILL.md) to propose who should own this task, what access they need and how we'll verify the handoff."
 

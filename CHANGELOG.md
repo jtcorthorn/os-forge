@@ -2,6 +2,13 @@
 
 Only verified, reusable product changes belong here. Repository changes do not imply installation or activation in an owner's existing OS.
 
+## 2026-12-15 · v2.0.0
+
+- Build a [company workspace](references/company.md) from existing team folders, with shared project filing rules. Personal setups remain compatible and retain their own areas.
+- Explore [River Pavilion](references/os-forge.html#workspace), inspect Markdown maps and follow a decision through Supercriterio and OS Integrate. Try the same case locally with `scripts/try_example.py`.
+- Inspect every original path for a shared search excerpt. A single long file no longer consumes every slot before other files are considered.
+- Resume an interrupted installation with the same package and configuration. A pending plan stays visible until the installer verifies the files and commits the manifest.
+
 ## 2026-12-15 · v1.2.0
 
 - Use [Supercriterio](assets/blueprint/00_System/Skills/supercriterio/README.md) to find the assumption that can reverse a choice. The Delibera command still works.

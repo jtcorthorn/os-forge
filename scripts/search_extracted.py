@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from collections import deque
 import hashlib
 import json
 from pathlib import Path
@@ -73,14 +74,25 @@ def run(args):
             groups.setdefault(artifact, []).append(entry)
     needle = re.compile(re.escape(args.query), flags=re.IGNORECASE)
     hits = []
-    for artifact, sources in sorted(groups.items(), key=lambda x: str(x[0]).casefold()):
-        coverage["artifacts_scanned"] += 1
-        with artifact.open(encoding="utf-8", errors="replace") as f:
-            for line_no, line in enumerate(f, 1):
+    # One result per extraction before a second passage from any extraction.
+    # Keep a seek position instead of holding one open file per document.
+    pending = deque((artifact, 0, 0) for artifact in sorted(groups, key=lambda p: str(p).casefold()))
+    aliases = {}
+    while pending and len(hits) < args.limit:
+        artifact, offset, line_no = pending.popleft()
+        if not offset:
+            coverage["artifacts_scanned"] += 1
+        with artifact.open("rb") as f:
+            f.seek(offset)
+            for raw in f:
+                line_no += 1
                 coverage["records_scanned"] += 1
                 try:
-                    rec = json.loads(line)
-                except json.JSONDecodeError:
+                    rec = json.loads(raw.decode("utf-8"))
+                except (json.JSONDecodeError, UnicodeError):
+                    coverage["malformed_records"] += 1
+                    continue
+                if not isinstance(rec, dict):
                     coverage["malformed_records"] += 1
                     continue
                 value = rec.get("text", "")
@@ -89,30 +101,30 @@ def run(args):
                 match = needle.search(value)
                 if match is None:
                     continue
-                source = sources[0]
+                if artifact not in aliases:
+                    entries = {}
+                    for source in groups[artifact]:
+                        rel = source.get("resolved_relative_path") or source.get("relative_path")
+                        if rel not in entries:
+                            entries[rel] = {"source_path": rel, "source_hash_state": source_state(root, source),
+                                            "source_status": source.get("status")}
+                    aliases[artifact] = list(entries.values())
+                sources = aliases[artifact]
                 start = max(0, match.start() - args.context)
                 end = min(len(value), match.end() + args.context)
-                excerpt = value[start:end]
-                hits.append({"source_path": source.get("resolved_relative_path") or source.get("relative_path"),
-                             "source_hash_state": source_state(root, source),
-                             "alias_count": len(sources) - 1,
-                             "source_status": source.get("status"),
-                             "locator": rec.get("locator"),
-                             "locator_kind": rec.get("locator_kind"),
-                             "excerpt": excerpt,
-                             "excerpt_clipped_before": start > 0,
+                hits.append({**sources[0], "sources": sources, "alias_count": len(sources) - 1,
+                             "locator": rec.get("locator"), "locator_kind": rec.get("locator_kind"),
+                             "excerpt": value[start:end], "excerpt_clipped_before": start > 0,
                              "excerpt_clipped_after": end < len(value),
-                             "artifact": artifact.relative_to(root).as_posix(),
-                             "record_line": line_no})
-                if len(hits) >= args.limit:
-                    coverage["scan_complete"] = False
-                    break
-        if len(hits) >= args.limit:
-            break
+                             "artifact": artifact.relative_to(root).as_posix(), "record_line": line_no})
+                if f.peek(1):
+                    pending.append((artifact, f.tell(), line_no))
+                break
+    coverage["scan_complete"] = not pending and coverage["malformed_records"] == 0
     coverage["unique_artifacts_available"] = len(groups)
     coverage["unscanned_artifacts"] = len(groups) - coverage["artifacts_scanned"]
     print(json.dumps({"query": args.query, "hits": hits, "coverage": coverage,
-                      "interpretation": "No match is not proof of absence; extraction may omit image text, unsupported formats, or truncated content."},
+                      "interpretation": "A missing match is not proof of absence. Check each source path and the approval record. A matching hash confirms bytes, not approval. Coverage excludes unsupported, truncated or unread material."},
                      ensure_ascii=False, sort_keys=True))
 
 

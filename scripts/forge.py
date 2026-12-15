@@ -4,13 +4,15 @@ import argparse
 import hashlib
 import json
 import re
-import shutil
+import os
+import tempfile
+from company import render_company
 from datetime import datetime
 from pathlib import Path
 from urllib.parse import unquote
 
 FACTORY = Path(__file__).resolve().parents[1]
-VERSION = '1.2.0+20261215'
+VERSION = '2.0.0+20261215'
 STARTER_DOMAINS = ('10_Finances', '20_Ventures', '30_Projects', '40_Health',
                    '50_Learning', '60_Travel', '70_Records', '80_Library', '90_Archive')
 DOMAIN_LINK = re.compile(r'\[([^\]]+)\]\((\d{2}_[A-Za-z]+)/MAPA\.md\)')
@@ -46,7 +48,14 @@ def render(config):
     if not (blueprint / 'MAPA.md').is_file():
         raise ValueError('Missing assets/blueprint/MAPA.md. Open the complete OS Forge package '
                          'with scripts and assets together before deploying.')
-    domains = config.get('domains')
+    mode = config.get('workspace_type', 'personal')
+    if mode not in ('personal', 'company'):
+        raise ValueError('workspace_type must be personal or company')
+    if not isinstance(config.get('owner'), str) or not config['owner'].strip() or len(config['owner'].splitlines()) != 1:
+        raise ValueError('A single-line owner name is required')
+    if mode == 'personal' and 'areas' in config:
+        raise ValueError('Company areas require workspace_type company')
+    domains = {} if mode == 'company' else config.get('domains')
     if domains is not None:
         if not isinstance(domains, dict) or set(domains) - set(STARTER_DOMAINS):
             raise ValueError('domains must map starter domain folders to display names')
@@ -84,6 +93,8 @@ def render(config):
     if entry_language == 'en' and ('EMPIEZA_AQUI.md' in result or 'entry_language' in config):
         entry = (FACTORY / 'assets' / 'entries' / 'en.md').read_text(encoding='utf-8-sig')
         result['EMPIEZA_AQUI.md'] = entry.replace('{{OWNER}}', config['owner']).encode('utf-8')
+    if mode == 'company':
+        render_company(result, config, entry_language)
     for relative, extra in config.get('append', {}).items():
         contained(blueprint, relative)
         if relative not in result:
@@ -93,6 +104,8 @@ def render(config):
     if not config.get('external_intake', False):
         result['00_System/Intake/MAPA.md'] = b'# Intake\n\nNo sources have been supplied. Read CONTEXT.md, then use the owner profile to choose one useful first task.\n'
         result['00_System/Intake/CONTEXT.md'] = b'# Intake contract\n\nInputs: owner-supplied original files. Work: inventory relative paths, dates, formats and read failures; inspect task-relevant content. Outputs: generated source index and source-linked orientation. Human boundary: preserve originals and distinguish facts from inference. No cross-person data copies.\n'
+        if mode == 'company':
+            result['00_System/Intake/MAPA.md'] = b'# Company intake\n\nNo source inventory was supplied at installation. Record new sources in their owning area. Read [the contract](CONTEXT.md).\n'
     return result
 
 def plan(config, target):
@@ -109,6 +122,10 @@ def plan(config, target):
         folded[key] = rel
     for rel, data in expected.items():
         dest = contained(target, rel)
+        if dest != target / rel:
+            raise ValueError(f'Indirect destination needs an explicit local route: {rel}')
+        if any(parent.exists() and not parent.is_dir() for parent in dest.parents if parent.is_relative_to(target)):
+            raise ValueError(f'A file blocks the destination: {rel}')
         incoming = sha(data)
         if not dest.exists():
             state = 'add'
@@ -142,68 +159,194 @@ def unique_archive(target):
         n += 1
     return dest
 
+JOURNAL = '_meta/forge-pending.json'
+MANIFEST = '_meta/forge-manifest.json'
+
+
+def atomic_write(path, data, before=None):
+    """Complete a file beside its destination, then publish the verified bytes once."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, raw = tempfile.mkstemp(prefix='.forge-', suffix='.tmp', dir=path.parent)
+    tmp = Path(raw)
+    try:
+        with os.fdopen(fd, 'wb') as stream:
+            stream.write(data)
+            stream.flush()
+            os.fsync(stream.fileno())
+        if tmp.read_bytes() != data:
+            raise IOError(f'Temporary file did not verify: {path}')
+        if before is None:
+            if os.name == 'nt':
+                os.rename(tmp, path)  # On Windows an existing destination fails.
+            else:
+                os.link(tmp, path)  # Never replace a concurrently created file.
+        else:
+            if not path.is_file() or sha(path.read_bytes()) != before:
+                raise RuntimeError(f'Concurrent modification: {path}')
+            os.replace(tmp, path)
+        if path.read_bytes() != data:
+            raise IOError(f'Write verification failed: {path}')
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
+def encoded(value):
+    return (json.dumps(value, ensure_ascii=False, indent=2) + '\n').encode('utf-8')
+
+
+def file_state(path):
+    if path.is_file():
+        return sha(path.read_bytes())
+    return 'not-a-file' if path.exists() else None
+
+
+def preserve(path, data):
+    if not path.exists():
+        atomic_write(path, data)
+    if not path.is_file() or path.read_bytes() != data:
+        raise RuntimeError(f'Backup differs from prior version: {path}')
+
+
+def request_id(config, expected):
+    payload = [VERSION, config, [(rel, sha(data)) for rel, data in sorted(expected.items())]]
+    return sha(json.dumps(payload, sort_keys=True).encode())
+
+
+def inspect_pending(target, expected, config, entry, manifest_hash):
+    """Reconcile receipts with bytes, including a crash between rename and receipt."""
+    if entry.get('request') != request_id(config, expected):
+        raise ValueError('Incomplete deployment. Resume with the same package and configuration first.')
+    if manifest_hash not in (entry['baseline'], sha(encoded(entry['manifest']))):
+        raise ValueError('Manifest changed during an unfinished deployment. Review it before resuming.')
+    if not re.fullmatch(r'_archive/forge/\d{4}-\d{2}-\d{2}(?:_v\d+)?', entry['archive']):
+        raise ValueError('Invalid recovery archive')
+    rows = entry['rows']
+    if (len(rows) != len(expected) or {r['path'] for r in rows} != set(expected)
+            or entry['manifest']['files'] != {p:{'sha256':sha(data)} for p, data in expected.items()}):
+        raise ValueError('Recovery plan differs from the requested workspace')
+    conflicts = []
+    todo = []
+    for i, row in enumerate(rows):
+        path = row['path']
+        action = row['action']
+        current = file_state(contained(target, path))
+        prior = row['current_sha256']
+        incoming = sha(expected[path])
+        if action in ('unchanged', 'kept-local'):
+            if current != prior:
+                conflicts.append(path)
+        elif action not in ('update', 'add') or (action == 'add') != (prior is None):
+            raise ValueError('Invalid recovery action')
+        elif current == incoming and i <= entry['next']:
+            if action == 'update' and file_state(contained(target, entry['archive'] + '/' + path)) != prior:
+                conflicts.append(path)
+        elif current == prior and i >= entry['next']:
+            todo.append((i, row))
+        else:
+            conflicts.append(path)
+    return conflicts, todo
+
+
 def deploy(config, target, apply=False):
     target = target.resolve()
-    blueprint = blueprint_root().resolve()
     if target == FACTORY or target.is_relative_to(FACTORY) or FACTORY.is_relative_to(target):
         raise ValueError('Deployment must be outside the factory and its ancestor folders')
-    expected, previous, rows = plan(config, target)
+    pending = contained(target, JOURNAL)
+    manifest_path = contained(target, MANIFEST)
+    pending_hash = file_state(pending)
+    baseline = file_state(manifest_path)
+    resuming = pending_hash is not None
+    if resuming:
+        job = read_json(pending, {})
+        expected = render(config)
+        conflicts, todo = inspect_pending(target, expected, config, job, baseline)
+        rows = job['rows']
+    else:
+        expected, previous, rows = plan(config, target)
+        if 'version' in previous and previous.get('workspace_type', 'personal') != config.get('workspace_type', 'personal'):
+            raise ValueError('Changing workspace type requires a separate root and reviewed migration.')
+        conflicts = [r['path'] for r in rows if r['action'] == 'conflict']
+        todo = [(i, r) for i, r in enumerate(rows) if r['action'] in {'add', 'update'}]
     counts = {action: sum(r['action'] == action for r in rows) for action in sorted({r['action'] for r in rows})}
-    conflicts = [r['path'] for r in rows if r['action'] == 'conflict']
     summary = {'target': str(target), 'version': VERSION, 'applied': False,
-               'counts': counts, 'conflicts': conflicts}
+               'counts': counts, 'conflicts': conflicts, 'resuming': resuming, 'remaining': len(todo),
+               'workspace_type': config.get('workspace_type', 'personal')}
+    if conflicts:
+        summary['blocked'] = 'No files changed this attempt. Resolve local or unmanaged conflicts before applying.'
+        return summary
     if not apply:
         return summary
-    if conflicts:
-        summary['blocked'] = 'No files changed: resolve local/unmanaged conflicts before applying.'
-        return summary
-    changed = [r for r in rows if r['action'] in {'add', 'update'}]
-    manifest_path = contained(target, '_meta/forge-manifest.json')
-    removals = [r['path'] for r in rows if r['action'] == 'retained-upstream-removal']
-    if not changed and not removals and manifest_path.exists():
-        summary['applied'] = True
-        summary['no_op'] = True
-        return summary
-    # Recheck actual bytes immediately before mutations. No overwrite of raced local edits.
-    for r in rows:
-        if 'current_sha256' not in r:
-            continue
-        dest = contained(target, r['path'])
-        now = sha(dest.read_bytes()) if dest.is_file() else None
-        if now != r['current_sha256'] or (r['action'] == 'add' and dest.exists()):
-            raise RuntimeError(f'Concurrent modification: {r["path"]}')
-    archive = unique_archive(target)
-    if manifest_path.exists():
-        archive.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(manifest_path, archive / 'forge-manifest.json')
-    for r in changed:
-        dest = contained(target, r['path'])
-        if r['action'] == 'update':
-            backup = contained(archive, r['path'])
-            backup.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(dest, backup)
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_bytes(expected[r['path']])
-        if sha(dest.read_bytes()) != r['incoming_sha256']:
-            raise IOError(f'Write verification failed: {r["path"]}')
-    manifest_path.parent.mkdir(parents=True, exist_ok=True)
-    manifest = {'version': VERSION, 'owner': config['owner'],
-                'deployed_at': datetime.now().astimezone().isoformat(),
-                'files': {rel: {'sha256': sha(data)} for rel, data in expected.items()},
-                'retained_upstream_removals': sorted(set(previous.get('retained_upstream_removals', [])) | set(removals))}
-    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
-    summary['applied'] = True
-    summary['verified_files'] = len(changed)
+    if not resuming:
+        removals = [r['path'] for r in rows if r['action'] == 'retained-upstream-removal']
+        if not todo and not removals and manifest_path.exists():
+            summary.update(applied=True, no_op=True)
+            return summary
+        manifest = {'version': VERSION, 'owner': config['owner'], 'workspace_type': summary['workspace_type'],
+                    'deployed_at': datetime.now().astimezone().isoformat(),
+                    'files': {rel: {'sha256': sha(data)} for rel, data in expected.items()},
+                    'retained_upstream_removals': sorted(set(previous.get('retained_upstream_removals', [])) | set(removals))}
+        active = [r for r in rows if r['path'] in expected]
+        job = {'request': request_id(config, expected), 'baseline': baseline, 'manifest': manifest,
+               'archive': unique_archive(target).relative_to(target).as_posix(),
+               'rows': active, 'next': todo[0][0] if todo else len(active)}
+        if baseline != file_state(manifest_path):
+            raise RuntimeError('Manifest changed while preparing deployment')
+        for row in active:
+            if file_state(contained(target, row['path'])) != row['current_sha256']:
+                raise RuntimeError(f'Concurrent modification: {row["path"]}')
+        atomic_write(pending, encoded(job))
+        pending_hash = sha(encoded(job))
+    archive = contained(target, job['archive'])
+    final = encoded(job['manifest'])
+    if job['baseline'] is not None:
+        backup = contained(archive, 'forge-manifest.json')
+        if file_state(manifest_path) == job['baseline']:
+            preserve(backup, manifest_path.read_bytes())
+        if file_state(backup) != job['baseline']:
+            raise RuntimeError('Previous manifest backup could not be verified')
+    for n, (i, row) in enumerate(todo):
+        rel = row['path']
+        path = contained(target, rel)
+        if row['action'] == 'update':
+            original = path.read_bytes()
+            if sha(original) != row['current_sha256']:
+                raise RuntimeError(f'Concurrent modification: {rel}')
+            preserve(contained(archive, rel), original)
+        atomic_write(path, expected[rel], row['current_sha256'])
+        job['next'] = todo[n+1][0] if n + 1 < len(todo) else len(job['rows'])
+        receipt = encoded(job)
+        atomic_write(pending, receipt, pending_hash)
+        pending_hash = sha(receipt)
+    conflicts, left = inspect_pending(target, expected, config, job, file_state(manifest_path))
+    if conflicts or left:
+        raise RuntimeError(f'Read-back failed before completion: {conflicts}')
+    if file_state(manifest_path) != sha(final):
+        atomic_write(manifest_path, final, job['baseline'])
+    if file_state(pending) != pending_hash:
+        raise RuntimeError('Progress changed before completion')
+    pending.unlink()
+    summary.update(applied=True, verified_files=len(todo), remaining=0)
     return summary
+
+
 
 def verify(target):
     target = target.resolve()
     manifest = read_json(target / '_meta/forge-manifest.json', {'files': {}})
+    incomplete = contained(target, JOURNAL).exists()
     missing, modified, broken, unresolved, long_maps, external = [], [], [], [], [], []
     # Only generated/current OS documentation, never text hidden in recipient original folders.
-    roots = [target / p for p in ('00_System', *STARTER_DOMAINS, '_templates', '_inbox')]
-    docs = [p for p in target.glob('*.md')]
-    docs += [p for root in roots if root.exists() for p in root.rglob('*.md')]
+    company = manifest.get('workspace_type') == 'company'
+    roots = [target / p for p in ('00_System', '_templates', '_inbox')]
+    if not company:
+        roots.extend(target / p for p in STARTER_DOMAINS)
+    if company:
+        # Only managed controls. Unrelated client records may be in nearby existing folders.
+        managed = [contained(target, path) for path in manifest['files'] if path.endswith('.md')]
+        docs = sorted(p for p in managed if p.is_file())
+    else:
+        docs = [p for p in target.glob('*.md')]
+        docs += [p for root in roots if root.exists() for p in root.rglob('*.md')]
     for rel, item in manifest['files'].items():
         p = contained(target, rel)
         if not p.is_file(): missing.append(rel)
@@ -235,7 +378,8 @@ def verify(target):
             'missing_managed':missing,'locally_modified':modified,'broken_links':broken,
             'outside_root_links':external,'unresolved_tokens':unresolved,'maps_over_60_lines':long_maps,
             'runtime_adoption':'not verified','cloud_permissions':'not verified',
-            'pass':has_map and not (missing or broken or unresolved or external or long_maps)}
+            'workspace_type':manifest.get('workspace_type','personal'), 'incomplete_deployment':incomplete,
+            'pass':has_map and not (incomplete or missing or broken or unresolved or external or long_maps)}
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

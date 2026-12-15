@@ -10,7 +10,8 @@ credentials, account connections and policy changes require the accountable huma
 Company work stays within its company's boundary. A personal copy grants no operating authority.
 Use English by default. Follow the recipient's chosen language for deliverables, including Spanish. Keep system files in English.
 Do not load health, financial or identity records unless the task needs them.
-Save deliverables in their owning domain and append that domain's _meta/BITACORA.md; create it on the first real output.
+Before saving, read the project MAPA.md and CONTEXT.md. Follow its agreed destinations, check for the same work, then update the existing record or create the missing output. If there is no filing convention, use [project defaults](_templates/project/CONTEXT.md). Never leave a deliverable at the workspace root or inside a checkpoint.
+Reopen the saved result through the map and append verified work once to the agreed history. Keep local decisions with the project and reusable lessons in [Memory](00_System/Memory/CONTEXT.md). Only create a [checkpoint](00_System/Checkpoints/CONTEXT.md) on request. Do not infer approval from search order, a file date or a filename.
 New domain: copy a template from [templates](_templates/MAPA.md), then add a route.
 Never auto-edit policy or install a scheduler merely because a skill proposes it.
 No external services or autonomous agents are activated by this package.

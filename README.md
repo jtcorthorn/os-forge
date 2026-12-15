@@ -1,67 +1,96 @@
 # OS Forge
 
-**Build your own personal operating system with AI.**
+**Your files. Your structure. Any AI.**
 
-OS Forge helps you turn your existing files, projects and knowledge into a personal workspace that you and your AI assistant can use, maintain and build on over time. Everything lives in ordinary folders and Markdown files, under your control.
+OS Forge is a skill that helps a person or a company organize work in ordinary folders. It adds small Markdown maps and instructions so an assistant with file access can find the right source, save the result in the agreed place and pick up in a new session.
 
-OS Forge is a skill you give to an AI assistant with file access. You install the skill once and build your own workspace in a separate folder. You can open that folder in any text editor, or pick up your work with another assistant that can read it.
+[Explore the company example](https://jtcorthorn.github.io/os-forge/?mode=company#workspace) · [Explore a personal OS](https://jtcorthorn.github.io/os-forge/?mode=personal#workspace) · [Español](#español) · [Download the complete ZIP](https://github.com/jtcorthorn/os-forge/releases/download/v2.0.0/os-forge.zip)
 
-[Explore a sample workspace](https://jtcorthorn.github.io/os-forge/) or open [references/os-forge.html](references/os-forge.html) in a browser after unzipping the download to take the tour offline.
+## Follow a question through the folders
+
+> What was the last façade design approved by the client, and what do we still need to do?
+
+The fictional team at Forma Studio is preparing Friday’s presentation. Someone has drafted V3. The client approved V2. Open [the guided tour](https://jtcorthorn.github.io/os-forge/?mode=company#workspace) and select **View Markdown** to see how the assistant finds the answer.
+
+```text
+Forma Studio/
+├── AGENTS.md                      Shared starting instructions
+├── CLAUDE.md                      Points to AGENTS.md
+├── MAPA.md                        Routes questions to the right area
+├── 00_System/                     Methods, roles and reusable lessons
+└── 30_Projects/
+    ├── MAPA.md
+    └── River Pavilion/
+        ├── MAPA.md                Sources and current work
+        ├── CONTEXT.md             Owners, approvals and filing rules
+        ├── Brief/Approval.md      Client confirmation for V2
+        ├── Design/Facade-V2.md
+        ├── Drafts/Facade-V3.md
+        ├── Deliverables/Facade-review.md
+        ├── Decisions.md
+        └── _meta/BITACORA.md      Dated history
+```
+
+A second assistant can reopen the review, check the client’s words and find Mia’s next action. It needs permission to read the same files. OS Forge leaves chats in their original application. Your assistant and storage provider handle execution, synchronization and access.
+
+**Try it on disk.** With Python 3.10 or later, run the following from the unzipped package, then open the new folder in a fresh session.
+
+```sh
+python scripts/try_example.py --target ../Forma-Demo
+python scripts/forge.py verify --target ../Forma-Demo
+```
+
+Ask the question above without giving the file path. Expect V2, a pending V3 and Mia’s check for written approval by Thursday at noon. The example refuses existing directories. To do the exercise without a saved answer, use [the company guide](references/company.md). For an offline tour open [references/os-forge.html](references/os-forge.html).
 
 ## Build · Think · Learn
 
-Build your workspace with OS Forge or use one skill on its own. Both work with an assistant that can read Markdown. No account connection or Python is needed for either standalone skill.
-
-| Try it | What changes | Download |
+| Skill | Try it | Download |
 | --- | --- | --- |
-| [Think with Supercriterio](https://jtcorthorn.github.io/os-forge/supercriterio/) | Change one fee and see when the better quote changes. | [Supercriterio ZIP](https://github.com/jtcorthorn/os-forge/releases/download/v1.2.0/supercriterio.zip) · [Source](assets/blueprint/00_System/Skills/supercriterio/SKILL.md) |
-| [Learn with OS Integrate](https://jtcorthorn.github.io/os-forge/os-integrate/) | Turn a session into a decision, an owner and an open action. | [OS Integrate ZIP](https://github.com/jtcorthorn/os-forge/releases/download/v1.2.0/os-integrate.zip) · [Source](assets/blueprint/00_System/Skills/os-integrate/SKILL.md) |
+| [OS Forge](SKILL.md) | [Browse the folders](https://jtcorthorn.github.io/os-forge/#workspace) and follow the decision back to its source. | [Complete ZIP](https://github.com/jtcorthorn/os-forge/releases/download/v2.0.0/os-forge.zip) |
+| [Supercriterio](assets/blueprint/00_System/Skills/supercriterio/SKILL.md) | [Change the approval time](https://jtcorthorn.github.io/os-forge/supercriterio/) to see which façade to present. | [Standalone ZIP](https://github.com/jtcorthorn/os-forge/releases/download/v2.0.0/supercriterio.zip) |
+| [OS Integrate](assets/blueprint/00_System/Skills/os-integrate/SKILL.md) | [Record what changed](https://jtcorthorn.github.io/os-forge/os-integrate/), who owns the next step and what to reuse. | [Standalone ZIP](https://github.com/jtcorthorn/os-forge/releases/download/v2.0.0/os-integrate.zip) |
 
-Unzip one folder and point your assistant at its `SKILL.md`. Try “Use Supercriterio” before a choice and “Close and integrate” when you finish. Both default to English. The workspace guide also defaults to English. For existing configurations that relied on Spanish, set `"entry_language": "es"` before upgrading.
-
-### Español
-
-[Recorre OS Forge en español](https://jtcorthorn.github.io/os-forge/?lang=es). Descarga una de las carpetas de arriba, descomprímela y pide a tu asistente que lea su `SKILL.md`. Prueba [«Aplica supercriterio»](https://jtcorthorn.github.io/os-forge/supercriterio/?lang=es) para decidir o [«Reflexiona e integra»](https://jtcorthorn.github.io/os-forge/os-integrate/?lang=es) para cerrar. Para generar la guía de inicio en español, elige `"entry_language": "es"`.
-
-## What you get
-
-- **A workspace that fits your life.** Choose areas such as Projects, Travel or Library. A [map](assets/blueprint/MAPA.md) connects them, and a short [start guide](assets/entries/en.md) explains how to use your setup.
-- **Memory you can inspect.** Save decisions, open questions and next steps as notes. Link each important claim back to the document and passage it came from. The included tools can inventory files, extract text, search it and check that your originals are intact.
-- **[Five editable playbooks](assets/blueprint/00_System/Playbooks/MAPA.md).** Organize new material, answer a question with sources, make a decision, resume work and maintain the workspace. [Add your own](assets/blueprint/_templates/playbook/PLAYBOOK.md) for the work you repeat.
-- **A [library of skills](assets/blueprint/00_System/Skills/MAPA.md).** Bring in methods for research, writing, spreadsheets, presentations and more as you need them.
-- **An assistant that knows where to start.** Begin with one assistant. The [Agent Fleet guide](assets/blueprint/00_System/Skills/agent-fleet/SKILL.md) helps you define specialist roles if a responsibility needs its own context. Running separate agents depends on the tools and permissions you provide.
-
-## How it works
-
-1. **Choose a first task.** Tell your assistant what you want to accomplish, which files matter, which folders already work and what should stay private.
-2. **Review the structure.** Your assistant proposes the areas and shows where things will go. Keep, rename or drop areas before it builds. Your originals stay in place unless you explicitly ask to move them.
-3. **Use it on real work.** Your assistant creates the workspace, helps complete the first task and saves the result with its sources. It leaves a guide called `EMPIEZA_AQUI.md` in your language.
-
-For example, give your assistant two quotes for a studio move. Ask what each price includes and which costs are still open. A useful result is a comparison linked to both quotes, with the remaining question saved under Projects. In a new session you can ask, “What do I still need to find out before I book the move?”
+Both standalone skills work with a Markdown-reading assistant. Unzip one folder, point the assistant at its `SKILL.md`, then ask “Use Supercriterio” or “Close and integrate”. Neither requires Python or the full workspace.
 
 ## Getting started
 
-You need an AI assistant that can read the complete skill and write to a folder you choose, plus **Python 3.10 or later** for the scripts. The core tools use the Python standard library. PDF and spreadsheet extraction may need [optional packages](references/runtime.md). You can start without connecting any accounts.
+1. [Download OS Forge](https://github.com/jtcorthorn/os-forge/releases/download/v2.0.0/os-forge.zip) and unzip it. Keep `SKILL.md`, `scripts/`, `references/` and `assets/` together. The scripts use Python 3.10 or newer. For PDF and spreadsheet extraction, see [optional dependencies](references/runtime.md).
+2. Give your assistant access to this skill and a separate authorized workspace. In Codex, put the complete `os-forge` folder in `~/.agents/skills/` or the project’s `.agents/skills/`. With another assistant, ask it to read [SKILL.md](SKILL.md) and its supporting files. A chat-only app can suggest a structure. Creating and verifying it requires file access.
+3. Choose a starting request and paste it into your assistant.
 
-1. [Download the complete ZIP](https://github.com/jtcorthorn/os-forge/archive/refs/heads/main.zip) and unzip it, or clone the repository. Keep `SKILL.md`, `scripts/`, `references/` and `assets/` together.
-2. **In Codex**, name the complete folder `os-forge` and place it under `~/.agents/skills/` for your user or `.agents/skills/` for one project. **With another assistant**, point it at [SKILL.md](SKILL.md) in the unzipped folder. Make sure it can read the supporting files.
-3. Open a separate private folder for your workspace. Give your assistant access only to the files you want to use. Paste this request.
+### Personal OS
 
-```text
-Use OS Forge to build my personal OS. Ask what I want to work on first, which folders I already use and what should stay private. Show me the structure before you build it. Keep my originals in place. Help me finish one real task, save the result with links to its sources and leave me a short guide to using and maintaining my OS.
-```
+> Use OS Forge to build my personal OS. Ask which folders I already use, what should stay private and what I want to finish first. Show me the structure before writing. Keep originals in place, complete one task and show me how to find the result again.
 
-If your assistant can only chat, it can propose a structure. To create and verify the workspace, use an assistant with file access. For a manual setup, see the [build guide](references/build.md).
+Choose areas such as Finances, Ventures, Projects and Travel. Start with the areas that matter. See the [personal configuration](assets/instance.example.json).
 
-## What happens next
+### Company OS
 
-| When you want to… | Try asking your assistant… |
-| --- | --- |
-| Bring in a document | “Read this new quote, link it to the project and show me what changed.” |
-| Pick up a project in a fresh chat | “Read my workspace map, find the studio move and show me the last decision and open questions.” |
-| Check your setup | “Use the maintenance playbook to check that the map leads to my work and that the source links still open.” |
+> Use OS Forge to build a company OS. Find out how we work, who owns each area, which folders we already use and what must be restricted. Propose a structure and show me where drafts, deliverables, decisions and history will go before writing. Preserve originals. Complete one approved task and test it from a new session.
 
-You can edit the Markdown yourself. When updating an existing workspace, preview changes first. The generator preserves local edits and flags conflicts for review. See [maintenance](assets/blueprint/00_System/Skills/os-maintenance/SKILL.md) and [how to organize originals](references/organization.md).
+Adapt [the company configuration](references/forma.example.json) to the actual team. The [company guide](references/company.md) covers custom paths, access boundaries and existing files. The example studio is optional. Each company uses its own root.
+
+## Where does knowledge live?
+
+- **Navigation.** `MAPA.md` tells the assistant where to look. `CONTEXT.md` describes the work and its rules. The short [entry guide](assets/entries/en.md) is delivered as `EMPIEZA_AQUI.md`.
+- **Past work.** Project maps link to current results and evidence. Project histories record dated changes. Decisions stay with their owner. [Memory](assets/blueprint/00_System/Memory/CONTEXT.md) holds reusable, source-linked lessons. An explicitly requested [checkpoint](assets/blueprint/00_System/Checkpoints/CONTEXT.md) records how to resume and links to the deliverable.
+- **Methods.** Choose from [five editable playbooks](assets/blueprint/00_System/Playbooks/MAPA.md), add [skills](assets/blueprint/00_System/Skills/MAPA.md) or define [specialist roles](assets/blueprint/00_System/Skills/agent-fleet/SKILL.md) when a responsibility calls for one. No agents, accounts or schedules are activated automatically.
+
+## Updates and search
+
+[Preview each update](references/build.md) before applying it. Local edits survive unchanged upstream releases. Conflicts block the affected deployment. If interrupted, use the same package, configuration and target to resume. Check `incomplete_deployment` and `pass` with `verify` before relying on the result.
+
+[Local search](references/extraction.md) shows distinct paths for identical content and spreads findings across documents. Use the approval record to determine which version governs. Search in a host application follows that app’s own rules.
+
+Existing personal configurations remain personal. English is the default. Set `"entry_language": "es"` for Spanish, including older workspaces that relied on an implicit Spanish default. See [maintenance](assets/blueprint/00_System/Skills/os-maintenance/SKILL.md) and [organizing originals](references/organization.md).
+
+## Español
+
+[Explora la empresa](https://jtcorthorn.github.io/os-forge/?mode=company&lang=es#workspace) · [Explora el OS personal](https://jtcorthorn.github.io/os-forge/?mode=personal&lang=es#workspace) · [Decide con Supercriterio](https://jtcorthorn.github.io/os-forge/supercriterio/?lang=es) · [Aprende con OS Integrate](https://jtcorthorn.github.io/os-forge/os-integrate/?lang=es)
+
+Descarga el ZIP, descomprímelo y pide al asistente que lea `SKILL.md`. Elige «OS personal» u «OS de empresa» y selecciona español. Para una empresa, empieza por el trabajo real, las carpetas existentes, los responsables y los límites de acceso. Prueba [el caso ficticio](references/company.md#español) sin utilizar información de tu equipo.
+
+> Usa OS Forge para organizar mi espacio. Antes de escribir, muéstrame la estructura y dónde se guardarán las decisiones, los borradores y las entregas. Respeta los originales. Completa una tarea autorizada y comprueba que se puede retomar desde otra sesión.
 
 ## Credits and verification
 

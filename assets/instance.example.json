@@ -1,11 +1,12 @@
 {
   "owner": "Example",
+  "workspace_type": "personal",
   "entry_language": "en",
   "external_intake": false,
   "domains": {
-    "20_Ventures": "Empresas",
-    "30_Projects": "Proyectos",
-    "80_Library": "Biblioteca"
+    "20_Ventures": "Ventures",
+    "30_Projects": "Projects",
+    "80_Library": "Library"
   },
   "append": {}
 }

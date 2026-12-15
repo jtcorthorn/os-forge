@@ -1,23 +1,21 @@
 ---
 name: os-forge
-description: Build or extend a personal operating system from owner-provided files. Organize originals into an ICM workspace, extract searchable evidence, integrate source-linked knowledge, and configure a general assistant with shared skills and add dedicated agents where needed. Use when someone wants their own folder-based OS or wants to continue an existing one.
+description: Build or extend a personal or company operating system from authorized files. Organize originals into an ICM workspace, extract searchable evidence, integrate source-linked knowledge, and configure a general assistant with shared skills and add dedicated agents where needed. Use when someone wants a personal OS, a company OS or a shared folder-based workspace, or wants to continue an existing one.
 ---
 
 # OS Forge
 
-Build a personal OS around the owner's work. Use the bundled ICM Architect method to give their files, projects, businesses and routines clear routes, ownership and a way to grow.
+Build a personal or company OS around the owner's work. Use the bundled ICM Architect method to give their files, projects, businesses and routines clear routes, ownership and a way to grow.
 
 ## Start with a short setup conversation
 
-For a new OS or a structural change, show a proposed structure before writing. Use the owner's language. Offer starter areas such as projects, businesses, finance, travel and a library. Include other areas only when they fit the person's work. Explain in one sentence what goes where.
+Identify whether the requested workspace is personal or belongs to a company. Reuse known answers. For routine work, read the existing entry, maps and project contract and skip setup. For a new workspace or a structural change, show the proposed folders and filing rules before writing. Use the owner's language, with English as the default and Spanish available.
 
-Ask together about the decisions still open:
+- For a personal workspace, offer only relevant areas such as finance, ventures, projects, learning or travel. Ask which to keep, rename, add or drop.
+- For a [company workspace](references/company.md), ask what the company produces, how one assignment moves from request to delivery, what repeats, which existing folders the team uses, who owns each area and who can approve changes. Identify shared and restricted material. Propose company-specific areas based on the answers. Use a separate company root. The example studio is fictional and never a default.
+- For both, resolve the root, existing conventions, authorized readers and writers, one first task and its source material. Ask only about unresolved choices that change the design or access. A clear request with agreed scope and structure is enough to proceed.
 
-1. Which areas would you keep, drop, rename or add?
-2. Where should the OS live? Which existing folders or routes already work and should stay in place? Which areas are private or shared, and with whom?
-3. What is the first task you want to do with your OS?
-
-Use answers already provided and ask only for decisions still needed. Confirm the proposed structure with the owner when those choices are open. A clear request with the structure and scope already agreed is enough to proceed. For a routine task in an existing OS, use its current maps and skip setup.
+Show exactly where a draft, final result, decision, history entry and requested handoff will go. Use the team's existing destinations. Otherwise fill the [project contract](assets/blueprint/_templates/project/CONTEXT.md) with the defaults. Use the project map to reopen the result. Keep the root history for workspace changes. Every assistant starts from AGENTS.md. CLAUDE.md points to it. The assistant must actually read those files.
 
 ## Compose the methods
 
@@ -46,12 +44,13 @@ Confirm actual read/write capability before promising construction. A chat-only 
 
 ## Use the factory and deterministic tools
 
-`assets/blueprint/` contains neutral maps, contracts, personal domains, templates, memory, portable methods and optional role guides. Select and label the starter areas through the recipient's Intake configuration. See [the example](assets/instance.example.json). Use the existing templates and maps for additional areas. Configure company routes and register only roles with assigned responsibilities.
+`assets/blueprint/` contains neutral maps, contracts, personal domains, templates, memory, portable methods and optional role guides. Use the [personal starter](assets/instance.example.json) or adapt the [company example](references/forma.example.json) in the owner’s Intake folder. Never copy the example organization into an unrelated company. Use the existing templates and maps for additional areas. Configure company routes and register only roles with assigned responsibilities.
 
 Resolve every helper from this skill's absolute directory, regardless of shell working directory. `<skill>` and `<root>` in examples are notation, not executable values. Discover the host's Python, tools and models; never assume a particular drive, account or model.
 
 | Need | Helper |
 |---|---|
+| Try a fictional studio in a new directory only | `scripts/try_example.py` |
 | Preview/apply a conflict-aware deployment | `scripts/forge.py` |
 | Inventory explicitly named originals | `scripts/inventory.py` |
 | Preview/back up/relocate an exact file plan | `scripts/relocate_sources.py` |
@@ -68,4 +67,4 @@ Deliver `EMPIEZA_AQUI.md` as the owner's short operating guide. Add their actual
 
 Require original-byte verification for supplied originals, active navigation and one useful task walk. With no supplied files, record that coverage explicitly and complete an owner-chosen task without inventing personal facts. A new session should find the saved result through the entry and domain map, without a hint containing its exact path; if no new session is available, record continuation as unverified. Reopen only for a changed requirement or material new evidence. Do not hold a useful first implementation for historical cleanup or optional fleet expansion. Probe direct skill selection, context boundaries and any specialist handoff the owner needs. Record warm smoke checks, fresh-session behavior and real task results separately.
 
-Report inventory, extraction, interpretation, runtime adoption and effective access separately. Images, scans, video and inaccessible pointers remain explicit gaps. Append the owning `_meta/BITACORA.md`, then close. Later intake processes only new/changed owner inputs, updates affected knowledge and preserves prior decisions.
+Before retrying an interrupted installation, inspect verification status and repeat the same preview with the same inputs. Reconcile changes before applying. A partial deployment never counts as complete. Report inventory, extraction, interpretation, runtime adoption and effective access separately. Images, scans, video and inaccessible pointers remain explicit gaps. Append the owning `_meta/BITACORA.md`, then close. Later intake processes only new/changed owner inputs, updates affected knowledge and preserves prior decisions.
