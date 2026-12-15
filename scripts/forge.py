@@ -12,7 +12,7 @@ from pathlib import Path
 from urllib.parse import unquote
 
 FACTORY = Path(__file__).resolve().parents[1]
-VERSION = '2.0.0+20261215'
+VERSION = '2.0.1+20261215'
 STARTER_DOMAINS = ('10_Finances', '20_Ventures', '30_Projects', '40_Health',
                    '50_Learning', '60_Travel', '70_Records', '80_Library', '90_Archive')
 DOMAIN_LINK = re.compile(r'\[([^\]]+)\]\((\d{2}_[A-Za-z]+)/MAPA\.md\)')
@@ -23,9 +23,20 @@ def blueprint_root():
 def sha(data):
     return hashlib.sha256(data).hexdigest()
 
+def canonical_path(path):
+    # Some restricted Windows hosts return unresolved parent segments for new paths.
+    # Resolve real symlinks first, then normalize any residual '..' before containment checks.
+    resolved = path.resolve()
+    if '..' in resolved.parts:
+        resolved = Path(os.path.abspath(resolved)).resolve()
+    if '..' in resolved.parts:
+        raise ValueError(f'Could not establish the workspace path: {path}')
+    return resolved
+
+
 def contained(root, relative):
-    candidate = (root / relative).resolve()
-    if not candidate.is_relative_to(root.resolve()):
+    candidate = canonical_path(root / relative)
+    if not candidate.is_relative_to(canonical_path(root)):
         raise ValueError(f'Path escapes root: {relative}')
     return candidate
 
@@ -248,7 +259,7 @@ def inspect_pending(target, expected, config, entry, manifest_hash):
 
 
 def deploy(config, target, apply=False):
-    target = target.resolve()
+    target = canonical_path(target)
     if target == FACTORY or target.is_relative_to(FACTORY) or FACTORY.is_relative_to(target):
         raise ValueError('Deployment must be outside the factory and its ancestor folders')
     pending = contained(target, JOURNAL)
@@ -331,7 +342,7 @@ def deploy(config, target, apply=False):
 
 
 def verify(target):
-    target = target.resolve()
+    target = canonical_path(target)
     manifest = read_json(target / '_meta/forge-manifest.json', {'files': {}})
     incomplete = contained(target, JOURNAL).exists()
     missing, modified, broken, unresolved, long_maps, external = [], [], [], [], [], []
@@ -366,7 +377,7 @@ def verify(target):
                 continue
             link = unquote(link.split('#')[0])
             if not link: continue
-            destination = (p.parent / link).resolve()
+            destination = canonical_path(p.parent / link)
             if not destination.is_relative_to(target):
                 external.append({'file':p.relative_to(target).as_posix(),'link':link})
             if not destination.exists():

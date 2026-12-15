@@ -2,6 +2,10 @@
 
 Only verified, reusable product changes belong here. Repository changes do not imply installation or activation in an owner's existing OS.
 
+## 2026-12-15 · v2.0.1
+
+- The [sample command](references/company.md) now resolves a sibling directory even when a restricted Windows host leaves parent segments in new paths. The installer and verifier use the same path check. The download links follow the latest release.
+
 ## 2026-12-15 · v2.0.0
 
 - Build a [company workspace](references/company.md) from existing team folders, with shared project filing rules. Personal setups remain compatible and retain their own areas.

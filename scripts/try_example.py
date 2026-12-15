@@ -60,7 +60,7 @@ Mia owns the check. [Review](Deliverables/Facade-review.md).
 
 
 def create(target, start_only=False, language='en'):
-    target = target.resolve()
+    target = forge.canonical_path(target)
     if target.exists() or target.is_relative_to(forge.FACTORY) or forge.FACTORY.is_relative_to(target):
         raise ValueError('Choose a new demo directory outside the package. Existing folders remain untouched.')
     config = forge.read_json(forge.FACTORY / 'references/forma.example.json', {})

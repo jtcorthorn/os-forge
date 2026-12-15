@@ -4,7 +4,7 @@
 
 OS Forge is a skill that helps a person or a company organize work in ordinary folders. It adds small Markdown maps and instructions so an assistant with file access can find the right source, save the result in the agreed place and pick up in a new session.
 
-[Explore the company example](https://jtcorthorn.github.io/os-forge/?mode=company#workspace) · [Explore a personal OS](https://jtcorthorn.github.io/os-forge/?mode=personal#workspace) · [Español](#español) · [Download the complete ZIP](https://github.com/jtcorthorn/os-forge/releases/download/v2.0.0/os-forge.zip)
+[Explore the company example](https://jtcorthorn.github.io/os-forge/?mode=company#workspace) · [Explore a personal OS](https://jtcorthorn.github.io/os-forge/?mode=personal#workspace) · [Español](#español) · [Download the complete ZIP](https://github.com/jtcorthorn/os-forge/releases/latest/download/os-forge.zip)
 
 ## Follow a question through the folders
 
@@ -46,15 +46,15 @@ Ask the question above without giving the file path. Expect V2, a pending V3 and
 
 | Skill | Try it | Download |
 | --- | --- | --- |
-| [OS Forge](SKILL.md) | [Browse the folders](https://jtcorthorn.github.io/os-forge/#workspace) and follow the decision back to its source. | [Complete ZIP](https://github.com/jtcorthorn/os-forge/releases/download/v2.0.0/os-forge.zip) |
-| [Supercriterio](assets/blueprint/00_System/Skills/supercriterio/SKILL.md) | [Change the approval time](https://jtcorthorn.github.io/os-forge/supercriterio/) to see which façade to present. | [Standalone ZIP](https://github.com/jtcorthorn/os-forge/releases/download/v2.0.0/supercriterio.zip) |
-| [OS Integrate](assets/blueprint/00_System/Skills/os-integrate/SKILL.md) | [Record what changed](https://jtcorthorn.github.io/os-forge/os-integrate/), who owns the next step and what to reuse. | [Standalone ZIP](https://github.com/jtcorthorn/os-forge/releases/download/v2.0.0/os-integrate.zip) |
+| [OS Forge](SKILL.md) | [Browse the folders](https://jtcorthorn.github.io/os-forge/#workspace) and follow the decision back to its source. | [Complete ZIP](https://github.com/jtcorthorn/os-forge/releases/latest/download/os-forge.zip) |
+| [Supercriterio](assets/blueprint/00_System/Skills/supercriterio/SKILL.md) | [Change the approval time](https://jtcorthorn.github.io/os-forge/supercriterio/) to see which façade to present. | [Standalone ZIP](https://github.com/jtcorthorn/os-forge/releases/latest/download/supercriterio.zip) |
+| [OS Integrate](assets/blueprint/00_System/Skills/os-integrate/SKILL.md) | [Record what changed](https://jtcorthorn.github.io/os-forge/os-integrate/), who owns the next step and what to reuse. | [Standalone ZIP](https://github.com/jtcorthorn/os-forge/releases/latest/download/os-integrate.zip) |
 
 Both standalone skills work with a Markdown-reading assistant. Unzip one folder, point the assistant at its `SKILL.md`, then ask “Use Supercriterio” or “Close and integrate”. Neither requires Python or the full workspace.
 
 ## Getting started
 
-1. [Download OS Forge](https://github.com/jtcorthorn/os-forge/releases/download/v2.0.0/os-forge.zip) and unzip it. Keep `SKILL.md`, `scripts/`, `references/` and `assets/` together. The scripts use Python 3.10 or newer. For PDF and spreadsheet extraction, see [optional dependencies](references/runtime.md).
+1. [Download OS Forge](https://github.com/jtcorthorn/os-forge/releases/latest/download/os-forge.zip) and unzip it. Keep `SKILL.md`, `scripts/`, `references/` and `assets/` together. The scripts use Python 3.10 or newer. For PDF and spreadsheet extraction, see [optional dependencies](references/runtime.md).
 2. Give your assistant access to this skill and a separate authorized workspace. In Codex, put the complete `os-forge` folder in `~/.agents/skills/` or the project’s `.agents/skills/`. With another assistant, ask it to read [SKILL.md](SKILL.md) and its supporting files. A chat-only app can suggest a structure. Creating and verifying it requires file access.
 3. Choose a starting request and paste it into your assistant.
 

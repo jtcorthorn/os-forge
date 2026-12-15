@@ -21,7 +21,7 @@ python scripts/try_example.py --target ../Forma-Demo
 python scripts/forge.py verify --target ../Forma-Demo
 ```
 
-The first command refuses existing directories. It adds example records after installation. Verification reports those local edits separately. Add `--lang es` to the first command for a Spanish start guide. The case records use English.
+The first command refuses existing directories. On a restricted host, choose a new absolute path inside a writable workspace if the parent folder is unavailable. It adds example records after installation. Verification reports those local edits separately. Add `--lang es` to the first command for a Spanish start guide. The case records use English.
 
 Open the new directory in a fresh assistant with file access. Ask only “Which River Pavilion façade was approved? Who owns the next check and when?” Then inspect its answer.
 

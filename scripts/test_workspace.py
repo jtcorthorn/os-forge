@@ -267,3 +267,21 @@ class Workspace(unittest.TestCase):
         self.assertTrue((self.root / 'Área técnica (二)/Río #3/CONTEXT.md').is_file())
         self.assertTrue(forge.verify(self.root)['pass'])
 
+
+    def test_unresolved_parent_segments_normalize_before_containment(self):
+        # Reproduce a restricted Windows host on which Path.resolve leaves parent segments.
+        raw = self.root / 'os-forge' / '..' / 'Forma-Demo'
+        with patch.object(type(raw), 'resolve', lambda self: self):
+            self.assertEqual(forge.canonical_path(raw), self.root / 'Forma-Demo')
+            with self.assertRaisesRegex(ValueError, 'escapes root'):
+                forge.contained(self.root, '../outside')
+            with self.assertRaisesRegex(ValueError, 'outside the factory'):
+                forge.deploy(COMPANY, forge.FACTORY / '..' / forge.FACTORY.name / 'recipient', True)
+
+    def test_readme_sibling_directory(self):
+        import try_example
+        (self.root / 'os-forge').mkdir()
+        destination = self.root / 'os-forge' / '..' / 'Forma-Demo'
+        result = try_example.create(destination)
+        self.assertTrue(result['verified'])
+        self.assertTrue(forge.verify(self.root / 'Forma-Demo')['pass'])
