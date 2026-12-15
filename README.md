@@ -8,6 +8,21 @@ OS Forge is a skill you give to an AI assistant with file access. You install th
 
 [Explore a sample workspace](https://jtcorthorn.github.io/os-forge/) or open [references/os-forge.html](references/os-forge.html) in a browser after unzipping the download to take the tour offline.
 
+## Build · Think · Learn
+
+Build your workspace with OS Forge or use one skill on its own. Both work with an assistant that can read Markdown. No account connection or Python is needed for either standalone skill.
+
+| Try it | What changes | Download |
+| --- | --- | --- |
+| [Think with Supercriterio](https://jtcorthorn.github.io/os-forge/supercriterio/) | Change one fee and see when the better quote changes. | [Supercriterio ZIP](https://github.com/jtcorthorn/os-forge/releases/download/v1.2.0/supercriterio.zip) · [Source](assets/blueprint/00_System/Skills/supercriterio/SKILL.md) |
+| [Learn with OS Integrate](https://jtcorthorn.github.io/os-forge/os-integrate/) | Turn a session into a decision, an owner and an open action. | [OS Integrate ZIP](https://github.com/jtcorthorn/os-forge/releases/download/v1.2.0/os-integrate.zip) · [Source](assets/blueprint/00_System/Skills/os-integrate/SKILL.md) |
+
+Unzip one folder and point your assistant at its `SKILL.md`. Try “Use Supercriterio” before a choice and “Close and integrate” when you finish. Both default to English. The workspace guide also defaults to English. For existing configurations that relied on Spanish, set `"entry_language": "es"` before upgrading.
+
+### Español
+
+[Recorre OS Forge en español](https://jtcorthorn.github.io/os-forge/?lang=es). Descarga una de las carpetas de arriba, descomprímela y pide a tu asistente que lea su `SKILL.md`. Prueba [«Aplica supercriterio»](https://jtcorthorn.github.io/os-forge/supercriterio/?lang=es) para decidir o [«Reflexiona e integra»](https://jtcorthorn.github.io/os-forge/os-integrate/?lang=es) para cerrar. Para generar la guía de inicio en español, elige `"entry_language": "es"`.
+
 ## What you get
 
 - **A workspace that fits your life.** Choose areas such as Projects, Travel or Library. A [map](assets/blueprint/MAPA.md) connects them, and a short [start guide](assets/entries/en.md) explains how to use your setup.

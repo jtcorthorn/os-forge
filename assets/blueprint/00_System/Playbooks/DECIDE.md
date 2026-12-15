@@ -2,6 +2,8 @@
 
 **Use when** someone needs to choose a course of action or turn a decision into a small plan.
 
+On “Use Supercriterio” or “Aplica supercriterio”, follow [Supercriterio](../Skills/supercriterio/SKILL.md) for the analysis. Keep the proposal distinct from the owner’s decision.
+
 **Requires** the desired result, the decision owner, the relevant evidence and any constraints. The accountable person confirms the decision and authorizes commitments within their scope.
 
 1. State the choice and what a good outcome would look like. Compare the feasible options on the trade-off that matters most, using the [evidence research method](../Skills/evidence-research/SKILL.md) if a key fact needs checking.

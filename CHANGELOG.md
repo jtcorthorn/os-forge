@@ -2,6 +2,12 @@
 
 Only verified, reusable product changes belong here. Repository changes do not imply installation or activation in an owner's existing OS.
 
+## 2026-12-15 · v1.2.0
+
+- Use [Supercriterio](assets/blueprint/00_System/Skills/supercriterio/README.md) to find the assumption that can reverse a choice. The Delibera command still works.
+- Use [OS Integrate](assets/blueprint/00_System/Skills/os-integrate/README.md) to preserve a decision, reconcile follow-up work and test which lessons carry over. Both skills work independently or in a new workspace.
+- Try the [two interactive examples](references/skills.html) in English or Spanish. English is the default for new entry guides. Choose `"entry_language": "es"` to keep a Spanish guide, including when upgrading an older configuration that omitted the setting.
+
 ## 2026-12-13
 
 - Explore the [interactive workspace](https://jtcorthorn.github.io/os-forge/), browse a sample project and copy the setup request. The [standalone HTML](references/os-forge.html) works offline.

@@ -2,6 +2,8 @@
 
 **Use when** work crosses a session, operator or tool and progress depends on a reliable next step.
 
+For an explicit session close such as “Close and integrate” or “Integra al OS”, use [OS Integrate](../Skills/os-integrate/SKILL.md). Keep open actions visible. Write or close a checkpoint only when separately requested.
+
 **Requires** the owning area, current result, original evidence and approved scope. The current owner authorizes a handoff. The receiving operator checks access before accepting responsibility.
 
 1. Use the [continuity contract](../Checkpoints/CONTEXT.md) and [checkpoint method](../Skills/task-checkpoint/SKILL.md). Record the goal, completed work with evidence, approved scope, open items and one exact next action.

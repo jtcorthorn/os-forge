@@ -7,7 +7,8 @@ Status: packaged for the recipient OS. Verify discovery, loading and use on the 
 | Structure a folder-based workspace or map a system | [ICM architect](icm-architect/SKILL.md) (complete MIT-licensed package) |
 | Choose direct skill use, a specialist or a dedicated agent | [Agent Fleet](agent-fleet/SKILL.md) |
 | Resolve supplier or forwarder correspondence within the owning case | [Supplier correspondence](supplier-correspondence/SKILL.md) |
-| Examine a decision when the owner explicitly says Delibera | [Delibera](delibera/SKILL.md) |
+| Test the assumption that could reverse a choice | [Supercriterio](supercriterio/SKILL.md) on “Use Supercriterio” or “Aplica supercriterio”. [Delibera](delibera/SKILL.md) remains available. |
+| Close a session and learn from it | [OS Integrate](os-integrate/SKILL.md) on “Close and integrate” or “Reflexiona e integra”. A single save keeps the session open. |
 | Retrieve web, social, developer, or media evidence | [Agent Reach](agent-reach/SKILL.md) (portable adapter) |
 | Research and trace claims to sources | [Evidence research](evidence-research/SKILL.md) |
 | Create a visual direction | [Visual design](visual-design/SKILL.md) |

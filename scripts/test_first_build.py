@@ -46,11 +46,25 @@ class FirstBuildTests(unittest.TestCase):
                 role_rows = [line for line in fleet.splitlines() if '(operators/' in line]
                 self.assertEqual(len(role_rows), 1)
                 self.assertTrue(role_rows[0].startswith('| coordinator |'))
-                for skill in ('delibera', 'supplier-correspondence'):
+                for skill in ('delibera', 'supercriterio', 'os-integrate', 'supplier-correspondence'):
                     self.assertTrue((root / '00_System/Skills' / skill / 'SKILL.md').is_file())
                 before = {p.relative_to(root): p.read_bytes() for p in root.rglob('*') if p.is_file()}
                 self.assertTrue(forge.deploy(config, root, apply=True)['no_op'])
                 self.assertEqual(before, {p.relative_to(root): p.read_bytes() for p in root.rglob('*') if p.is_file()})
+
+    def test_language_and_independent_skills(self):
+        for language, title in [(None, "Your OS, Alex"), ("es", "Tu OS, Alex")]:
+            config = {"owner": "Alex"}
+            if language:
+                config["entry_language"] = language
+            package = forge.render(config)
+            self.assertIn(title, package["EMPIEZA_AQUI.md"].decode())
+            for name in ("supercriterio", "os-integrate"):
+                base = "00_System/Skills/" + name + "/"
+                source = Path(forge.FACTORY) / "assets/blueprint" / base
+                for item in ("SKILL.md", "README.md"):
+                    self.assertEqual(package[base + item], (source / item).read_bytes())
+                self.assertIn(name + "/SKILL.md", package["00_System/Skills/MAPA.md"].decode())
 
     def test_first_task_and_owner_edits_survive_redeployment(self):
         with tempfile.TemporaryDirectory(prefix='forge-first-') as folder:

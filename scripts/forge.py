@@ -10,7 +10,7 @@ from pathlib import Path
 from urllib.parse import unquote
 
 FACTORY = Path(__file__).resolve().parents[1]
-VERSION = '1.1.0+20261212'
+VERSION = '1.2.0+20261215'
 STARTER_DOMAINS = ('10_Finances', '20_Ventures', '30_Projects', '40_Health',
                    '50_Learning', '60_Travel', '70_Records', '80_Library', '90_Archive')
 DOMAIN_LINK = re.compile(r'\[([^\]]+)\]\((\d{2}_[A-Za-z]+)/MAPA\.md\)')
@@ -78,10 +78,10 @@ def render(config):
                 text = re.sub(r'^# [^\n]+', lambda _: f'# {domains[area]}', text, count=1)
             data = text.encode('utf-8')
         result[relative] = data
-    entry_language = config.get('entry_language', 'es')
+    entry_language = config.get('entry_language', 'en')
     if entry_language not in {'es', 'en'}:
         raise ValueError('entry_language supports es/en; translate other owner-facing languages locally')
-    if entry_language == 'en':
+    if entry_language == 'en' and ('EMPIEZA_AQUI.md' in result or 'entry_language' in config):
         entry = (FACTORY / 'assets' / 'entries' / 'en.md').read_text(encoding='utf-8-sig')
         result['EMPIEZA_AQUI.md'] = entry.replace('{{OWNER}}', config['owner']).encode('utf-8')
     for relative, extra in config.get('append', {}).items():

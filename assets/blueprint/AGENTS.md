@@ -8,7 +8,7 @@ Preserve original files. Existing source locations remain authoritative until an
 Local drafts and reversible authorized work may proceed. Sending, paying, filing, sharing,
 credentials, account connections and policy changes require the accountable human's authority.
 Company work stays within its company's boundary. A personal copy grants no operating authority.
-System files use English; user deliverables use the recipient's language (initial default Spanish).
+Use English by default. Follow the recipient's chosen language for deliverables, including Spanish. Keep system files in English.
 Do not load health, financial or identity records unless the task needs them.
 Save deliverables in their owning domain and append that domain's _meta/BITACORA.md; create it on the first real output.
 New domain: copy a template from [templates](_templates/MAPA.md), then add a route.

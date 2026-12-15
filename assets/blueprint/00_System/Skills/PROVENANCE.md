@@ -14,3 +14,5 @@ Status: packaged for the recipient OS; installation, tool access, and runtime be
 | [Documents](document-craft/SKILL.md), [spreadsheets](spreadsheet-craft/SKILL.md), [presentations](presentation-craft/SKILL.md), [PDFs](pdf-craft/SKILL.md) | General artifact production practices | Original portable adapters; no vendor runtime or binary package copied |
 
 Agent Reach backend availability and commands can change; inspect the current runtime and upstream documentation before setup. The artifact skills name optional tools but install none. A packaged skill is not evidence that an app discovered it or that a task executed successfully.
+
+[Supercriterio](supercriterio/SKILL.md) and [OS Integrate](os-integrate/SKILL.md) are original OS Forge methods. Each standalone edition uses the same skill and bilingual guide as this library. The examples use fictional quotes.
