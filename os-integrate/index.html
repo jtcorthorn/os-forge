@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>Supercriterio &amp; OS Integrate · OS Forge</title>
-<meta name="description" content="Change a moving quote, compare options and see what to carry into the next session. Try two standalone AI skills in English or Spanish.">
+<meta name="description" content="Try two AI skills on a fictional design review. Compare the approved façade with a new proposal, then preserve the reasoning and the next step.">
 <style>/* Copyright 2022 The Figtree Project Authors (https://github.com/erikdkennedy/figtree)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -203,11 +203,20 @@ header,nav,.logo,.pair,.row,footer,.calls{display:flex;align-items:center;gap:22
 main>section{display:grid;grid-template-columns:43fr 52fr;gap:5%;align-items:center;padding:clamp(44px,6vw,100px) 0;border-bottom:1px solid var(--ink)}
 h1,h2,h3,p{margin:0}h1,h2,h3{font:500 1em/1.01 var(--title);letter-spacing:-.045em;text-wrap:balance}h1{font-size:clamp(46px,5.35vw,88px);margin:26px 0 16px}h1 em{color:var(--blue);font-style:normal}h2{font-size:clamp(38px,3.85vw,62px)}h3{font-size:clamp(29px,2.8vw,42px)}.eyebrow,.meta,small,.code{font:15px/1.45 var(--mono)}.eyebrow{color:var(--blue);font-weight:bold;letter-spacing:.035em}.lead{font-size:clamp(19px,1.64vw,25px);max-width:34ch;line-height:1.4}.calls{margin:26px 0 12px;flex-wrap:wrap;gap:12px 24px}.cta{background:var(--blue);padding:14px 22px;color:white;gap:18px;text-decoration:none}.meta,small{font-size:14px;color:#4c5260}.board{background:#fffefa;border:1px solid var(--ink);box-shadow:7px 7px 0 var(--ink);padding:clamp(18px,2.7vw,44px);min-width:0}.board .eyebrow{border-bottom:1px solid var(--line);padding-bottom:13px;margin-bottom:21px}.board h3{margin-bottom:8px}.row{gap:8px;line-height:1.3}.sum{font-weight:bold;font-variant-numeric:tabular-nums;font-size:22px}.quote{margin-top:17px}.track{height:16px;display:flex;background:#f1f1ec;border-left:1px solid var(--ink);margin:7px 0 5px}.bar{background:var(--blue);width:85%}.fees{background:repeating-linear-gradient(-45deg,var(--ink) 0 2px,var(--hi) 2px 6px);border-right:1px solid var(--ink);transition:width .16s}.shade{background:#848d9e;width:90%}.slider{margin:24px 0 10px}.slider input{width:100%;display:block;margin:0;height:38px;accent-color:var(--blue)}.ticks{font-size:14px;margin-top:-4px}.answer{padding:15px 17px;background:#e9eefc;border-left:4px solid var(--blue);margin-top:19px;font-weight:600;color:#0d2c8c}.check{display:flex;align-items:center;gap:12px;cursor:pointer;min-height:48px;margin-top:14px;font-weight:600}.check+.check{margin-top:0}.check:has(input:disabled){color:#606571}.check input{width:23px;height:23px;accent-color:var(--blue);flex-shrink:0;margin:0}.note{padding:16px 0;border-bottom:1px solid #c6c7c1;display:grid;grid-template-columns:27% auto;gap:14px;align-items:baseline}.note b{font:14px var(--mono);color:var(--blue);overflow-wrap:anywhere}mark{background:var(--hi);color:var(--ink);padding:0 4px}.sample{font-size:16px;line-height:1.5;margin-top:14px}.sectiontext p{margin-top:18px;max-width:35ch}.examples{display:grid;gap:18px}.example{border-top:1px solid var(--line);padding-top:14px}.example p{margin-top:6px;font-size:20px}.example:last-child{border-color:var(--blue)}.example:last-child p{color:var(--blue)}.prompt{padding:24px;background:#e8e9e2}.prompt button{color:var(--blue);margin-top:13px;text-decoration:underline}.prompt p{white-space:pre-line}.code{overflow-wrap:anywhere}footer{padding:19px 0 32px;font-size:16px;flex-wrap:wrap}footer a{color:var(--blue)}.meta{max-width:50ch}.status{font-size:15px;margin-left:15px}noscript{display:block;padding:24px 0}
 @media(max-width:870px){main>section{grid-template-columns:1fr;gap:33px;padding:40px 0}.lead,.sectiontext p{max-width:56ch}h1{font-size:clamp(43px,8vw,76px);margin:16px 0}header{min-height:69px}.logo{font-size:23px;gap:6px}.logo svg{width:28px}nav{font-size:16px;gap:16px}.calls{margin:20px 0 9px}.board{margin-right:6px;box-shadow:5px 5px 0 var(--ink)}}@media(max-width:520px){body{font-size:17px}header{gap:7px;flex-wrap:wrap;padding-top:8px}nav{width:100%;order:3;justify-content:space-between}#lang{position:absolute;right:5vw;top:8px;border:0}header .logo{font-size:25px}main>section{padding:31px 0}h1{font-size:clamp(39px,10vw,53px)}.eyebrow{font-size:14px}.note{grid-template-columns:1fr;gap:3px}.meta,small{font-size:13px}.calls{gap:5px 18px}.cta{padding:12px 16px}footer{gap:6px}.prompt{padding:16px}.sum{font-size:20px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.models{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.models figure{margin:0;border:1px solid #b7bdc8;padding:4px 4px 10px;text-align:center;font-size:16px;line-height:1.3}
+.models figure.active{border-color:var(--blue);box-shadow:inset 0 -3px var(--blue);color:#153aab}
+.elevation{width:100%;color:var(--blue);max-height:134px;background-color:#f6f9ff;background-image:radial-gradient(#3959ad3d .8px,transparent .85px);background-size:12px 12px}
+.slider{margin:16px 0 6px}.slider .ticks button{min-height:30px;color:var(--blue);font-size:15px}
+.timing{font-size:15px;line-height:1.3;margin:2px 0 8px 35px;color:var(--blue)}
+.more{margin-top:16px}.check{line-height:1.3}.board .eyebrow,.meta{font-size:14px}
+main>section{padding:clamp(36px,4.5vw,80px) 0}
+@media(max-width:540px){.models{gap:6px}.models figure{font-size:14px;text-align:left}.models figcaption{font-size:13px}.board{padding:16px}.board .eyebrow{font-size:13px}.note{padding:11px 0}.models .elevation{min-height:50px}}
 </style></head><body>
 <header><a class="logo" id="home" href="os-forge.html"><svg aria-hidden="true" width="38" height="34" viewBox="0 0 38 34" fill="currentColor"><path d="m0 10 19-10 19 10-19 10zM0 14l19 10 19-10v5L19 29 0 19zM0 23l19 10v-1L0 22z"/></svg>OS Forge</a>
 <nav aria-label="Skills"><a id="think" href="?skill=supercriterio">Supercriterio</a><a id="learn" href="?skill=os-integrate">OS Integrate</a><button id="lang" lang="es">Español</button></nav></header>
 <main id="app"></main>
-<noscript>Interactive examples require JavaScript. Download <a href="https://github.com/jtcorthorn/os-forge/releases/download/v1.2.0/supercriterio.zip">Supercriterio</a> or <a href="https://github.com/jtcorthorn/os-forge/releases/download/v1.2.0/os-integrate.zip">OS Integrate</a>. Each includes a guide in English and Spanish.</noscript>
+<noscript>Interactive examples require JavaScript. Download <a href="https://github.com/jtcorthorn/os-forge/releases/download/v2.0.0/supercriterio.zip">Supercriterio</a> or <a href="https://github.com/jtcorthorn/os-forge/releases/download/v2.0.0/os-integrate.zip">OS Integrate</a>. Each includes a guide in English and Spanish.</noscript>
 <footer><a href="https://github.com/jtcorthorn/os-forge">GitHub ↗</a><a id="next"></a></footer>
 <script>
 const $=id=>document.getElementById(id), params=new URLSearchParams(location.search);
@@ -221,37 +230,115 @@ $('home').href=(offline?'os-forge.html':'../')+suffix;
 $('think').href=url('supercriterio');$('learn').href=url('os-integrate');$(learn?'learn':'think').setAttribute('aria-current','page');
 $('next').href=url(learn?'supercriterio':'os-integrate');$('next').textContent=(learn?tr('Try Supercriterio','Prueba Supercriterio'):tr('Try OS Integrate','Prueba OS Integrate'))+' →';
 $('lang').textContent=tr('Español','English');$('lang').lang=tr('es','en');
-$('lang').onclick=()=>{const u=new URL(location.href);if(es)u.searchParams.delete('lang');else u.searchParams.set('lang','es');if(learn){u.searchParams.set('confirmed',$('confirmed').checked?'1':'0');u.searchParams.set('chosen',$('chosen').checked?'1':'0')}else u.searchParams.set('fee',$('fee').value);location.href=u.href};
-const title=learn?tr('Leave a decision<br><em>you can find.</em>','Deja una decisión<br><em>fácil de recuperar.</em>'):tr('Which quote<br><em>costs less?</em>','¿Qué oferta<br><em>cuesta menos?</em>');
-const lead=learn?tr('Close a session with the decision, the evidence and the next action in one place. Try it with Alex’s studio move.','Cierra la sesión con la decisión, su respaldo y el próximo paso en un solo lugar. Pruébalo con la mudanza de Alex.'):tr('Alex needs packing and a move up two flights of stairs. North quoted $850. South quoted $780. One missing fee could change the choice.','Alex necesita embalaje y subir dos pisos por escalera. North cotizó $850 y South, $780. Un recargo pendiente puede cambiar la elección.');
-const thinkBoard='<h3>'+tr('What’s included?','¿Qué incluye cada oferta?')+'</h3><div class="quote"><div class="row"><b>North</b><output class="sum" id="north" for="fee"></output></div><div class="track" aria-hidden="true"><span class="bar"></span><span id="extra" class="fees"></span></div><small>'+tr('$850 with packing + stairs fee','$850 con embalaje + recargo por escaleras')+'</small></div><div class="quote"><div class="row"><b>South</b><span class="sum">$900</span></div><div class="track" aria-hidden="true"><span class="shade"></span></div><small>'+tr('$780 + $120 packing, stairs included','$780 + $120 de embalaje, escaleras incluidas')+'</small></div><div class="slider"><div class="row"><label for="fee">'+tr('North’s stairs fee','Recargo de North')+'</label><output class="sum" id="cost" for="fee"></output></div><input id="fee" type="range" min="0" max="150" step="5" value="75"><div class="row ticks"><span>$0</span><button id="tie">'+tr('Find the tie','Ver empate')+' ↗</button><span>$150</span></div></div><div class="answer" id="verdict" role="status"></div>';
-const row=(a,b)=>'<div class="note"><b>'+a+'</b><span>'+b+'</span></div>';
-const learnBoard='<h3>'+tr('Studio move','Mudanza del estudio')+'</h3><label class="check"><input type="checkbox" id="confirmed">'+tr('North confirms a $75 stairs fee','North confirma un recargo de $75')+'</label><label class="check"><input type="checkbox" id="chosen" disabled>'+tr('Alex chooses South','Alex elige a South')+'</label><div aria-live="polite" id="record"></div><p class="sample">'+tr('First confirm the fee. Then record Alex’s decision. A quote alone cannot authorize a booking.','Confirma el recargo y luego registra la elección de Alex. Una cotización por sí sola no autoriza la reserva.')+'</p>';
-const prompt=learn?tr('Close and integrate. North quoted $850 with packing. South quoted $900 with packing and stairs. Alex will confirm the date before booking.','Reflexiona e integra. North cotizó $850 con embalaje. South cotizó $900 con embalaje y escaleras. Alex verificará la fecha antes de reservar.'):tr('Use Supercriterio. North quoted $850 including packing. South quoted $780 plus $120 for packing, stairs included.','Aplica supercriterio. North cotizó $850 con embalaje. South cotizó $780 más $120 de embalaje, escaleras incluidas.');
-$('app').innerHTML='<section><div><p class="eyebrow">'+(learn?tr('03 / LEARN','03 / APRENDE'):tr('02 / THINK','02 / PIENSA'))+' &nbsp; · &nbsp; '+name+'</p><h1>'+title+'</h1><p class="lead">'+lead+'</p><div class="calls"><a class="cta" href="'+gh+'releases/download/v1.2.0/'+slug+'.zip">'+tr('Download skill','Descargar skill')+' ↓</a><a class="repo" href="'+gh+'tree/main/assets/blueprint/00_System/Skills/'+slug+'">GitHub ↗</a></div><p class="meta">'+tr('Standalone ZIP · English + Spanish · MIT','ZIP independiente · Inglés y español · MIT')+'</p></div><div class="board"><div class="eyebrow">'+tr('INTERACTIVE EXAMPLE · FICTIONAL DATA','EJEMPLO INTERACTIVO · DATOS FICTICIOS')+'</div>'+(learn?learnBoard:thinkBoard)+'</div></section>'+
+// Parallel projection of the two fictional elevations, drawn in local coordinates.
+function pavilion(v=2,large=false) {
+  const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+  const plinth='M98 166 346 105 554 153 303 215Z';
+  const trees=[[57,170,1],[99,147,.61],[561,158,.91],[588,148,.54],[178,125,.56]];
+  const people=[[181,182,.68],[206,187,.86],[405,185,.75],[421,183,.76]];
+  const outline=v===2?'M88 87 333 32 565 82 309 148Z':'M88 87 210 35 333 32 565 82 427 71 309 124Z';
+  const skirt=v===2?'M88 87 309 148 565 82V94L309 161 88 98Z':'M88 87 309 124 427 71 565 82V94L427 84 309 137 88 98Z';
+  const edge=x=>v===2?157-.26*x:(x<118?134-.45*x:81+.08*(x-118));
+  return `<svg class="elevation ${large?'hero-plan':''}" viewBox="0 0 640 260" role="img" aria-label="${tr('River Pavilion façade, version ','Fachada de River Pavilion, versión ')+v}" xmlns="http://www.w3.org/2000/svg">
+  <g stroke="currentColor" fill="none" stroke-width="1.1" stroke-linejoin="round">
+  <g opacity=".46" stroke-width=".75"><path d="M23 151 312 76 613 146M22 171 325 97 617 164M31 199 283 255M346 238 615 170M94 61V195M309 128V242M566 52V188M315 19V245" stroke-dasharray="4 4"/>
+  ${repeat(26,i=>`<path d="M${24+i*22} ${191+16*Math.sin(i*7)}l${30+i%4*9} ${i%2?0:2}"/>`)}
+  ${repeat(12,i=>`<path d="M${68+i*39} ${223+11*Math.cos(i)}h${25+i%5*11}"/>`)}
+  </g>
+  ${trees.map(([x,y,s])=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0V-68M0-26 -19-47M0-39 19-62M-6-32 -5-51M6-47 7-71"/><path d="M-17-28Q-33-27-28-44Q-40-47-29-62Q-35-80-18-77Q-15-92-1-85Q14-94 16-79Q34-80 29-62Q40-50 27-43Q32-25 15-30Q7-22-2-29Q-10-20-17-28Z" fill="#adceff" fill-opacity=".23"/><path stroke-width=".65" d="M-24-42 -13-34M-29-52 -11-39M-22-54 -7-43M-23-61 -13-53M12-38 24-50M9-42 24-58M15-58 24-68M18-68 23-73"/></g>`).join('')}
+  <path d="${plinth}" fill="#d9e5ff"/><path d="M98 166V173L303 222 554 160V153L303 215Z" fill="#b4c9fc"/>
+  <path d="M303 215V222M181 187 149 196 236 217 270 207M163 193 248 214M176 189 260 211"/>
+  <path d="M129 159 309 205 515 153V81L308 122 129 81Z" fill="#eff5ff"/>
+  <path d="M309 205V129L515 80V153Z" fill="#c8dafa"/>
+  ${repeat(12,i=>`<path d="M${129+i*15} ${159+i*3.83}v-86"/>`)}
+  ${repeat(12,i=>`<path d="M${309+i*17} ${205-i*4.3}v-85"/>`)}
+  <path d="M129 151 309 198 515 146M130 119 309 166 515 112" stroke-width=".8"/>
+  <path d="M262 193v-38l28 7v38M275 159v38M270 177v6M280 180v6" fill="#fff"/>
+  <path d="${outline}" fill="#fff" class="outline" stroke-width="2"/>
+  ${v===2?repeat(20,i=>`<path d="M${100+i*12} ${84.3-i*2.7}l222 ${60.5-i*.57}" opacity=".32"/>`):'<path d="M210 35 427 71 333 32M210 35 309 124" fill="#d3e2fe"/>'}
+  <path d="${skirt}" fill="${v===2?'#e6fa61':'#a1bbff'}" stroke-width="2" class="outline"/>
+  ${repeat(v===2?8:16,i=>{const x=i*(v===2?29:14);return `<path d="M${309+x} ${edge(x)}V${206-.25*x}" stroke-width="${v===2?3:2}"/>`})}
+  <path d="M121 107V160M186 125V176M247 144V192M309 148V207M534 102V150" stroke-width="3"/>
+  ${people.map(([x,y,s])=>`<g transform="translate(${x} ${y}) scale(${s})" stroke-width="1.8"><circle cy="-30" r="3.1" fill="white"/><path d="M-4 0 0-15 3 0M-1-15V-26M-6-14 -4-23 0-25 4-22 6-15" /></g>`).join('')}
+  <g stroke-width=".9"><path d="M14 18h20m-10-10v20M606 18h20m-10-10v20M14 242h20m-10-10v20M606 242h20m-10-10v20M63 20H176M63 15V25M120 15V25M176 15V25"/>
+  <path d="M462 224 565 198M462 217V231M565 191V205M456 223l12 3M559 197l12 3"/></g>
+  </g></svg>`;
+}
+const h=Math.min(16,Math.max(8,Number(params.get('hour'))||11));
+const hour=()=>learn?Math.round(h):Number($('hour').value);
+const when=t=>String(t).padStart(2,'0')+':00';
+const title=learn?tr('What should the next session <em>remember?</em>','¿Qué debe recordar <em>la próxima sesión?</em>'):tr('Which façade should we <em>present?</em>','¿Qué fachada <em>presentamos?</em>');
+const lead=learn?tr('River Pavilion has a design review on Friday. Record what the client approved, what Mia decided and what still needs checking.','River Pavilion tiene una revisión de diseño el viernes. Registra qué aprobó el cliente, qué decidió Mia y qué falta verificar.'):tr('Forma Studio prefers the folded roof in V3. The client has approved V2. Mia, the lead architect, needs a decision by Thursday at noon for Friday’s presentation.','Forma Studio prefiere la cubierta plegada de la V3. El cliente aprobó la V2. Mia, la arquitecta responsable, debe decidir a más tardar el jueves a mediodía para presentar el viernes.');
+const plans='<div class="models">'+[2,3].map(v=>'<figure id="panel'+v+'">'+pavilion(v)+'<figcaption><b>V'+v+'</b> · '+(v===2?tr('Level roof','Cubierta plana'):tr('Folded roof','Cubierta plegada'))+'</figcaption></figure>').join('')+'</div>';
+const check='<label class="check"><input type="checkbox" id="confirmed">'+tr('Written approval for V3 arrives','Llega la aprobación escrita de la V3')+'</label>';
+const thinkBoard='<h3>River Pavilion</h3>'+plans+check+'<div class="slider"><label class="row" for="hour"><span>'+tr('Thursday · Simulate approval at','Jueves · Simular aprobación a las')+'</span><output class="sum" id="time" for="hour"></output></label><input type="range" id="hour" min="8" max="16" step="1" value="11"><div class="row ticks"><span>08:00</span><button id="noon">'+tr('12:00 cut-off','12:00 límite')+'</button><span>16:00</span></div></div><div class="answer" id="pick" role="status"></div>';
+const learnBoard='<h3>River Pavilion</h3>'+plans+check+'<p class="timing" id="replytime"></p><label class="check"><input type="checkbox" id="chosen">'+tr('Mia confirms the presentation version','Mia confirma la versión que se presentará')+'</label><div id="record" aria-live="polite"></div>';
+
+$('app').innerHTML='<section><div><p class="eyebrow">'+(learn?tr('03 / LEARN','03 / APRENDE'):tr('02 / THINK','02 / PIENSA'))+' &nbsp; · &nbsp; '+name+'</p><h1>'+title+'</h1><p class="lead">'+lead+'</p><div class="calls"><a class="cta" href="'+gh+'releases/download/v2.0.0/'+slug+'.zip">'+tr('Download skill','Descargar skill')+' ↓</a><a class="repo" href="'+gh+'tree/main/assets/blueprint/00_System/Skills/'+slug+'">GitHub ↗</a></div><p class="meta">'+tr('Standalone ZIP · English + Spanish · MIT','ZIP independiente · Inglés y español · MIT')+'</p></div><div class="board"><div class="eyebrow">'+tr('Forma Studio · Interactive simulation','Forma Studio · Simulación interactiva')+'</div>'+(learn?learnBoard:thinkBoard)+'</div></section>'+
 '<section><div class="sectiontext"><h2>'+tr('What changes?','¿Qué cambia?')+'</h2><p>'+tr('Illustrative responses to the same facts. This demo runs locally and uses no AI.','Dos respuestas ilustrativas a los mismos hechos. La demostración funciona de forma local y sin IA.')+'</p></div><div class="examples"><div class="example"><b>'+tr('A quick answer','Una respuesta rápida')+'</b><p id="quick"></p></div><div class="example"><b>'+tr('With ','Con ')+name+'</b><p id="better"></p></div></div></section>'+
 '<section><div class="sectiontext"><h2>'+tr('Try it in a chat.','Pruébalo en un chat.')+'</h2><p>'+tr('Unzip the folder. Ask your AI assistant to read the included SKILL.md, then paste this example. You can use the skill without OS Forge.','Descomprime la carpeta. Pide a tu asistente que lea el archivo SKILL.md y pega este ejemplo. Puedes usar el skill sin instalar OS Forge.')+'</p><p class="meta">'+tr('For Codex, put the folder in','En Codex, coloca la carpeta en')+' <span class="code">~/.agents/skills/</span> '+tr('and start a new session.','y abre una sesión nueva.')+'</p></div><div class="prompt"><p id="text"></p><button id="copy">'+tr('Copy prompt','Copiar instrucción')+' ↗</button><span id="status" class="status" role="status"></span></div></section>';
+const more=$('next');
+const note=(a,b)=>'<div class="note"><b>'+a+'</b><span>'+b+'</span></div>';
+const openTour=tr('Explore the project files','Explorar el proyecto');
+const guide=document.createElement('a');
+guide.href=(offline?'os-forge.html':'../')+'?mode=company&step=4'+(es?'&lang=es':'')+'#workspace';
+guide.textContent=openTour+' ↗';guide.className='more';document.querySelector('.sectiontext').append(guide);
+function stateUrl(dest){
+ const u=new URL(dest,location.href);
+ u.searchParams.set('hour',hour());
+ u.searchParams.set('confirmed',$('confirmed').checked?'1':'0');
+ if(learn)u.searchParams.set('chosen',$('chosen').checked?'1':'0');
+ return u;
+}
+$('lang').onclick=()=>{
+ const u=stateUrl(location.href);
+ if(es)u.searchParams.delete('lang');else u.searchParams.set('lang','es');
+ location.href=u.href;
+};
 function update(){
- $('status').textContent='';
+ const approved=$('confirmed').checked;
+ const timely=approved&&hour()<=12;
+ const final=learn&&$('chosen').checked;
+ const version=timely?'V3':'V2';
+ const evidence=approved?
+ tr('The client approved V3 in writing on Thursday at ','El cliente aprobó la V3 por escrito el jueves a las ')+when(hour())+'.':
+ tr('V2 is approved. No written approval for V3 is on file.','La V2 está aprobada. No consta aprobación escrita de la V3.');
+ const answer=timely?
+ tr('Present V3. Its written approval arrived by noon, leaving time to prepare the preferred design.','Presentar la V3. Su aprobación escrita llegó a tiempo para preparar el diseño preferido.'):
+ approved?tr('Keep V2 for Friday. V3 is approved, but the reply arrived after the preparation cut-off.','Mantener la V2 para el viernes. La V3 está aprobada, pero la respuesta llegó después de la hora límite.'):
+ tr('Prepare V2 now. Switch to V3 only if written approval arrives by Thursday at 12:00.','Preparar la V2. Cambiar a la V3 solo si la aprobación escrita llega el jueves a las 12:00 o antes.');
+ const facts=tr('Forma Studio prefers V3 for Friday’s River Pavilion presentation. V2 is approved and remains available. The team must lock its choice by Thursday at noon. ','Forma Studio prefiere la V3 para presentar River Pavilion el viernes. La V2 sigue aprobada y disponible. El equipo debe decidir a más tardar el jueves al mediodía. ')+evidence;
+ $('panel2').classList.toggle('active',!timely);$('panel3').classList.toggle('active',timely);
  if(learn){
-  const confirmed=$('confirmed').checked;
-  $('chosen').disabled=!confirmed;if(!confirmed)$('chosen').checked=false;
-  const yes=$('chosen').checked;
-  $('record').innerHTML=row(tr('Decision','Decisión'),yes?tr('<mark>Choose South.</mark> No booking yet.','<mark>Elegir a South.</mark> Sin reserva aún.'):confirmed?tr('<mark>Pending.</mark> South costs $25 less.','<mark>Pendiente.</mark> South cuesta $25 menos.'):tr('<mark>Still open.</mark> Compare full costs.','<mark>Pendiente.</mark> Comparar costos totales.'))+
-   row(tr('Evidence','Respaldo'),confirmed?tr('North confirmed $925 in total. South costs $900.','North confirmó un total de $925. South cuesta $900.'):tr('South includes stairs. North’s fee is unknown.','South incluye las escaleras. Falta el recargo de North.'))+
-   row(tr('Next','Acción'),yes?tr('Alex checks the date with South before booking.','Alex verifica la fecha con South antes de reservar.'):confirmed?tr('Alex decides which mover to use.','Alex decide qué empresa contratar.'):tr('Alex asks North about stairs, then checks the date.','Alex pregunta por las escaleras a North y luego verifica la fecha.'));
-  $('quick').textContent=tr('“We talked about two movers. Follow up later.”','«Hablamos de dos empresas. Hay que hacer seguimiento».');
-  $('better').textContent=yes?tr('“South is $25 cheaper. Alex will check the date. The booking is still open. Next time, request a price with packing and stairs included.”','«South cuesta $25 menos. Alex verificará la fecha. Falta reservar. La próxima vez, pide el precio con embalaje y escaleras incluidos».'):confirmed?tr('“South costs $25 less. Alex still needs to choose a mover. No booking has been made.”','«South cuesta $25 menos. Alex aún tiene que elegir empresa. No hay reserva».'):tr('“No decision yet. Alex will confirm the stairs fee. Keep the two quotes with the project and reopen the choice when North replies.”','«Decisión pendiente. Alex confirmará el recargo. Conserva las dos cotizaciones y retoma la comparación cuando responda North».');
-  $('text').textContent=prompt+(yes?tr(' North confirmed $75 for stairs. We chose South.',' North confirmó $75 por las escaleras. Elegimos a South.'):confirmed?tr(' North confirmed $75 for stairs. Alex has not decided yet.',' North confirmó $75 por las escaleras. Alex aún no ha decidido.'):tr(' Alex must ask North for its stairs fee first. We have not chosen yet.',' Alex debe consultar primero el recargo de North. Todavía no hemos elegido.'))+tr(' Prepare the note in chat only.',' Prepara la nota solo en el chat.');
+   $('replytime').textContent=approved?tr('Thursday at ','Jueves a las ')+when(hour())+(timely?tr(' · In time',' · A tiempo'):tr(' · After the cut-off',' · Fuera de plazo')):tr('Mia will check again by Thursday at noon.','Mia lo comprobará el jueves al mediodía.');
+   const decision=final?tr('Mia selected ','Mia eligió la ')+version+tr(' for Friday.',' para el viernes.'):tr('Proposed for Friday · ','Propuesta para el viernes · ')+version;
+   const action=final?tr('Mia will prepare the slides. Nothing has been sent.','Mia preparará las láminas. No se ha enviado nada.'):
+    approved?tr('Mia must confirm the presentation version.','Mia debe confirmar la versión que se presentará.'):tr('Mia will check for written approval at noon and confirm the choice.','Mia revisará la aprobación escrita al mediodía y confirmará la elección.');
+   $('record').innerHTML=note(tr('Evidence','Evidencia'),evidence)+note(tr('Decision','Decisión'),decision)+note(tr('Next step','Pendiente'),action)+note(tr('Lesson','Lección'),tr('Record the approved revision and the reply time together.','Registrar juntos la revisión aprobada y la hora de respuesta.'));
+   $('quick').textContent=tr('We looked at both design options.','Revisamos las dos opciones de diseño.');
+   $('better').textContent=decision+' '+evidence+' '+action;
+   $('text').textContent=tr('Close and integrate. ','Reflexiona e integra. ')+facts+' '+decision+' '+action+tr(' Prepare a note in chat only. Include the lesson and flag anything still unconfirmed.',' Prepara la nota solo en el chat. Incluye el aprendizaje y señala lo que falta por confirmar.');
  }else{
-  const f=+$('fee').value,d=f-50,who=d>0?'South':'North';
-  $('cost').textContent='$'+f;$('north').textContent='$'+(850+f);$('extra').style.width=(f/10)+'%';
-  $('verdict').textContent=d?who+tr(' costs $',' cuesta $')+Math.abs(d)+tr(' less. They tie at a $50 fee.',' menos. Con un recargo de $50 empatan.'):tr('Both cost $900. Check availability next.','Ambas cuestan $900. Compara la disponibilidad.');
-  $('quick').textContent=tr('“Choose South. Its quote starts at $780.”','«Elige a South. Su oferta parte en $780».');
-  $('better').textContent=tr('“Ask North for a written total first. Below $50 for stairs, North wins. Above $50, South wins. At $','«Pide primero el total por escrito a North. Si el recargo es inferior a $50, conviene North. Si es mayor, South. Con $')+f+(d?tr(', choose ',', elige a ')+who:tr(', they tie',', empatan'))+tr('.”','».');
-  $('text').textContent=prompt+tr(' North’s stairs fee is unknown. What should I check? What if the fee is $',' Falta el recargo de North por escaleras. ¿Qué debo averiguar? ¿Qué pasa si el recargo es de $')+f+'?';
- }}
-if(learn){$('confirmed').checked=params.get('confirmed')==='1';$('chosen').checked=params.get('chosen')==='1';$('chosen').onchange=update;$('confirmed').onchange=update}else{if(params.has('fee')&&/^\d{1,3}$/.test(params.get('fee')))$('fee').value=params.get('fee');$('fee').oninput=update;$('tie').onclick=()=>{$('fee').value='50';update()}}update();
+   $('time').textContent=when(hour());
+   $('hour').setAttribute('aria-valuetext',when(hour())+tr(' Thursday',' del jueves'));
+   $('pick').textContent=answer;
+   $('quick').textContent=tr('Show the newest version.','Presentemos la versión más reciente.');
+   $('better').textContent=answer+' '+tr('Mia should verify the client’s message before changing the presentation.','Mia debe comprobar el mensaje del cliente antes de cambiar la presentación.');
+   $('text').textContent=tr('Use Supercriterio. ','Aplica supercriterio. ')+facts+tr(' What should we present, and what would change your recommendation?',' ¿Qué presentamos y qué haría cambiar tu recomendación?');
+ }
+ const destination=stateUrl(url(learn?'supercriterio':'os-integrate')).href;
+ more.href=destination;$(learn?'think':'learn').href=destination;
+}
+$('confirmed').checked=params.get('confirmed')==='1';
+$('confirmed').onchange=update;
+if(learn){$('chosen').checked=params.get('chosen')==='1';$('chosen').onchange=update}
+else{
+ $('hour').value=String(Math.round(h));
+ $('hour').oninput=()=>{$('confirmed').checked=true;update()};
+ $('noon').onclick=()=>{$('hour').value=12;$('confirmed').checked=true;update()};
+}
+update();
+
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('text').textContent);$('status').textContent=tr('Copied.','Copiado.')}catch{const r=document.createRange();r.selectNodeContents($('text'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('status').textContent=tr('Selected. Use Copy.','Texto seleccionado. Usa Copiar.')}};
 </script>
 </body></html>

@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>OS Forge · Build your own personal operating system with AI</title>
-<meta name="description" content="Give your AI assistant a map of your files, an editable set of playbooks and a way to resume your work. Explore a sample workspace and install OS Forge.">
+<title>OS Forge · Your files. Your structure. Any AI.</title>
+<meta name="description" content="Explore a personal or company workspace. Watch an assistant follow folder maps, check an approval and save the result for the next chat.">
 <style>/* Copyright 2022 The Figtree Project Authors (https://github.com/erikdkennedy/figtree)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -284,28 +284,162 @@ footer{font-size:15px;gap:14px;flex-wrap:wrap;padding:20px 0 32px;border-top:1px
 #lang{color:var(--blue);font-size:16px;font-weight:600}#skills{align-items:center}.choices>div{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--ink);gap:12px;flex-wrap:wrap;padding:10px 0}.choices>div:last-child{border-bottom:1px solid var(--ink)}.choices a{color:var(--blue);font-weight:650;font-size:clamp(19px,1.68vw,26px);display:inline-flex;align-items:center;min-height:44px;text-underline-offset:5px}.choices a:first-child:after{content:" ↗";white-space:pre}.choices a+a{font-size:15px;color:var(--ink)}.try{margin-top:10px;font-size:17px}.model .big{font-variant-ligatures:none}
 @container(max-width:850px){nav{gap:15px}nav a[href="#workspace"]{display:none}}
 @container(max-width:640px){header{flex-wrap:wrap;padding-top:8px;gap:0}nav{width:100%;justify-content:space-between}nav a[href="#workspace"]{display:inline-flex}#lang{position:absolute;right:var(--edge);top:8px}.word{min-height:44px}nav a{font-size:15px}.choices>div{gap:0 12px}.choices a:first-child{font-size:19px}html[lang="es"] h1{font-size:clamp(38px,11.6vw,64px)}}
+/* A working file browser, with the same layers as the cover illustration. */
+h1{font-size:clamp(43px,6.05cqw,94px);white-space:normal;line-height:.95}
+.hero-actions,.modes,.player,.barline,.trail,.legend-row,.compass,.maplink,.askline{display:flex;align-items:center}
+.hero-actions{gap:10px 24px;flex-wrap:wrap;margin:16px 0 0}
+.hero-actions .guide{margin:0}
+.hero-actions .primary{min-height:46px;padding:10px 16px;gap:14px;margin:0}
+#workspace{padding:clamp(30px,3.3cqw,56px) 0}
+#workspace h2{font-size:clamp(36px,4cqw,60px);margin:0}
+.barline,.compass{justify-content:space-between;gap:16px;flex-wrap:wrap}
+.modes{border:1px solid var(--ink);width:max-content;max-width:100%;background:white;border-radius:30px;padding:3px;gap:3px}
+.modes button{border-radius:26px;font-weight:650;font-size:16px;padding:10px 20px;text-align:center;line-height:1.18;min-height:40px}
+.modes button[aria-pressed=true]{background:var(--ink);color:white}
+.modes button[aria-pressed=false]:hover{background:#eef2ff;color:var(--blue)}
+#ask{font:500 clamp(23px,2.2cqw,35px)/1.19 var(--title);letter-spacing:-.025em;max-width:52ch;text-wrap:balance}
+.askline{gap:16px;margin:24px 0 18px;min-height:2.7em}
+.askline>svg{color:var(--blue);flex-shrink:0}
+.forge{border:1.5px solid var(--ink);background:white;box-shadow:5px 5px 0 var(--ink);margin-right:5px}
+.compass{padding:7px 16px 7px 20px;background:var(--blue);color:white;gap:8px}
+.player{gap:6px}
+.player button{min-width:42px;min-height:42px;display:flex;justify-content:center;align-items:center;gap:9px;color:white;border-radius:4px;font-weight:650;font-size:16px}
+.player button:not(:disabled):hover{background:#0d2b93}
+.player button:disabled{opacity:.42;cursor:default}
+.player button:focus-visible,.compass button:focus-visible{outline:3px solid #e6fa61;outline-offset:1px}
+#play{background:#e6fa61;color:var(--ink);padding:7px 16px;min-width:126px}
+#play:hover{background:white}
+#workspace-name{display:flex;align-items:center;gap:10px;font-weight:650;letter-spacing:-.02em;font-size:20px}
+.fileview{display:grid;grid-template-columns:minmax(270px,29%) minmax(0,1fr)}
+#navtree{padding:15px 10px;height:clamp(425px,34cqw,510px);overflow:auto;background:#efeee7;border-right:1px solid var(--ink);scrollbar-width:thin;scrollbar-color:#b4b7ba transparent}
+.node{position:relative;display:flex;align-items:center;min-height:34px;font-size:clamp(15px,1.15cqw,18px);font-weight:500;width:100%;gap:8px;padding:4px 5px 4px calc(8px + var(--depth)*16px);overflow-wrap:anywhere;line-height:1.35;letter-spacing:-.012em}
+.node svg,.maplink svg{flex-shrink:0}.node svg{color:#375bd0}
+.node.file-node{font:400 clamp(13px,1.04cqw,16px)/1.32 var(--mono);padding-left:calc(23px + var(--depth)*16px)}
+.node .carat{height:7px;width:7px;border-bottom:1.6px solid currentColor;border-right:1.6px solid currentColor;transform:rotate(-45deg);margin-right:1px;flex-shrink:0}
+.node[aria-expanded=true] .carat{transform:rotate(45deg);margin-top:-4px}
+.node:hover{background:#fff}.node.in-path{color:#15389f;font-weight:700}
+.node[aria-current]{background:#e6fa61;color:#15181f;font-weight:700}
+.node:focus-visible{outline-offset:-2px}
+.node[aria-current]:before{content:"";position:absolute;inset:0 auto 0 0;background:#1a3fbd;width:3px}
+#preview{height:clamp(425px,34cqw,510px);overflow:auto;position:relative;scrollbar-width:thin}
+.trail{gap:6px;padding:9px clamp(15px,2.4cqw,38px);flex-wrap:wrap;border-bottom:1px solid #d3d3c9;font:14px/1.38 var(--mono);min-height:48px;color:var(--mute)}
+.trail button{font:inherit;color:var(--blue);min-height:28px;overflow-wrap:anywhere}
+.trail b{font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+.trail button:hover{text-decoration:underline}
+#sheet{padding:clamp(18px,2cqw,34px) clamp(15px,2.4cqw,38px);font:400 clamp(16px,1.26cqw,20px)/1.42 Figtree,sans-serif;overflow-wrap:anywhere}
+#sheet h3{font-size:clamp(31px,3.15cqw,49px);line-height:1.04;margin:0 0 11px}
+#sheet h4{font-size:1em;margin:0}
+#sheet p{max-width:67ch}
+#sheet p+p{margin-top:12px}
+#sheet .bodycopy{max-width:62ch}
+#sheet .bodycopy b{color:var(--blue)}
+.sheetlinks{margin-top:16px;display:grid}
+.maplink{border-top:1px solid #c8cbd0;font-size:1em;color:var(--blue);font-weight:620;padding:8px 2px;gap:10px;line-height:1.24;width:100%;min-height:43px;overflow-wrap:anywhere}
+.maplink:after{content:"↗";margin-left:auto}
+.maplink:focus-visible{outline-offset:-2px}
+.maplink:hover{background:#edf2ff}
+#sheet .tag{font:14px/1.35 var(--mono);color:var(--blue);margin:0 0 13px}
+mark,.flag{background:#e6fa61;padding:1px 4px;color:var(--ink)}
+.floor{display:flex;align-items:baseline;gap:8px;justify-content:space-between;font-size:.92em;line-height:1.3;padding:8px 0;border-top:1px solid #d3d3ca}
+.floor code{font-size:.9em;white-space:normal;color:var(--blue);text-align:right}
+.plates{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:15px 0}
+.elevation{display:block;width:100%;max-height:216px;color:var(--blue);background-color:#f6f9ff;background-image:radial-gradient(#3959ad3d .8px,transparent .85px);background-size:12px 12px}
+.plates .elevation{max-height:132px}
+.plates figcaption{font-size:.92em;margin-top:7px}
+.hero-plan{height:clamp(130px,13cqw,205px);margin:12px 0 0}
+.annotate{display:grid;grid-template-columns:minmax(170px,29%) 1fr;align-items:center;border-top:1.5px solid var(--ink);background:#eaf0ff;min-height:86px}
+#stepname{padding:14px 20px;font-weight:700;font-size:18px;line-height:1.25;color:#122d8d;display:flex;align-items:center;gap:12px}
+#stepname span{font:14px var(--mono);white-space:nowrap;color:var(--mute)}
+#explanation{padding:12px clamp(15px,2.4cqw,38px);font-size:clamp(16px,1.25cqw,19px);line-height:1.41;max-width:77ch}
+#steps{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:14px 5px 6px 0}
+#steps button{height:46px;color:#414858;font-size:15px;display:flex;gap:7px;align-items:center;justify-content:center;position:relative;font-weight:600}
+#steps button:before{content:'';height:3px;background:#c5c8c8;position:absolute;inset:0 0 auto}
+#steps button.past:before{background:#6a85d1}
+#steps button[aria-current]{color:var(--blue)}
+#steps button[aria-current]:before,#steps button:hover:before{background:var(--blue)}
+#steps.running button[aria-current]:after{content:'';height:3px;position:absolute;inset:0 0 auto;background:#b9c9ff;transform-origin:right;animation:countdown 7s linear forwards}
+@keyframes countdown{to{transform:scaleX(0)}}
+#explainers{margin-top:20px;border-block:1px solid var(--line)}
+#explainers summary{font-size:20px;min-height:56px}
+#roles{display:grid;grid-template-columns:1fr 1fr;column-gap:4%;padding:0 0 18px}
+.legend-row{gap:14px;align-items:baseline;border-top:1px solid #d1d1c8;font-size:16px;padding:10px 0}
+.legend-row button{font:600 14px var(--mono);color:var(--blue);flex:0 0 120px;text-decoration:underline;min-height:32px}
+#context-note{font-size:15px;color:var(--mute);line-height:1.45}
+#setup-mode{margin-top:22px}
+#setup-mode button{font-size:16px}
+#setup-description{margin:12px 0;line-height:1.4;font-size:17px}
+#workspace .activepage{animation:turn .36s cubic-bezier(.16,.7,.3,1) both}
+@keyframes turn{from{opacity:.2;transform:translateX(10px)}to{opacity:1;transform:none}}
+@keyframes strokein{from{stroke-dasharray:900;stroke-dashoffset:900}to{stroke-dasharray:900;stroke-dashoffset:0}}
+.elevation .outline{animation:strokein 1.2s ease-out both}
+@container(max-width:920px){
+ .fileview{grid-template-columns:246px minmax(0,1fr)}.node{font-size:15px}
+ .annotate{grid-template-columns:246px minmax(0,1fr)}.node.file-node{font-size:13px}
+ #roles{grid-template-columns:1fr}.trail{font-size:13px}#steps button{font-size:14px}
+ .hero-actions{gap:5px 14px}#play{min-width:112px}
+}
+@container(max-width:760px){
+ h1,html[lang="es"] h1{font-size:clamp(39px,11.7cqw,75px)}
+ .askline{align-items:flex-start;gap:10px;margin:18px 0}.askline>svg{width:22px}
+ .fileview,.annotate{display:block}
+ .barline{gap:12px}
+ #navtree{height:158px;border-right:0;border-bottom:1px solid var(--ink);padding:6px 8px}
+ #navtree.expanded{height:320px}
+ .node{min-height:36px}.node.file-node{font-size:14px}
+ #preview{height:auto;min-height:282px;max-height:395px}
+ .compass{padding:6px 8px 6px 12px}
+ .player{gap:0}.player button{min-width:37px}#play{padding:7px 11px;font-size:15px;min-width:0}
+ #workspace-name{font-size:17px;gap:6px}#workspace-name svg{width:19px}
+ #stepname{font-size:16px;padding:12px 15px 0}#explanation{font-size:16px;padding:7px 15px 14px}
+ #steps button{font-size:0;gap:0;height:36px}#steps button>span{font:14px var(--mono)}
+ .modes button{font-size:15px;padding:8px 14px}#sheet h3{font-size:31px}.trail{gap:3px;padding:6px 14px}
+ #roles .legend-row{display:block}.plates{gap:8px}
+ #skills .choices{margin-top:24px}
+ .hero-plan{height:124px}#explainers summary{font-size:18px}
+ #sheet{padding:16px 14px}.trail button{min-height:25px}
+ .floor{flex-wrap:wrap}
+}
+@container(max-width:480px){.compass{gap:2px}#workspace-name svg{display:none}#workspace-name{font-size:15px}.player button{min-width:32px}#play{padding:7px 9px;font-size:14px;gap:5px}.player button svg{width:14px}.modes button,#setup-mode button{font-size:14px;padding:7px 12px}.forge{box-shadow:3px 3px 0 var(--ink);margin-right:3px}}
+@container(max-width:365px){#workspace-name{font-size:14px}.compass{padding:5px}.player button{min-width:29px}#play{font-size:13px;padding:6px}.modes button{padding:6px 10px}}
+@media(prefers-reduced-motion:reduce){.elevation .outline,#steps.running button[aria-current]:after,#workspace .activepage{animation:none}}
+
+
+html[lang="es"] #bottom .big{font-size:61px}
+html[lang="es"] #middle .big{font-size:79px}
+#raw{margin-left:auto;display:flex;align-items:center;gap:5px;font:600 13px/1.2 Figtree,sans-serif;padding:4px 7px;background:#eef2ff;border-radius:4px}
+#raw[aria-pressed=true]{background:var(--blue);color:#fff}
+#sheet pre{white-space:pre-wrap;margin:0;font:15px/1.62 var(--mono);overflow-wrap:anywhere}
+@media(prefers-reduced-motion:no-preference){
+ #navtree.guided .node.in-path, #navtree.guided .node[aria-current]{animation:follow .49s both ease-out;animation-delay:calc(var(--depth)*.22s)}
+ @keyframes follow{0%{transform:translateX(-5px);background:transparent}50%{background:#e6fa61}100%{transform:none}}
+}
+@container(max-width:760px){#raw{font-size:12px;margin-left:4px}#sheet pre{font-size:13px}#sheet h3{font-size:28px}
+ #sheet{padding:13px 14px}#sheet .bodycopy{line-height:1.32}#sheet .sheetlinks{margin-top:11px}
+ .plates{margin:12px 0}.maplink{font-size:15px}#stepname{padding-top:10px}#explanation{padding-bottom:10px}
+}
 </style></head>
 <body id="home">
 <a class="skip" href="#start">Skip to installation</a>
 <header><a href="#home" class="word"><svg aria-hidden="true" width="38" height="34" viewBox="0 0 38 34" fill="currentColor"><path d="m0 10 19-10 19 10-19 10zM0 14l19 10 19-10v5L19 29 0 19zM0 23l19 10v-1L0 22z"/></svg>OS Forge</a>
-<nav aria-label="Main"><a href="#workspace">Example</a><a href="#skills">Skills</a><a href="#start">Get started</a><a href="https://github.com/jtcorthorn/os-forge">GitHub <span aria-hidden="true">↗</span></a><button id="lang" lang="es">Español</button></nav></header>
+<nav aria-label="Main"><a href="#workspace">Tour</a><a href="#skills">Skills</a><a href="#start">Get started</a><a href="https://github.com/jtcorthorn/os-forge">GitHub <span aria-hidden="true">↗</span></a><button id="lang" lang="es">Español</button></nav></header>
 <main>
 <section class="opening" aria-labelledby="title">
 <div class="intro">
-<h1 id="title">Build your own<br><span>personal OS.</span></h1>
-<p class="lead">OS Forge is a skill for your AI assistant. It turns the files you choose into a workspace of linked notes, projects and playbooks you can open in any text editor.</p><a class="guide try" href="#skills">Explore the two skills ↓</a></div>
+<h1 id="title">Your files.<br>Your structure.<br><span>Any AI.</span></h1>
+<p class="lead">OS Forge is a skill that creates maps and instructions in your folders. Any assistant with file access can follow them to find, save and resume work.</p>
+<div class="hero-actions"><a class="primary" href="#workspace">Explore the folders <span aria-hidden="true">↓</span></a><a class="guide try" href="https://github.com/jtcorthorn/os-forge/releases/download/v2.0.0/os-forge.zip">Download ZIP</a></div></div>
 <div class="switcher">
 <h2 class="layers-title">Explore the three layers</h2>
 <div class="layers" role="group" aria-label="Workspace layers">
 <button data-level="0" aria-controls="note-0" aria-expanded="false"><span>01</span>Your files</button>
-<div id="note-0" class="caption"><p>You choose which documents to use. Your assistant records where they live and checks the originals without moving them.</p><a data-doc="4" href="#file-4">Open a source file ↓</a></div>
+<div id="note-0" class="caption"><p>You choose which documents to use. Your assistant records where they live and checks the originals without moving them.</p><a data-doc="3" href="#workspace">Open a source file ↓</a></div>
 <button data-level="1" aria-controls="note-1" aria-expanded="true"><span>02</span>Your operating system</button>
-<div id="note-1" class="caption"><p>A map connects your folders. Each project keeps its decisions, sources and next steps in plain Markdown, ready for your next session.</p><a data-doc="1" href="#file-1">Explore a workspace map ↓</a></div>
+<div id="note-1" class="caption"><p>A map connects your folders. Each project keeps its decisions, sources and next steps in plain Markdown, ready for your next session.</p><a data-doc="0" href="#workspace">Explore a workspace map ↓</a></div>
 <button data-level="2" aria-controls="note-2" aria-expanded="false"><span>03</span>Your AI assistant</button>
-<div id="note-2" class="caption"><p>Open a new chat and ask where you left off. Your assistant follows the map to the project, reads the sources and finds the open question.</p><a data-doc="3" href="#file-3">See what the assistant finds ↓</a></div>
+<div id="note-2" class="caption"><p>Open a new chat and ask where you left off. Your assistant follows the map to the project, reads the sources and finds the open question.</p><a data-doc="5" href="#workspace">See what the assistant finds ↓</a></div>
 </div></div>
 <figure class="draft"><svg class="model" viewBox="0 0 660 575" xmlns="http://www.w3.org/2000/svg" role="group" aria-labelledby="model-title model-desc">
-<title id="model-title">Inside your personal OS</title><desc id="model-desc">A white sheet of source files, a yellow workspace map and a blue folder for your AI assistant. Select a layer to see what it does.</desc>
+<title id="model-title">Inside your workspace</title><desc id="model-desc">A white sheet of source files, a yellow workspace map and a blue folder for your AI assistant. Select a layer to see what it does.</desc>
 <defs>
 <pattern id="dot" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="#68728a" opacity=".44"/></pattern>
 <pattern id="stripe" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><path d="M0 0V7" stroke="#0a1e44" stroke-width="2"/></pattern>
@@ -328,7 +462,7 @@ footer{font-size:15px;gap:14px;flex-wrap:wrap;padding:20px 0 32px;border-top:1px
 <text x="50" y="41" class="small">01 / INPUT</text>
 <text x="48" y="149" class="big">Files</text>
 <g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M309 145V87H343L360 104V162H323V145Z" opacity=".35"/><path fill="#fffef7" d="M301 98H337L352 113V172H301Z M336 99V114H351 M311 129H341 M311 141H338 M311 153H327"/></g>
-<text x="49" y="230" class="small">Quotes / North.txt</text><path d="M317 207H368V230H317Z" fill="url(#stripe)"/>
+<text x="49" y="230" class="small">Brief / Approval.md</text><path d="M317 207H368V230H317Z" fill="url(#stripe)"/>
 </g></g>
 <g id="middle" class="layer" data-level="1"><g transform="matrix(.91 -.32 .74 .45 64 298)">
 <use href="#page" fill="#0c1535" opacity=".18" transform="translate(0 22)" filter="url(#soft)"/>
@@ -352,45 +486,155 @@ footer{font-size:15px;gap:14px;flex-wrap:wrap;padding:20px 0 32px;border-top:1px
 <rect x="312" y="207" width="55" height="23" fill="url(#wh)"/></g></g></g></svg>
 <figcaption class="control"><button id="join">Stack</button><input id="spread" type="range" aria-label="Layer separation" min="0" max="100" value="100"><button id="apart">Separate</button></figcaption>
 </figure></section>
-<section class="wide explain" id="skills"><div><h2>Build. Think. Learn.</h2><p>Two standalone skills, one studio move. Change a fee to see which quote wins. Then save the decision and see what still needs doing.</p></div>
-<div class="choices"><div><a data-skill="supercriterio" href="skills.html?skill=supercriterio">Think with Supercriterio</a><a href="https://github.com/jtcorthorn/os-forge/releases/download/v1.2.0/supercriterio.zip">Download ZIP</a></div>
-<div><a data-skill="os-integrate" href="skills.html?skill=os-integrate">Learn with OS Integrate</a><a href="https://github.com/jtcorthorn/os-forge/releases/download/v1.2.0/os-integrate.zip">Download ZIP</a></div></div></section>
-<section class="wide" id="workspace">
-<div class="explain"><h2>Open a working<br>example.</h2><p>Alex is moving a studio. Two movers sent quotes, but only one mentioned the stairs. Follow the links from the project note back to each original.</p></div>
-<div class="browser">
-<div class="tree"><div class="folder"><svg width="22" height="19" viewBox="0 0 22 19" fill="currentColor" aria-hidden="true"><path d="M0 0h8l3 3h11v16H0z"/></svg>Alex OS <span>Sample files</span></div><a data-doc="0" aria-controls="file-0" href="#file-0" class="file "><svg viewBox="0 0 18 21" aria-hidden="true" width="17" height="20" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 1H11L16 6V20H2Z M11 1V6H16 M5 10H13 M5 14H11"/></svg>EMPIEZA_AQUI.md</a><a data-doc="1" aria-controls="file-1" href="#file-1" class="file "><svg viewBox="0 0 18 21" aria-hidden="true" width="17" height="20" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 1H11L16 6V20H2Z M11 1V6H16 M5 10H13 M5 14H11"/></svg>MAPA.md</a><p class="directory">00_System / Playbooks</p><a data-doc="2" aria-controls="file-2" href="#file-2" class="file branch"><svg viewBox="0 0 18 21" aria-hidden="true" width="17" height="20" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 1H11L16 6V20H2Z M11 1V6H16 M5 10H13 M5 14H11"/></svg>MAPA.md</a><p class="directory">30_Projects</p><a data-doc="3" aria-controls="file-3" href="#file-3" class="file branch"><svg viewBox="0 0 18 21" aria-hidden="true" width="17" height="20" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 1H11L16 6V20H2Z M11 1V6H16 M5 10H13 M5 14H11"/></svg>Studio-move.md</a><p class="directory">Quotes</p><a data-doc="4" aria-controls="file-4" href="#file-4" class="file branch"><svg viewBox="0 0 18 21" aria-hidden="true" width="17" height="20" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 1H11L16 6V20H2Z M11 1V6H16 M5 10H13 M5 14H11"/></svg>North.txt</a><a data-doc="5" aria-controls="file-5" href="#file-5" class="file branch"><svg viewBox="0 0 18 21" aria-hidden="true" width="17" height="20" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 1H11L16 6V20H2Z M11 1V6H16 M5 10H13 M5 14H11"/></svg>South.txt</a></div>
-<div class="sheets" aria-live="polite"><article id="file-0" class="document" tabindex="-1"><div class="path">EMPIEZA_AQUI.md</div><h3>Start here</h3><p>This is the owner’s guide. It tells you how to open the workspace, choose a playbook and find the last result from a fresh chat.</p><p class="sample-ask">“Read my workspace map. What was I working on, and what do I need to do next?”</p><p>In this example, the map leads to <button data-doc="3">a studio move</button>.</p></article><article id="file-1" class="document" tabindex="-1"><div class="path">MAPA.md</div><h3>Workspace map</h3><p>Alex chose Projects, Travel and Library. Each area has its own map. The workspace also includes a place for new material, a profile and editable instructions for the assistant.</p><ul class="contents"><li>30_Projects/ <button data-doc="3">Studio move</button></li><li>60_Travel/ <span>Trips</span></li><li>80_Library/ <span>Reference material</span></li></ul></article><article id="file-2" class="document" tabindex="-1"><div class="path">00_System / Playbooks / MAPA.md</div><h3>Pick a playbook</h3><p>Start with the result you want. Each playbook gives your assistant a procedure and tells it where to save the work.</p><p>To compare the two quotes, start with <a href="#research">Answer a question with sources</a>. Then <a href="#decide">make a decision</a> once you have the missing cost.</p></article><article id="file-3" class="document" tabindex="-1"><div class="path">30_Projects / Studio-move.md</div><h3>Studio move</h3><p>With packing included, North quoted $850. South quoted $780 plus $120 for packing, or $900 in total.</p><p class="sample-ask">Ask North about the stairs before booking.</p><p>South includes stairs. North hasn’t said whether it charges extra. The $50 difference could disappear.</p><div class="sources"><button data-doc="4">North.txt</button><button data-doc="5">South.txt</button></div></article><article id="file-4" class="document" tabindex="-1"><div class="path">Quotes / North.txt</div><h3>North Studio Movers</h3><p>Move estimate $850. Packing included. Stairs surcharge not specified.</p><p class="sample-ask">The original stays in Quotes.</p><p>Compare it with <button data-doc="5">South.txt</button> or read the <button data-doc="3">project note</button>.</p></article><article id="file-5" class="document" tabindex="-1"><div class="path">Quotes / South.txt</div><h3>South Studio Movers</h3><p>Move estimate $780. Packing costs $120 extra. Stairs included.</p><p class="sample-ask">$780 + $120 = $900 with packing.</p><p>Compare it with <button data-doc="4">North.txt</button> or read the <button data-doc="3">project note</button>.</p></article></div></div>
-<p class="smallprint">A selection from a test workspace. The quotes are fictional. Your own files stay in the folder you choose.</p>
+<section class="wide" id="workspace" aria-labelledby="walk-title">
+ <div class="barline">
+   <h2 id="walk-title">See where the work lives.</h2>
+   <div id="demo-mode" class="modes" role="group" aria-label="Example workspace">
+     <button data-mode="personal" aria-pressed="false">Personal OS</button>
+     <button data-mode="company" aria-pressed="true">Company OS</button>
+   </div>
+ </div>
+ <div class="askline"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M2 3H28V22H15L8 28V22H2Z M8 10H22 M8 15H16" fill="none" stroke="currentColor" stroke-width="2"/></svg><p id="ask"></p></div>
+ <div class="forge">
+  <div class="compass">
+   <div id="workspace-name"></div>
+   <div class="player">
+     <button id="back" type="button" aria-label="Previous step"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="m13 3-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button>
+     <button id="play" type="button">Play tour</button>
+     <button id="forward" type="button" aria-label="Next step"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="m7 3 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button>
+   </div>
+  </div>
+  <div class="fileview">
+    <div id="navtree" role="group" aria-label="Browse example folders"></div>
+    <div id="preview" tabindex="0" role="region" aria-label="Document preview">
+      <div class="trail" id="trail"></div><div id="sheet"></div>
+    </div>
+  </div>
+  <div class="annotate" role="status" aria-atomic="true"><div id="stepname"></div><p id="explanation"></p></div>
+ </div>
+ <div id="steps" role="group" aria-label="Tour steps"></div>
+ <p id="context-note">Interactive simulation with fictional records. Open any folder to explore. Nothing is read from or written to your computer.</p>
+ <details id="explainers"><summary>Where do assistants keep history and experience?</summary><div id="roles"></div></details>
+ <noscript>Open MAPA.md, follow Projects to River Pavilion, then read CONTEXT.md. The client approved V2. V3 remains a draft. Save the review in Deliverables and link it from the project map. A fresh session can start there. <a href="https://github.com/jtcorthorn/os-forge/blob/main/references/company.md">Read the illustrated case as text.</a></noscript>
 </section>
+<section class="wide explain" id="skills"><div><h2>Build. Think. Learn.</h2><p>Try the next two steps at River Pavilion. Decide which façade to present, then record the decision and what Mia still needs to check. Each skill also works on its own.</p></div>
+<div class="choices"><div><a data-skill="supercriterio" href="skills.html?skill=supercriterio">Think with Supercriterio</a><a href="https://github.com/jtcorthorn/os-forge/releases/download/v2.0.0/supercriterio.zip">Download ZIP</a></div>
+<div><a data-skill="os-integrate" href="skills.html?skill=os-integrate">Learn with OS Integrate</a><a href="https://github.com/jtcorthorn/os-forge/releases/download/v2.0.0/os-integrate.zip">Download ZIP</a></div></div></section>
 <section class="explain methods" id="methods"><div><h2>Five playbooks<br>to start with.</h2><p>Choose what you want to do. Each playbook is a Markdown file you can change as you learn what works.</p></div>
 <div><details id="intake"><summary><span>01</span>Organize new material</summary><div class="inside"><p>Record where an original lives and connect it to the right project. Leave unresolved items in the inbox with a specific question.</p><a href="https://github.com/jtcorthorn/os-forge/blob/main/assets/blueprint/00_System/Playbooks/INTAKE.md">Read the playbook on GitHub ↗</a></div></details><details id="research"><summary><span>02</span>Answer a question with sources</summary><div class="inside"><p>Read the relevant files, show which passages support the answer and say what the evidence leaves open.</p><a href="https://github.com/jtcorthorn/os-forge/blob/main/assets/blueprint/00_System/Playbooks/RESEARCH.md">Read the playbook on GitHub ↗</a></div></details><details id="decide"><summary><span>03</span>Make a decision</summary><div class="inside"><p>Compare options against the same criteria. Save the decision, the reasons behind it and the next step.</p><a href="https://github.com/jtcorthorn/os-forge/blob/main/assets/blueprint/00_System/Playbooks/DECIDE.md">Read the playbook on GitHub ↗</a></div></details><details id="continue"><summary><span>04</span>Resume work or hand it over</summary><div class="inside"><p>Reopen the last result, check its sources and pick up the next action without replaying the whole conversation.</p><a href="https://github.com/jtcorthorn/os-forge/blob/main/assets/blueprint/00_System/Playbooks/CONTINUE.md">Read the playbook on GitHub ↗</a></div></details><details id="maintain"><summary><span>05</span>Maintain or recover the OS</summary><div class="inside"><p>Check the paths your assistant follows. Preserve local edits and test recovery on a separate copy before relying on a change.</p><a href="https://github.com/jtcorthorn/os-forge/blob/main/assets/blueprint/00_System/Playbooks/MAINTAIN.md">Read the playbook on GitHub ↗</a></div></details>
 <details><summary><span>+</span>Skills and specialist roles</summary><div class="inside"><p>Start with one assistant and a <a href="https://github.com/jtcorthorn/os-forge/blob/main/assets/blueprint/00_System/Skills/MAPA.md">library of methods</a> for research, writing, spreadsheets, presentations and more.</p><p>The <a href="https://github.com/jtcorthorn/os-forge/blob/main/assets/blueprint/00_System/Skills/agent-fleet/SKILL.md">Agent Fleet guide</a> helps you assign a specialist a recurring responsibility. Running a separate agent requires a compatible tool and your permission.</p></div></details></div>
 </section>
 <section class="explain setup" id="start">
 <div><h2>Build yours.</h2><p>You’ll need an AI assistant with read and write access to your chosen folder, and Python 3.10 or later for the scripts.</p>
-<a class="primary" href="https://github.com/jtcorthorn/os-forge/archive/refs/heads/main.zip">Download OS Forge <span aria-hidden="true">↓</span></a>
+<a class="primary" href="https://github.com/jtcorthorn/os-forge/releases/download/v2.0.0/os-forge.zip">Download OS Forge <span aria-hidden="true">↓</span></a>
 <a class="guide" href="https://github.com/jtcorthorn/os-forge#getting-started">Installation guide on GitHub ↗</a></div>
-<div><ol><li>Unzip the download and keep the complete folder together.</li><li>Point your assistant to <code>SKILL.md</code>. For Codex, put the folder at <code>~/.agents/skills/os-forge</code>.</li><li>Open a separate private folder for your workspace. Paste the request below into your assistant and choose one real task.</li></ol>
-<div class="prompt"><p id="prompt" tabindex="0">Use OS Forge to build my personal OS. Ask what I want to work on first, which folders I already use and what should stay private. Show me the structure before you build it. Keep my originals in place. Help me finish one real task, save the result with links to its sources and leave me a short guide to using and maintaining my OS.</p><div><button id="copy">Copy setup prompt</button><span id="copied" role="status"></span></div></div>
+<div><ol><li>Unzip the download and keep the complete folder together.</li><li>Point your assistant to <code>SKILL.md</code>. For Codex, put the folder at <code>~/.agents/skills/os-forge</code>.</li><li>Open a separate folder for your workspace. Choose your setup below and paste the request into your assistant.</li></ol>
+<div class="modes" id="setup-mode" role="group" aria-label="Installation type"><button data-mode="personal" aria-pressed="false">Personal OS</button><button data-mode="company" aria-pressed="true">Company OS</button></div>
+<p id="setup-description"></p><div class="prompt"><p id="prompt" tabindex="0">Use OS Forge to build my personal OS. Ask what I want to work on first, which folders I already use and what should stay private. Show me the structure before you build it. Keep my originals in place. Help me finish one real task, save the result with links to its sources and leave me a short guide to using and maintaining my OS.</p><div><button id="copy">Copy setup prompt</button><span id="copied" role="status"></span></div></div>
 <p class="after">When you come back, open your workspace and ask your assistant to read <code>MAPA.md</code> and find the last result. Your start guide is in <code>EMPIEZA_AQUI.md</code>.</p>
 </div></section>
 <footer><span>OS Forge · <a href="https://github.com/jtcorthorn/os-forge/blob/main/THIRD_PARTY_NOTICES.md">Credits and licenses</a></span><a href="#home">Back to top ↑</a></footer></main>
-<noscript><style>.control,#copy,.layers-title{display:none}.layers button{pointer-events:none}.document+.document{border-top:1px solid #777}.document button{color:inherit;text-decoration:none;cursor:auto}.model .layer{cursor:default}#lang{color:var(--blue);font-size:16px;font-weight:600}#skills{align-items:center}.choices>div{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--ink);gap:12px;flex-wrap:wrap;padding:10px 0}.choices>div:last-child{border-bottom:1px solid var(--ink)}.choices a{color:var(--blue);font-weight:650;font-size:clamp(19px,1.68vw,26px);display:inline-flex;align-items:center;min-height:44px;text-underline-offset:5px}.choices a:first-child:after{content:" ↗";white-space:pre}.choices a+a{font-size:15px;color:var(--ink)}.try{margin-top:10px;font-size:17px}.model .big{font-variant-ligatures:none}
-@container(max-width:850px){nav{gap:15px}nav a[href="#workspace"]{display:none}}
-@container(max-width:640px){header{flex-wrap:wrap;padding-top:8px;gap:0}nav{width:100%;justify-content:space-between}nav a[href="#workspace"]{display:inline-flex}#lang{position:absolute;right:var(--edge);top:8px}.word{min-height:44px}nav a{font-size:15px}.choices>div{gap:0 12px}.choices a:first-child{font-size:19px}html[lang="es"] h1{font-size:clamp(38px,11.6vw,64px)}}
-</style></noscript>
+<noscript><style>.forge,.control,#copy,.modes,#steps,#ask,.askline,#roles,#explainers,.layers-title,#lang{display:none}.model .layer{cursor:default}</style></noscript>
 <script>
 const spanish=new URLSearchParams(location.search).get('lang')==='es';
 if(spanish){
- document.documentElement.lang='es'; document.title='OS Forge · Crea tu propio sistema con IA';
- const glossary={"Skip to installation": "Ir a la instalación", "Example": "Ejemplo", "Get started": "Empezar", "Build your own": "Crea tu propio", "personal OS.": "sistema con IA.", "OS Forge is a skill for your AI assistant. It turns the files you choose into a workspace of linked notes, projects and playbooks you can open in any text editor.": "OS Forge es un skill para tu asistente de IA. Convierte los archivos que elijas en un espacio de notas, proyectos y procedimientos conectados que puedes abrir en cualquier editor de texto.", "Explore the three layers": "Explora las tres capas", "Your files": "Tus archivos", "You choose which documents to use. Your assistant records where they live and checks the originals without moving them.": "Tú eliges los documentos. Tu asistente registra dónde están y comprueba los originales sin moverlos.", "Open a source file ↓": "Ver una fuente ↓", "Your operating system": "Tu sistema operativo", "A map connects your folders. Each project keeps its decisions, sources and next steps in plain Markdown, ready for your next session.": "Un mapa conecta tus carpetas. Cada proyecto conserva decisiones, fuentes y próximos pasos en Markdown para la siguiente sesión.", "Explore a workspace map ↓": "Explorar el mapa ↓", "Your AI assistant": "Tu asistente de IA", "Open a new chat and ask where you left off. Your assistant follows the map to the project, reads the sources and finds the open question.": "Abre otro chat y pregunta dónde quedaste. Tu asistente sigue el mapa hasta el proyecto, lee las fuentes y encuentra la pregunta pendiente.", "See what the assistant finds ↓": "Ver qué encuentra el asistente ↓", "Inside your personal OS": "Tu sistema por dentro", "A white sheet of source files, a yellow workspace map and a blue folder for your AI assistant. Select a layer to see what it does.": "Una hoja blanca con las fuentes, un mapa amarillo y una carpeta azul para tu asistente de IA. Elige una capa para explorarla.", "01 / INPUT": "01 / DATOS", "Files": "Archivos", "Map": "Mapa", "03 / YOUR AI": "03 / TU IA", "Assistant": "Asistente", "Read / Find / Resume": "Leer / Buscar / Retomar", "Stack": "Juntar", "Separate": "Separar", "Open a working": "Explora un", "example.": "ejemplo realista.", "Alex is moving a studio. Two movers sent quotes, but only one mentioned the stairs. Follow the links from the project note back to each original.": "Alex va a mudar su estudio. Dos empresas enviaron cotizaciones, pero solo una indicó si incluía las escaleras. Sigue los enlaces de la nota del proyecto hasta cada original.", "Sample files": "Archivos de ejemplo", "Start here": "Empieza aquí", "This is the owner’s guide. It tells you how to open the workspace, choose a playbook and find the last result from a fresh chat.": "Esta guía explica cómo abrir el espacio, elegir un procedimiento y recuperar el último resultado en un chat nuevo.", "“Read my workspace map. What was I working on, and what do I need to do next?”": "«Lee el mapa de mi espacio. ¿En qué estaba trabajando y qué tengo que hacer ahora?»", "In this example, the map leads to": "En este ejemplo, el mapa lleva a", "a studio move": "la mudanza de un estudio", "Workspace map": "Mapa del espacio", "Alex chose Projects, Travel and Library. Each area has its own map. The workspace also includes a place for new material, a profile and editable instructions for the assistant.": "Alex eligió Proyectos, Viajes y Biblioteca. Cada área tiene su propio mapa. También hay una bandeja de entrada, un perfil e instrucciones editables para el asistente.", "Studio move": "Mudanza del estudio", "Trips": "Viajes", "Reference material": "Material de consulta", "Pick a playbook": "Elige un procedimiento", "Start with the result you want. Each playbook gives your assistant a procedure and tells it where to save the work.": "Empieza por el resultado que quieres. Cada procedimiento indica al asistente cómo trabajar y dónde guardar el resultado.", "To compare the two quotes, start with": "Para comparar las dos cotizaciones, empieza por", "Answer a question with sources": "Responder con fuentes", ". Then": ". Después,", "make a decision": "toma una decisión", "once you have the missing cost.": "cuando conozcas el costo pendiente.", "With packing included, North quoted $850. South quoted $780 plus $120 for packing, or $900 in total.": "Con embalaje, North cotizó $850. South cotizó $780 más $120 de embalaje, o sea, $900 en total.", "Ask North about the stairs before booking.": "Pregunta a North por las escaleras antes de reservar.", "South includes stairs. North hasn’t said whether it charges extra. The $50 difference could disappear.": "South incluye las escaleras. North no ha confirmado si cobra un recargo. La diferencia de $50 podría desaparecer.", "Move estimate $850. Packing included. Stairs surcharge not specified.": "Mudanza por $850. Incluye embalaje. No se especifica recargo por escaleras.", "The original stays in Quotes.": "El original sigue en Quotes.", "Compare it with": "Compáralo con", "or read the": "o lee la", "project note": "nota del proyecto", "Move estimate $780. Packing costs $120 extra. Stairs included.": "Mudanza por $780. El embalaje cuesta $120 adicionales. Escaleras incluidas.", "$780 + $120 = $900 with packing.": "$780 + $120 = $900 con embalaje.", "A selection from a test workspace. The quotes are fictional. Your own files stay in the folder you choose.": "Selección de un espacio de prueba. Las cotizaciones son ficticias. Tus propios archivos permanecen en la carpeta que elijas.", "Five playbooks": "Cinco formas", "to start with.": "de empezar.", "Choose what you want to do. Each playbook is a Markdown file you can change as you learn what works.": "Elige qué quieres hacer. Cada procedimiento es un archivo Markdown que puedes adaptar a medida que descubres qué funciona mejor.", "Organize new material": "Organizar material nuevo", "Record where an original lives and connect it to the right project. Leave unresolved items in the inbox with a specific question.": "Registra dónde está el original y vincúlalo al proyecto que corresponda. Deja las dudas en la bandeja de entrada con una pregunta concreta.", "Read the playbook on GitHub ↗": "Leer el procedimiento en GitHub ↗", "Read the relevant files, show which passages support the answer and say what the evidence leaves open.": "Lee los archivos relevantes, muestra qué pasajes respaldan la respuesta e identifica las dudas que siguen abiertas.", "Make a decision": "Tomar una decisión", "Compare options against the same criteria. Save the decision, the reasons behind it and the next step.": "Compara las opciones con los mismos criterios. Guarda la decisión, sus motivos y el próximo paso.", "Resume work or hand it over": "Retomar o traspasar una tarea", "Reopen the last result, check its sources and pick up the next action without replaying the whole conversation.": "Abre el último resultado, revisa las fuentes y continúa desde la próxima acción sin reconstruir la conversación.", "Maintain or recover the OS": "Mantener o recuperar el sistema", "Check the paths your assistant follows. Preserve local edits and test recovery on a separate copy before relying on a change.": "Comprueba las rutas del asistente. Conserva tus ediciones y prueba la recuperación en otra copia antes de confiar en un cambio.", "Skills and specialist roles": "Skills y especialistas", "Start with one assistant and a": "Empieza con un asistente y una", "library of methods": "biblioteca de métodos", "for research, writing, spreadsheets, presentations and more.": "para investigar, redactar y preparar hojas de cálculo, presentaciones y otros trabajos.", "The": "La", "Agent Fleet guide": "guía de agentes", "helps you assign a specialist a recurring responsibility. Running a separate agent requires a compatible tool and your permission.": "te ayuda a asignar una responsabilidad recurrente a un especialista. Ejecutar otro agente requiere una herramienta compatible y tu autorización.", "Build yours.": "Crea el tuyo.", "You’ll need an AI assistant with read and write access to your chosen folder, and Python 3.10 or later for the scripts.": "Necesitas un asistente de IA con acceso de lectura y escritura a la carpeta elegida, además de Python 3.10 o superior para los scripts.", "Download OS Forge": "Descargar OS Forge", "Installation guide on GitHub ↗": "Guía de instalación en GitHub ↗", "Unzip the download and keep the complete folder together.": "Descomprime la descarga y conserva toda la carpeta.", "Point your assistant to": "Pide a tu asistente que lea", ". For Codex, put the folder at": ". En Codex, coloca la carpeta en", "Open a separate private folder for your workspace. Paste the request below into your assistant and choose one real task.": "Abre otra carpeta privada para tu espacio. Pega la siguiente instrucción en el chat y elige una tarea real.", "Use OS Forge to build my personal OS. Ask what I want to work on first, which folders I already use and what should stay private. Show me the structure before you build it. Keep my originals in place. Help me finish one real task, save the result with links to its sources and leave me a short guide to using and maintaining my OS.": "Usa OS Forge para construir mi sistema operativo personal en español. Pregúntame en qué quiero trabajar primero, qué carpetas uso y qué debe quedar privado. Muéstrame la estructura antes de crearla. Conserva los originales en su lugar. Ayúdame a terminar una tarea real, guarda el resultado con enlaces a sus fuentes y déjame una breve guía en español para usar y mantener el sistema.", "Copy setup prompt": "Copiar instrucción", "When you come back, open your workspace and ask your assistant to read": "Cuando vuelvas, abre tu espacio y pide a tu asistente que lea", "and find the last result. Your start guide is in": "y encuentre el último resultado. Tu guía de inicio está en", "Credits and licenses": "Créditos y licencias", "Back to top ↑": "Volver arriba ↑", "Main": "Principal", "Workspace layers": "Capas del espacio", "Layer separation": "Separación de capas", "Skills": "Skills", "Think with Supercriterio": "Decide con Supercriterio", "Learn with OS Integrate": "Aprende con OS Integrate", "Build. Think. Learn.": "Crea. Decide. Aprende.", "Two standalone skills, one studio move. Change a fee to see which quote wins. Then save the decision and see what still needs doing.": "Dos skills independientes y una mudanza. Cambia el recargo para comparar las ofertas. Después observa cómo registrar la decisión y lo que aún falta por hacer.", "Explore the two skills ↓": "Explora los dos skills ↓", "Download ZIP": "Descargar ZIP", "Español": "English"};
+ document.documentElement.lang='es'; document.title='OS Forge · Tus archivos. Tu estructura. Cualquier IA.';
+ const glossary={
+ "Skip to installation": "Ir a la instalación",
+ "Example": "Ejemplo",
+ "Get started": "Empezar",
+ "personal OS.": "sistema con IA.",
+ "Explore the three layers": "Explora las tres capas",
+ "Your files": "Tus archivos",
+ "You choose which documents to use. Your assistant records where they live and checks the originals without moving them.": "Tú eliges los documentos. Tu asistente registra dónde están y comprueba los originales sin moverlos.",
+ "Open a source file ↓": "Ver una fuente ↓",
+ "Your operating system": "Tu sistema operativo",
+ "A map connects your folders. Each project keeps its decisions, sources and next steps in plain Markdown, ready for your next session.": "Un mapa conecta tus carpetas. Cada proyecto conserva decisiones, fuentes y próximos pasos en Markdown para la siguiente sesión.",
+ "Explore a workspace map ↓": "Explorar el mapa ↓",
+ "Your AI assistant": "Tu asistente de IA",
+ "Open a new chat and ask where you left off. Your assistant follows the map to the project, reads the sources and finds the open question.": "Abre otro chat y pregunta dónde quedaste. Tu asistente sigue el mapa hasta el proyecto, lee las fuentes y encuentra la pregunta pendiente.",
+ "See what the assistant finds ↓": "Ver qué encuentra el asistente ↓",
+ "Inside your workspace": "Dentro de tu espacio de trabajo",
+ "A white sheet of source files, a yellow workspace map and a blue folder for your AI assistant. Select a layer to see what it does.": "Una hoja blanca con las fuentes, un mapa amarillo y una carpeta azul para tu asistente de IA. Elige una capa para explorarla.",
+ "01 / INPUT": "01 / DATOS",
+ "Files": "Archivos",
+ "Map": "Mapa",
+ "03 / YOUR AI": "03 / TU IA",
+ "Assistant": "Asistente",
+ "Read / Find / Resume": "Leer / Buscar / Retomar",
+ "Stack": "Juntar",
+ "Separate": "Separar",
+ "Answer a question with sources": "Responder con fuentes",
+ "Five playbooks": "Cinco formas",
+ "to start with.": "de empezar.",
+ "Choose what you want to do. Each playbook is a Markdown file you can change as you learn what works.": "Elige qué quieres hacer. Cada procedimiento es un archivo Markdown que puedes adaptar a medida que descubres qué funciona mejor.",
+ "Organize new material": "Organizar material nuevo",
+ "Record where an original lives and connect it to the right project. Leave unresolved items in the inbox with a specific question.": "Registra dónde está el original y vincúlalo al proyecto que corresponda. Deja las dudas en la bandeja de entrada con una pregunta concreta.",
+ "Read the playbook on GitHub ↗": "Leer el procedimiento en GitHub ↗",
+ "Read the relevant files, show which passages support the answer and say what the evidence leaves open.": "Lee los archivos relevantes, muestra qué pasajes respaldan la respuesta e identifica las dudas que siguen abiertas.",
+ "Make a decision": "Tomar una decisión",
+ "Compare options against the same criteria. Save the decision, the reasons behind it and the next step.": "Compara las opciones con los mismos criterios. Guarda la decisión, sus motivos y el próximo paso.",
+ "Resume work or hand it over": "Retomar o traspasar una tarea",
+ "Reopen the last result, check its sources and pick up the next action without replaying the whole conversation.": "Abre el último resultado, revisa las fuentes y continúa desde la próxima acción sin reconstruir la conversación.",
+ "Maintain or recover the OS": "Mantener o recuperar el sistema",
+ "Check the paths your assistant follows. Preserve local edits and test recovery on a separate copy before relying on a change.": "Comprueba las rutas del asistente. Conserva tus ediciones y prueba la recuperación en otra copia antes de confiar en un cambio.",
+ "Skills and specialist roles": "Skills y especialistas",
+ "Start with one assistant and a": "Empieza con un asistente y una",
+ "library of methods": "biblioteca de métodos",
+ "for research, writing, spreadsheets, presentations and more.": "para investigar, redactar y preparar hojas de cálculo, presentaciones y otros trabajos.",
+ "The": "La",
+ "Agent Fleet guide": "guía de agentes",
+ "helps you assign a specialist a recurring responsibility. Running a separate agent requires a compatible tool and your permission.": "te ayuda a asignar una responsabilidad recurrente a un especialista. Ejecutar otro agente requiere una herramienta compatible y tu autorización.",
+ "Build yours.": "Crea el tuyo.",
+ "You’ll need an AI assistant with read and write access to your chosen folder, and Python 3.10 or later for the scripts.": "Necesitas un asistente de IA con acceso de lectura y escritura a la carpeta elegida, además de Python 3.10 o superior para los scripts.",
+ "Download OS Forge": "Descargar OS Forge",
+ "Installation guide on GitHub ↗": "Guía de instalación en GitHub ↗",
+ "Unzip the download and keep the complete folder together.": "Descomprime la descarga y conserva toda la carpeta.",
+ "Point your assistant to": "Pide a tu asistente que lea",
+ ". For Codex, put the folder at": ". En Codex, coloca la carpeta en",
+ "Open a separate folder for your workspace. Choose your setup below and paste the request into your assistant.": "Abre una carpeta aparte para tu espacio de trabajo. Elige una modalidad y pega la solicitud en tu asistente.",
+ "Use OS Forge to build my personal OS. Ask what I want to work on first, which folders I already use and what should stay private. Show me the structure before you build it. Keep my originals in place. Help me finish one real task, save the result with links to its sources and leave me a short guide to using and maintaining my OS.": "Usa OS Forge para construir mi sistema operativo personal en español. Pregúntame en qué quiero trabajar primero, qué carpetas uso y qué debe quedar privado. Muéstrame la estructura antes de crearla. Conserva los originales en su lugar. Ayúdame a terminar una tarea real, guarda el resultado con enlaces a sus fuentes y déjame una breve guía en español para usar y mantener el sistema.",
+ "Copy setup prompt": "Copiar instrucción",
+ "When you come back, open your workspace and ask your assistant to read": "Cuando vuelvas, abre tu espacio y pide a tu asistente que lea",
+ "and find the last result. Your start guide is in": "y encuentre el último resultado. Tu guía de inicio está en",
+ "Credits and licenses": "Créditos y licencias",
+ "Back to top ↑": "Volver arriba ↑",
+ "Main": "Principal",
+ "Workspace layers": "Capas del espacio",
+ "Layer separation": "Separación de capas",
+ "Skills": "Skills",
+ "Think with Supercriterio": "Decide con Supercriterio",
+ "Learn with OS Integrate": "Aprende con OS Integrate",
+ "Build. Think. Learn.": "Crea. Decide. Aprende.",
+ "Download ZIP": "Descargar ZIP",
+ "Español": "English",
+ "Tour": "Recorrido",
+ "Your files.": "Tus archivos.",
+ "Your structure.": "Tu estructura.",
+ "Any AI.": "Cualquier IA.",
+ "OS Forge is a skill that creates maps and instructions in your folders. Any assistant with file access can follow them to find, save and resume work.": "OS Forge es un skill que crea mapas e instrucciones en tus carpetas. Cualquier asistente con acceso a los archivos puede usarlos para encontrar, guardar y retomar el trabajo.",
+ "Explore the folders": "Explorar las carpetas",
+ "See where the work lives.": "Así se organiza el trabajo.",
+ "Example workspace": "Espacio de ejemplo",
+ "Company OS": "OS de empresa",
+ "Personal OS": "OS personal",
+ "Previous step": "Paso anterior",
+ "Next step": "Paso siguiente",
+ "Browse example folders": "Explorar las carpetas de ejemplo",
+ "Document preview": "Vista del documento",
+ "Tour steps": "Pasos del recorrido",
+ "Interactive simulation with fictional records. Open any folder to explore. Nothing is read from or written to your computer.": "Simulación con registros ficticios. Explora cualquier carpeta. La demo no lee ni modifica tus archivos.",
+ "Where do assistants keep history and experience?": "¿Dónde quedan el historial y lo aprendido?",
+ "Try the next two steps at River Pavilion. Decide which façade to present, then record the decision and what Mia still needs to check. Each skill also works on its own.": "Continúa con River Pavilion. Decide qué fachada presentar y registra la decisión y lo que Mia debe verificar. También puedes usar cada skill por separado.",
+ "Installation type": "Tipo de instalación",
+ "Brief / Approval.md": "Brief / Approval.md"
+};
  const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
  while(walk.nextNode()){const n=walk.currentNode;const key=n.nodeValue.trim();if(Object.hasOwn(glossary,key))n.nodeValue=n.nodeValue.replace(key,()=>glossary[key]);}
  document.querySelectorAll('[aria-label]').forEach(el=>{const k=el.getAttribute('aria-label');if(glossary[k])el.setAttribute('aria-label',glossary[k])});
 }
 const langButton=document.getElementById('lang');
 langButton.lang=spanish?'en':'es';
-langButton.onclick=()=>{const u=new URL(location.href);if(spanish)u.searchParams.delete('lang');else u.searchParams.set('lang','es');location.href=u.href};
 document.querySelectorAll('[data-skill]').forEach(el=>{
  if(location.protocol==='file:'||location.pathname.endsWith('.html'))el.href='skills.html?skill='+el.dataset.skill+(spanish?'&lang=es':'');
  else el.href='./'+el.dataset.skill+'/'+(spanish?'?lang=es':'');
@@ -427,34 +671,371 @@ all('[data-level]').forEach(e=>e.addEventListener('click',()=>{
  }else layer(+e.dataset.level)
 }));
 separate(100);layer(1,false);
-const docs=all('.document');
-function showFile(index,mode){
-  if(!docs[index])return;
-  docs.forEach((t,i)=>t.hidden=i!==index);
-  all('.tree a').forEach((el,i)=>{if(i===index)el.setAttribute('aria-current','true');else el.removeAttribute('aria-current')});
-  if(mode==='jump'||(mode==='link'&&matchMedia('(max-width:760px)').matches)){
-    docs[index].focus({preventScroll:true});docs[index].scrollIntoView({block:'start'});
-  }else if(mode==='source'){docs[index].focus({preventScroll:true})}
+// Parallel projection of the two fictional elevations, drawn in local coordinates.
+function pavilion(v=2,large=false) {
+  const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+  const plinth='M98 166 346 105 554 153 303 215Z';
+  const trees=[[57,170,1],[99,147,.61],[561,158,.91],[588,148,.54],[178,125,.56]];
+  const people=[[181,182,.68],[206,187,.86],[405,185,.75],[421,183,.76]];
+  const outline=v===2?'M88 87 333 32 565 82 309 148Z':'M88 87 210 35 333 32 565 82 427 71 309 124Z';
+  const skirt=v===2?'M88 87 309 148 565 82V94L309 161 88 98Z':'M88 87 309 124 427 71 565 82V94L427 84 309 137 88 98Z';
+  const edge=x=>v===2?157-.26*x:(x<118?134-.45*x:81+.08*(x-118));
+  return `<svg class="elevation ${large?'hero-plan':''}" viewBox="0 0 640 260" role="img" aria-label="${tr('River Pavilion façade, version ','Fachada de River Pavilion, versión ')+v}" xmlns="http://www.w3.org/2000/svg">
+  <g stroke="currentColor" fill="none" stroke-width="1.1" stroke-linejoin="round">
+  <g opacity=".46" stroke-width=".75"><path d="M23 151 312 76 613 146M22 171 325 97 617 164M31 199 283 255M346 238 615 170M94 61V195M309 128V242M566 52V188M315 19V245" stroke-dasharray="4 4"/>
+  ${repeat(26,i=>`<path d="M${24+i*22} ${191+16*Math.sin(i*7)}l${30+i%4*9} ${i%2?0:2}"/>`)}
+  ${repeat(12,i=>`<path d="M${68+i*39} ${223+11*Math.cos(i)}h${25+i%5*11}"/>`)}
+  </g>
+  ${trees.map(([x,y,s])=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0V-68M0-26 -19-47M0-39 19-62M-6-32 -5-51M6-47 7-71"/><path d="M-17-28Q-33-27-28-44Q-40-47-29-62Q-35-80-18-77Q-15-92-1-85Q14-94 16-79Q34-80 29-62Q40-50 27-43Q32-25 15-30Q7-22-2-29Q-10-20-17-28Z" fill="#adceff" fill-opacity=".23"/><path stroke-width=".65" d="M-24-42 -13-34M-29-52 -11-39M-22-54 -7-43M-23-61 -13-53M12-38 24-50M9-42 24-58M15-58 24-68M18-68 23-73"/></g>`).join('')}
+  <path d="${plinth}" fill="#d9e5ff"/><path d="M98 166V173L303 222 554 160V153L303 215Z" fill="#b4c9fc"/>
+  <path d="M303 215V222M181 187 149 196 236 217 270 207M163 193 248 214M176 189 260 211"/>
+  <path d="M129 159 309 205 515 153V81L308 122 129 81Z" fill="#eff5ff"/>
+  <path d="M309 205V129L515 80V153Z" fill="#c8dafa"/>
+  ${repeat(12,i=>`<path d="M${129+i*15} ${159+i*3.83}v-86"/>`)}
+  ${repeat(12,i=>`<path d="M${309+i*17} ${205-i*4.3}v-85"/>`)}
+  <path d="M129 151 309 198 515 146M130 119 309 166 515 112" stroke-width=".8"/>
+  <path d="M262 193v-38l28 7v38M275 159v38M270 177v6M280 180v6" fill="#fff"/>
+  <path d="${outline}" fill="#fff" class="outline" stroke-width="2"/>
+  ${v===2?repeat(20,i=>`<path d="M${100+i*12} ${84.3-i*2.7}l222 ${60.5-i*.57}" opacity=".32"/>`):'<path d="M210 35 427 71 333 32M210 35 309 124" fill="#d3e2fe"/>'}
+  <path d="${skirt}" fill="${v===2?'#e6fa61':'#a1bbff'}" stroke-width="2" class="outline"/>
+  ${repeat(v===2?8:16,i=>{const x=i*(v===2?29:14);return `<path d="M${309+x} ${edge(x)}V${206-.25*x}" stroke-width="${v===2?3:2}"/>`})}
+  <path d="M121 107V160M186 125V176M247 144V192M309 148V207M534 102V150" stroke-width="3"/>
+  ${people.map(([x,y,s])=>`<g transform="translate(${x} ${y}) scale(${s})" stroke-width="1.8"><circle cy="-30" r="3.1" fill="white"/><path d="M-4 0 0-15 3 0M-1-15V-26M-6-14 -4-23 0-25 4-22 6-15" /></g>`).join('')}
+  <g stroke-width=".9"><path d="M14 18h20m-10-10v20M606 18h20m-10-10v20M14 242h20m-10-10v20M606 242h20m-10-10v20M63 20H176M63 15V25M120 15V25M176 15V25"/>
+  <path d="M462 224 565 198M462 217V231M565 191V205M456 223l12 3M559 197l12 3"/></g>
+  </g></svg>`;
 }
-function hashAction(initial=false){
- const id=location.hash.slice(1);
- if(/^file-[0-5]$/.test(id))showFile(Number(id.slice(-1)),'jump');
- else{
-   if(initial)showFile(3);
-   const el=document.getElementById(id);
-   if(el&&el.tagName==='DETAILS'){el.open=true;el.scrollIntoView({block:'start'})}
+const tr=(en,es)=>spanish?es:en;
+const byId=id=>document.getElementById(id);
+const icon=folder=>folder?'<svg width="19" height="17" viewBox="0 0 22 19" fill="currentColor" aria-hidden="true"><path d="M0 1h8l3 3h11v14H0z"/></svg>':'<svg width="15" height="17" viewBox="0 0 16 19" fill="none" stroke="currentColor" aria-hidden="true"><path d="M1 1H9L15 7V18H1Z M9 1V7H15 M4 10H12 M4 13H10"/></svg>';
+const fpath='30_Projects/River Pavilion', cpath='30_Projects/Capital plan';
+const intro=tr('What was the last façade design approved by the client, and what do we still need to do?','¿Cuál fue la última fachada que aprobó el cliente y qué nos falta hacer?');
+const other=tr('When is my next contribution to Forma Studio due? Have I paid it?','¿Cuándo vence mi próximo aporte a Forma Studio? ¿Ya lo pagué?');
+const explainers=[
+ ['MAPA.md','MAPA.md',tr('A short index of destinations. Follow the link that matches your question.','Un índice breve de destinos. Sigue el enlace que corresponde a tu pregunta.')],
+ ['CONTEXT.md','@/CONTEXT.md',tr('What the project owns, who approves changes and exactly where each file belongs.','Qué incluye el proyecto, quién aprueba los cambios y dónde se guarda cada archivo.')],
+ ['AGENTS.md','AGENTS.md',tr('Shared instructions for assistants. CLAUDE.md points to the same entry.','Instrucciones comunes para los asistentes. CLAUDE.md apunta a la misma entrada.')],
+ ['BITACORA.md','@/_meta/BITACORA.md',tr('Dated project history. Follow the links to see what was actually produced.','Historial del proyecto por fecha. Los enlaces llevan al trabajo realizado.')],
+ [tr('Memory','Memoria'),'00_System/Memory',tr('Reusable lessons with their sources and limits. Decisions stay in the project.','Lecciones reutilizables con sus fuentes y límites. Las decisiones quedan en el proyecto.')],
+ [tr('Checkpoints','Relevo'),'~',tr('A requested handoff links to the work and records the next action. The chat stays in its original app.','Un relevo solicitado enlaza al trabajo y registra el siguiente paso. El chat queda en su aplicación de origen.')],
+ ['Playbooks','00_System/Playbooks',tr('Editable procedures for recurring work, such as checking a client approval.','Procedimientos editables para tareas recurrentes, como comprobar una aprobación.')]
+];
+function buildTour(company){
+ const project=company?fpath:cpath, root=company?'Forma Studio':tr('My OS','Mi OS');
+ const checkpoint=company?'_agents/checkpoints':'00_System/Checkpoints';
+ const docs=new Map(), children=new Map();
+ function file(path,title,body,description,links=[],art=''){
+   const parts=path.split('/');
+   let parent='';
+   for(const name of parts){
+     const key=parent?parent+'/'+name:name;
+     if(!children.has(parent))children.set(parent,new Set());
+     children.get(parent).add(key);
+     parent=key;
+   }
+   docs.set(path,{title,body,description,links,art});
+ }
+ const row=(a,b)=>'<div class="floor"><span>'+a+'</span><code>'+b+'</code></div>';
+ const link=(path,label)=>[path,label];
+ const path=s=>project+'/'+s;
+ const approved=path('Brief/Approval.md'), design=path('Design/MAPA.md'), result=path('Deliverables/'+(company?'Facade-review.md':'Contribution-review.md')),decision=path('Decisions.md'),history=path('_meta/BITACORA.md');
+ const rules=path('CONTEXT.md'),current=path('MAPA.md');
+ const system='00_System', memory=system+'/Memory', ventures='20_Ventures/Forma Studio', money='10_Finances/Commitments';
+ const stepNames=company?
+  [tr('Find the area','Ubicar el área'),tr('Open the project','Abrir proyecto'),tr('Read the rules','Leer las reglas'),tr('Check approval','Verificar'),tr('Save the review','Guardar'),tr('Resume','Retomar')]:
+  [tr('Find the area','Ubicar el área'),tr('Open Ventures','Abrir Empresas'),tr('Check Finances','Ver Finanzas'),tr('Check evidence','Verificar'),tr('Save the review','Guardar'),tr('Resume','Retomar')];
+ const mainRoutes=company?[link('30_Projects',tr('Projects · Current work for clients','Proyectos · Encargos en curso')),link('20_Clients',tr('Clients · Contacts and agreements','Clientes · Contactos y acuerdos'))]:
+  [link('20_Ventures',tr('Ventures · My role in each company','Empresas · Mi rol en cada empresa')),link('10_Finances',tr('Finances · Amounts and payments','Finanzas · Importes y pagos'))];
+ file('MAPA.md',company?tr('Forma Studio workspace','Índice de Forma Studio'):tr('My workspace','Mi espacio de trabajo'),
+  company?tr('The studio keeps design work under <b>Projects</b>. Each project has its own map.','Los diseños del estudio están en <b>Projects</b>. Cada proyecto tiene su propio mapa.'):
+  tr('My company interests live in <b>Ventures</b>. My personal payments live in <b>Finances</b>. The company has its own separate workspace.','Mis participaciones están en <b>Ventures</b>. Mis pagos personales están en <b>Finances</b>. La empresa tiene su propio espacio independiente.'),
+  tr('Start with MAPA.md. It tells the assistant which folder answers the question. Click any folder or play the tour.','El asistente empieza por MAPA.md. Este índice indica qué carpeta consultar. Elige una o reproduce el recorrido.'),mainRoutes,company?pavilion(2,true):'');
+ file('AGENTS.md',tr('Start here, in any assistant','El inicio para cualquier asistente'),
+  tr('Read MAPA.md. Follow the project’s filing rules, verify the original and link the result from the project map. Ask the owner before sharing.','Lee MAPA.md. Sigue las reglas de archivo del proyecto, verifica el original y enlaza el resultado desde su mapa. Consulta al responsable antes de compartir.'),
+  explainers[2][2],[link('MAPA.md',tr('Open the workspace map','Abrir el mapa general')),link(rules,tr('See the project rules','Ver las reglas del proyecto'))]);
+ file('CLAUDE.md',tr('One set of instructions','Un solo conjunto de instrucciones'),tr('Read AGENTS.md in this folder.','Lee AGENTS.md en esta carpeta.'),explainers[2][2],[link('AGENTS.md','AGENTS.md')]);
+ function area(key,label,purpose,links=[]){
+   file(key+'/MAPA.md',label,purpose,tr('This local map keeps the next step close to the work. Open a linked record or use the tree to choose another area.','El mapa local indica dónde continuar. Abre un registro o elige otra área en el árbol.'),links);
+ }
+ area(system,tr('How the workspace works','Cómo funciona el espacio'),tr('Open a procedure when you need a method. Follow a lesson back to the source that supports it.','Abre un procedimiento cuando necesites un método. Cada aprendizaje enlaza a su fuente.'),[link(system+'/Playbooks','Playbooks'),link(memory,tr('Memory','Memoria')),link('AGENTS.md','AGENTS.md')]);
+ file(system+'/Playbooks/MAPA.md',tr('How to check a decision','Cómo comprobar una decisión'),tr('1. Locate the record that governs the decision.<br>2. Read the original approval and any later corrections.<br>3. Save the conclusion with its evidence and open questions.','1. Ubica el registro de la decisión.<br>2. Lee la aprobación original y las correcciones posteriores.<br>3. Guarda la conclusión, la evidencia y las dudas pendientes.'),explainers[6][2],[link(decision,tr('Read a project decision','Leer una decisión del proyecto'))]);
+ const lesson=company?tr('When reviewing a revision, link the approval and identify the exact version. Ask for clarification if the version is missing.','Al revisar una versión, enlaza la aprobación e identifica la revisión exacta. Pide una aclaración si falta el número de versión.'):tr('A due date is not proof of payment. Check the receipt before marking a contribution as paid.','El vencimiento no acredita un pago. Verifica el justificante antes de marcar el aporte como pagado.');
+ file(memory+'/Review.md',tr('A lesson for the next review','Una lección para la próxima revisión'),lesson,explainers[4][2],[link(decision,tr('Where this lesson came from','Origen de la lección'))]);
+ const projTitle=company?'River Pavilion':tr('Capital plan','Plan de aportes');
+ area('30_Projects',tr('Active projects','Proyectos activos'),tr('Choose the project that owns the result. Its map links to the evidence and the latest work.','Elige el proyecto responsable del resultado. Su mapa enlaza las fuentes y el trabajo vigente.'),[link(project,projTitle)]);
+ if(company){
+  const areas=[
+   ['10_Strategy',tr('Strategy','Estrategia'),tr('Studio priorities and project selection criteria.','Prioridades del estudio y criterios para elegir proyectos.')],
+   ['20_Clients',tr('Clients','Clientes'),tr('Client contacts and signed agreements. Project approvals are linked to each design.','Contactos y acuerdos firmados. Las aprobaciones de diseño se enlazan a cada proyecto.')],
+   ['40_Operations',tr('Operations','Operaciones'),tr('Review dates and responsibilities. The next client presentation is on Friday.','Fechas de revisión y responsabilidades. La próxima presentación al cliente es el viernes.')],
+   ['50_Finance',tr('Company finance','Finanzas de la empresa'),tr('Company invoices and collections. Project budgets stay with the project.','Facturas y cobros de la empresa. Los presupuestos de proyecto quedan en cada proyecto.')],
+   ['60_People',tr('People','Equipo'),tr('The lead architect owns design reviews. Personnel records require separate access.','La arquitecta responsable dirige las revisiones de diseño. Los registros de personal requieren acceso aparte.')],
+   ['80_Library',tr('Studio library','Biblioteca del estudio'),tr('Reusable details, materials and presentation templates.','Detalles constructivos, materiales y plantillas de presentación reutilizables.')],
+   ['90_Archive',tr('Archive','Archivo'),tr('Closed projects and retained reference material. Verify any old decision against the active project.','Proyectos terminados y documentos históricos. Confirma las decisiones anteriores en el proyecto activo.')]
+  ];
+  areas.forEach(([key,label,purpose])=>area(key,label,purpose,key==='20_Clients'?[link(approved,tr('Client approval','Aprobación del cliente'))]:[]));
+  file(current,projTitle,tr('Friday’s client presentation · Lead architect, Mia. Open the project rules first, then read the drawings and the client’s response.','Presentación del viernes · Mia es la arquitecta responsable. Abre las reglas del proyecto y comprueba los dibujos y la respuesta del cliente.'),
+   tr('The assistant follows Projects → River Pavilion. This map links to project records without loading unrelated client work.','El asistente sigue Projects → River Pavilion. Este mapa enlaza los registros pertinentes sin abrir otros encargos.'),
+   [link(rules,tr('Filing rules and responsibilities','Responsables y destinos')),link(design,tr('Compare the two façades','Comparar las dos fachadas')),link(approved,tr('Client confirmation','Confirmación del cliente')),link(result,tr('Current review','Informe vigente')),link(history,tr('Project history','Historial del proyecto'))]);
+  file(rules,tr('Where each file goes','Dónde va cada archivo'),tr('Mia prepares the presentation. Only a client confirmation can approve a revised façade.','Mia prepara la presentación. Cada cambio de fachada requiere la confirmación del cliente.')+'<br><br>'+
+    row(tr('Deliverables','Entregables'),'Deliverables/')+row(tr('Work in progress','Borradores'),'Drafts/')+row(tr('Decisions','Decisiones'),'Decisions.md')+row(tr('History','Historial'),'_meta/BITACORA.md'),
+    tr('CONTEXT.md sets the same destination for each assistant. The completed review belongs in Deliverables. A checkpoint only points to it.','CONTEXT.md fija un destino común para todos los asistentes. El informe va en Deliverables. El punto de continuación solo lo enlaza.'),
+    [link(design,tr('Review the design evidence','Revisar la evidencia de diseño'))]);
+  file(design,tr('Which façade is approved?','¿Qué fachada está aprobada?'),
+    tr('The client approved <mark>V2 on 12 May</mark>. V3 was drawn on 14 May. Its approval is still open.','El cliente aprobó la <mark>V2 el 12 de mayo</mark>. La V3 se dibujó el 14 de mayo y sigue pendiente de aprobación.'),
+    tr('The assistant compares both designs with the client’s written approval. The newer file is still a draft.','El asistente contrasta los dos diseños con la confirmación escrita del cliente. La versión más reciente sigue siendo un borrador.'),
+    [link(approved,tr('Read the client’s exact wording','Leer la confirmación textual del cliente'))],
+    '<div class="plates">'+[2,3].map(v=>'<figure>'+pavilion(v)+'<figcaption><b>V'+v+'</b> · '+(v===2?tr('Approved','Aprobada'):tr('Draft','Borrador'))+'</figcaption></figure>').join('')+'</div>');
+  file(path('Design/Facade-V2.md'),tr('V2 · Level roof','V2 · Cubierta plana'),tr('Issued 11 May. The client confirmed this revision on 12 May.','Emitida el 11 de mayo. El cliente confirmó esta revisión el 12 de mayo.'),tr('Follow the approval link before presenting this as final.','Comprueba el enlace de aprobación antes de presentarla como definitiva.'),[link(approved,tr('Client confirmation','Confirmación del cliente'))],pavilion(2,true));
+  file(path('Drafts/Facade-V3.md'),tr('V3 · Folded roof','V3 · Cubierta plegada'),tr('14 May. Proposed revision. No client approval on file.','14 de mayo. Propuesta de cambio. No consta la aprobación del cliente.'),tr('Drafts are easy to find without displacing the approved version.','El borrador queda accesible y se conserva la versión aprobada.'),[link(design,tr('Compare versions','Comparar versiones'))],pavilion(3,true));
+  file(approved,tr('Client confirmation','Confirmación del cliente'),tr('12 May · Design review minutes, item 4.<br><br>“We approve façade V2 for the River Pavilion presentation. Please send any changes back for approval.”','12 de mayo · Acta de diseño, punto 4.<br><br>«Aprobamos la fachada V2 para la presentación de River Pavilion. Envíennos cualquier cambio para su aprobación».'),
+   tr('This is the governing source. It names the version and defines when to ask again.','Esta es la fuente que rige la decisión. Identifica la versión y cuándo volver a consultar.'),[link(path('Design/Facade-V2.md'),tr('Open approved V2','Abrir V2 aprobada')),link(path('Drafts/Facade-V3.md'),tr('Open draft V3','Abrir borrador V3'))]);
+  file(path('Budget/Review.md'),tr('Design allowance','Presupuesto de diseño'),tr('The approved package covers V2. An estimate for V3 still needs review.','El presupuesto aprobado cubre la V2. Falta revisar la estimación de la V3.'),tr('Cost evidence belongs here. Design approval has a separate source.','Aquí se registran los costes. La aprobación del diseño tiene su propia fuente.'),[link(approved,tr('Open approval','Abrir aprobación'))]);
+ }else{
+  const areas=[
+    ['40_Health',tr('Health','Salud'),tr('Private care records and plans. A contribution question needs none of these files.','Registros personales de salud. Una consulta sobre aportes no requiere estos archivos.')],
+    ['50_Learning',tr('Learning','Aprendizaje'),tr('Course materials and study plans.','Material de cursos y planes de estudio.')],
+    ['60_Travel',tr('Travel','Viajes'),tr('Trips, bookings and itineraries.','Viajes, reservas e itinerarios.')],
+    ['70_Records',tr('Personal records','Documentos personales'),tr('Identity records and private documents with restricted access.','Documentos de identidad y otros registros privados con acceso restringido.')],
+    ['80_Library',tr('Library','Biblioteca'),tr('Reusable reference material and original sources.','Material de referencia reutilizable y fuentes originales.')],
+    ['90_Archive',tr('Archive','Archivo'),tr('Retained history and completed work.','Historial y proyectos terminados.')]
+  ];
+  areas.forEach(a=>area(...a));
+  area('20_Ventures',tr('My ventures','Mis empresas'),tr('My interests, agreements and responsibilities. Each company manages its own work separately.','Mis participaciones, acuerdos y responsabilidades. Cada empresa administra su propio trabajo por separado.'),[link(ventures,'Forma Studio')]);
+  area(ventures,'Forma Studio',tr('My private investor records. Only the studio team can confirm operational decisions.','Mis registros privados de inversión. Las decisiones operativas corresponden al equipo del estudio.'),[link(ventures+'/Participation.md',tr('Open the agreement','Abrir el acuerdo'))]);
+  file(ventures+'/Participation.md',tr('My agreement · Forma Studio','Mi acuerdo · Forma Studio'),tr('The agreement lists a <mark>$1,200 contribution due 30 September</mark>. Check my finance records for evidence of payment.','El acuerdo fija un <mark>aporte de $1.200 para el 30 de septiembre</mark>. Comprueba en Finanzas si hay un justificante de pago.'),
+    tr('The assistant follows Ventures → Forma Studio to my agreement. This private copy gives no access to company operations.','El asistente sigue Ventures → Forma Studio hasta mi acuerdo. Esta copia privada no otorga acceso a la gestión de la empresa.'),[link('10_Finances',tr('Check personal finances','Consultar mis finanzas'))]);
+  area('10_Finances',tr('My finances','Mis finanzas'),tr('Check the register of upcoming contributions. A payment needs a matching receipt.','Consulta el registro de aportes pendientes. Un pago requiere un justificante que coincida.'),[link(money,tr('Commitments · Forma Studio','Compromisos · Forma Studio'))]);
+  docs.get('10_Finances/MAPA.md').description=tr('Finances has the payment evidence. The workspace follows a link instead of duplicating the agreement.','Finances contiene la evidencia de pago. El mapa enlaza el acuerdo original sin duplicarlo.');
+  file(money+'/Forma.md',tr('Contribution register','Registro de aportes'),row(tr('Amount','Importe'),tr('$1,200','$1.200'))+row(tr('Due','Vencimiento'),tr('30 September','30 de septiembre'))+row(tr('Receipt','Justificante'),tr('Missing','Sin registrar'))+row(tr('Status','Estado'),tr('Unconfirmed','Sin confirmar')),
+   tr('The two records agree on the due date. With no receipt here, payment remains unconfirmed.','Ambos registros coinciden en la fecha. Sin justificante, el pago queda sin confirmar.'),[link(ventures+'/Participation.md',tr('Read the signed terms','Consultar los términos firmados')),link(current,tr('Open the capital plan','Abrir el plan de aportes'))]);
+  file(current,projTitle,tr('Keep the agreement and the contribution register in their original locations. Link the review here.','Conserva el acuerdo y el registro de aportes en su ubicación original. Enlaza aquí la revisión.'),explainers[0][2],[link(rules,'CONTEXT.md'),link(result,tr('Contribution review','Revisión del aporte')),link(history,tr('History','Historial'))]);
+  file(rules,tr('How I record contributions','Cómo registro los aportes'),row(tr('Reviews','Informes'),'Deliverables/')+row(tr('Drafts','Borradores'),'Drafts/')+row(tr('Decisions','Decisiones'),'Decisions.md')+row(tr('History','Historial'),'_meta/BITACORA.md'),explainers[1][2],[link(result,tr('Current review','Informe vigente'))]);
+ }
+ const finding=company?tr('Use <mark>V2</mark> for Friday’s presentation. Mia will check for written approval of V3 by Thursday at noon. V3 is still a draft.','Usar la <mark>V2</mark> en la presentación del viernes. Mia comprobará si hay aprobación escrita de la V3 el jueves al mediodía. La V3 sigue en borrador.'):
+  tr('The <mark>$1,200</mark> contribution is due 30 September. Payment is unconfirmed. Check the account record before taking any action.','El aporte de <mark>$1.200</mark> vence el 30 de septiembre. El pago sigue sin confirmar. Revisar el registro bancario antes de actuar.');
+ const direct=company?approved:money+'/Forma.md';
+ file(result,company?tr('Façade review','Informe de fachada'):tr('Contribution review','Revisión del aporte'),finding,
+  tr('One deliverable is saved in the project. Its map points to it, and the history records the work. Open either to check.','Se guarda un entregable en el proyecto. El mapa lo enlaza y la bitácora registra el trabajo. Puedes abrir ambos para comprobarlo.'),
+  [link(direct,tr('Source document','Documento original')),link(current,tr('Project map','Mapa del proyecto')),link(history,tr('History entry','Entrada de bitácora'))]);
+ file(decision,tr('Project decision','Decisión del proyecto'),finding+'<br><br>'+lesson,tr('The decision, reason and open action remain with this project. A reusable lesson links back here.','La decisión, el motivo y el pendiente quedan en el proyecto. El aprendizaje reutilizable enlaza a este registro.'),[link(direct,tr('Check the evidence','Comprobar la evidencia')),link(memory,tr('Read the reusable lesson','Ver la lección reutilizable'))]);
+ file(history,tr('The work so far','Trabajo realizado'),company?tr('12 May · Client approved V2.<br>14 May · V3 drafted.<br>15 May · Review filed. Mia owns the approval check.','12 de mayo · El cliente aprobó la V2.<br>14 de mayo · Borrador V3.<br>15 de mayo · Informe guardado. Mia verificará la aprobación.'):tr('18 September · Reviewed my agreement and contribution register. The receipt is still missing.','18 de septiembre · Revisé mi acuerdo y el registro de aportes. Falta el justificante.'),
+  explainers[3][2],[link(result,tr('Open the saved result','Abrir el resultado guardado')),link(decision,tr('Decision and next action','Decisión y siguiente paso'))]);
+ file(checkpoint+'/Review.md',tr('Handoff requested','Relevo solicitado'),tr('Read the linked review and verify the original evidence before taking the next step.','Leer el informe enlazado y verificar el original antes de dar el siguiente paso.')+'<br><br>'+finding,explainers[5][2],[link(result,tr('Open the actual deliverable','Abrir el entregable original'))]);
+ const resume={title:tr('A new chat, the same project','Otro chat, el mismo proyecto'),body:finding,description:tr('Another assistant reads the same map, checks the source and finds the next action without the old chat. It needs access to the same files.','Otro asistente lee el mismo mapa, comprueba la fuente y encuentra el pendiente sin el chat anterior. Necesita acceso a los mismos archivos.'),links:[link(result,tr('Read the review','Consultar el informe')),link(direct,tr('Check the source','Comprobar la fuente')),link(memory,tr('Find the lesson','Ver el aprendizaje'))]};
+ return {docs,children,project,root,checkpoint,stepNames,resume,ask:company?intro:other,
+  steps:company?['MAPA.md',current,rules,design,result,history]:['MAPA.md',ventures+'/Participation.md','10_Finances/MAPA.md',money+'/Forma.md',result,history]};
+}
+const params=new URLSearchParams(location.search);
+let company=params.get('mode')!=='personal', tour, currentKey='', step=0, browsing=false;
+let opened=new Set(), timer=null;
+const navtree=byId('navtree'), preview=byId('preview'), steps=byId('steps'), play=byId('play');
+const lower=s=>s.split('/').pop();
+const parentOf=s=>s.split('/').slice(0,-1).join('/');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+function lightButton(path,label,cls='maplink'){
+ const btn=document.createElement('button');
+ btn.className=cls;
+ btn.dataset.path=path;
+ btn.innerHTML=(cls==='maplink'?icon(tour.children.has(path)):'')+label;
+ return btn;
+}
+function fileIn(key){
+ if(tour.docs.has(key))return key;
+ if(tour.docs.has(key+'/MAPA.md'))return key+'/MAPA.md';
+ const first=tour.children.get(key)?.values().next().value;
+ return first?fileIn(first):'MAPA.md';
+}
+function reveal(path){
+ const parts=path.split('/');parts.pop();
+ parts.forEach((_,i)=>opened.add(parts.slice(0,i+1).join('/')));
+}
+function renderTree(focusPath,center){
+ const fragment=document.createDocumentFragment();
+ const weight=key=>lower(key)==='MAPA.md'?0:lower(key)==='CONTEXT.md'?1:/^\d\d_/.test(lower(key))?2:lower(key)==='AGENTS.md'?3:lower(key)==='CLAUDE.md'?4:5;
+ function fill(parent,depth){
+  const ordered=Array.from(tour.children.get(parent)||[]).sort((a,b)=>weight(a)-weight(b)||a.localeCompare(b,'en'));
+  ordered.forEach(path=>{
+   const folder=tour.children.has(path);
+   const btn=lightButton(path,lower(path),'node'+(folder?'':' file-node'));
+   btn.style.setProperty('--depth',depth);
+   btn.innerHTML=(folder?'<span class="carat"></span>':'')+icon(folder)+'<span>'+lower(path)+'</span>';
+   btn.title=path;btn.setAttribute('aria-label',path);
+   if(folder)btn.setAttribute('aria-expanded',String(opened.has(path)));
+   if(currentKey===path)btn.setAttribute('aria-current','true');
+   if(currentKey.startsWith(path+'/'))btn.classList.add('in-path');
+   fragment.append(btn);
+   if(folder&&opened.has(path))fill(path,depth+1);
+  });
+ }
+ fill('',0);
+ const last=navtree.scrollTop;
+ navtree.classList.toggle('guided',!browsing&&center);
+ navtree.replaceChildren(fragment);
+ navtree.scrollTop=last;
+ const item=Array.from(navtree.children).find(b=>b.dataset.path===(focusPath||currentKey));
+ if(!item)return;
+ if(focusPath)item.focus({preventScroll:true});
+ const delta=item.getBoundingClientRect().top-navtree.getBoundingClientRect().top;
+ if(center||delta<0||delta+item.offsetHeight>navtree.clientHeight){
+  const dest=navtree.scrollTop+delta-navtree.clientHeight*.43;
+  navtree.scrollTo({top:Math.max(0,dest),behavior:reduced.matches||!center?'instant':'smooth'});
  }
 }
-all('[data-doc]').forEach(el=>el.addEventListener('click',e=>{
+// View the same illustrative record as readable text or editable Markdown.
+function asMarkdown(key,doc){
+ const temp=document.createElement('div');
+ temp.innerHTML=doc.body.replaceAll('<br>','\n').replaceAll('<div class="floor">','<div>\n- ').replaceAll('<code>', ' · <code>');
+ const md=['# '+doc.title, '', temp.textContent.trim(),''];
+ const links=doc.links.map(([destination,label])=>[fileIn(destination),label]);
+ if(lower(key)==='MAPA.md'){
+   for(const child of tour.children.get(parentOf(key))||[]){
+     const dest=fileIn(child);
+     if(dest!==key&&!links.some(([p])=>p===dest))links.push([dest,lower(child)]);
+   }
+ }
+ for(const [dest,label] of links){
+  const to=dest.split('/'), from=key.split('/').slice(0,-1);
+  while(from.length&&to[0]===from[0]){to.shift();from.shift()}
+  md.push('- ['+label+']('+'../'.repeat(from.length)+to.map(encodeURIComponent).join('/')+')');
+ }
+ return md.join('\n');
+}
+function showDocument(key,focusPath,center=true){
+ currentKey=key;
+ const last=!browsing&&step===5;
+ const doc=last?tour.resume:tour.docs.get(key);
+ const trail=byId('trail');
+ trail.replaceChildren(lightButton('',tour.root,'crumb'));
+ key.split('/').forEach((part,i,parts)=>{
+  const name=parts.slice(0,i+1).join('/');
+  const end=document.createElement('b');end.textContent=part;
+  trail.append(' / ',i===parts.length-1?end:lightButton(name,part,'crumb'));
+ });
+ const sheet=byId('sheet');
+ sheet.innerHTML=(last?'<p class="tag">'+tr('Fresh session · No previous messages','Sesión nueva · Sin mensajes anteriores')+'</p>':'')+
+   '<h3>'+doc.title+'</h3><p class="bodycopy">'+doc.body+'</p>'+(doc.art||'');
+ const links=document.createElement('div');links.className='sheetlinks';
+ for(const [path,label] of doc.links)links.append(lightButton(path,label));
+ sheet.append(links);
+ if(!last){
+   const raw=document.createElement('button');raw.id='raw';
+   raw.textContent=tr('View Markdown','Ver Markdown');raw.setAttribute('aria-pressed','false');
+   const pre=document.createElement('pre');pre.hidden=true;pre.textContent=asMarkdown(key,doc);
+   sheet.append(pre);
+   raw.onclick=()=>{
+    pause();
+    const show=pre.hidden;
+    Array.from(sheet.children).forEach(node=>node.hidden=node===pre?!show:show);
+    raw.setAttribute('aria-pressed',String(show));
+    raw.textContent=show?tr('Preview','Vista previa'):tr('View Markdown','Ver Markdown');
+   };
+   trail.append(raw);
+ }
+ preview.scrollTop=0;
+ sheet.classList.remove('activepage');void sheet.offsetWidth;sheet.classList.add('activepage');
+ byId('stepname').innerHTML=browsing?tr('Exploring freely','Exploración libre'):'<span>0'+(step+1)+' / 06</span>'+tour.stepNames[step];
+ byId('explanation').textContent=doc.description;
+ renderTree(focusPath,center);
+ paintControls();
+}
+function paintControls(){
+ byId('back').disabled=!browsing&&step===0;byId('forward').disabled=!browsing&&step===5;
+ play.innerHTML='<svg viewBox="0 0 18 18" width="16" height="16" fill="currentColor" aria-hidden="true">'+(timer?'<path d="M3 2h4v14H3zM11 2h4v14h-4z"/>':'<path d="M3 1 16 9 3 17Z"/>')+'</svg>'+
+  (timer?tr('Pause','Pausa'):step===5&&!browsing?tr('Replay','Repetir'):step&&!browsing?tr('Resume','Continuar'):tr('Play tour','Ver recorrido'));
+ steps.classList.toggle('running',!!timer);
+ Array.from(steps.children).forEach((btn,i)=>{
+   btn.classList.toggle('past',!browsing&&i<step);
+   if(i===step&&!browsing)btn.setAttribute('aria-current','step');else btn.removeAttribute('aria-current');
+ });
+}
+function pause(){clearTimeout(timer);timer=null;paintControls()}
+function advance(n,run=false){
+ clearTimeout(timer);timer=null;
+ step=Math.max(0,Math.min(5,n));browsing=false;opened.clear();reveal(tour.steps[step]);
+ if(run&&step<5)timer=setTimeout(()=>advance(step+1,true),7000);
+ showDocument(tour.steps[step],null,step>0);
+ if(step===0)navtree.scrollTop=0;
+}
+function setDemo(useCompany,n=0){
+ company=useCompany;tour=buildTour(company);
+ byId('ask').textContent=tour.ask;byId('workspace-name').innerHTML=icon(true)+tour.root;
+ all('#demo-mode button').forEach(btn=>btn.setAttribute('aria-pressed',String((btn.dataset.mode==='company')===company)));
+ steps.replaceChildren();
+ tour.stepNames.forEach((label,i)=>{
+  const btn=document.createElement('button');
+  btn.innerHTML='<span>0'+(i+1)+'</span>'+label;btn.setAttribute('aria-label',(i+1)+' · '+label);
+  btn.onclick=()=>advance(i);steps.append(btn);
+ });
+ const roles=byId('roles');roles.replaceChildren();
+ explainers.forEach(([name,key,desc])=>{
+  const row=document.createElement('div');row.className='legend-row';
+  row.append(lightButton(key.replace('@',tour.project).replace('~',tour.checkpoint),name,'role-link'),document.createTextNode(desc));roles.append(row);
+ });
+ advance(n);
+}
+function explore(path,source){
+ pause();browsing=true;
+ if(source==='tree'&&tour.children.has(path)&&opened.has(path)){
+  opened.delete(path);renderTree(path,false);paintControls();return;
+ }
+ const key=fileIn(path);
+ reveal(key);
+ showDocument(key,source==='tree'?path:null,source!=='tree');
+ if(source!=='tree')preview.focus({preventScroll:true});
+ if(source==='legend')byId('workspace').scrollIntoView({block:'start'});
+}
+navtree.onclick=e=>{const btn=e.target.closest('button');if(btn)explore(btn.dataset.path,'tree')};
+preview.onclick=e=>{const btn=e.target.closest('button');if(btn&&btn.hasAttribute('data-path'))explore(btn.dataset.path,'preview')};
+byId('roles').onclick=e=>{const btn=e.target.closest('button');if(btn)explore(btn.dataset.path,'legend')};
+byId('back').onclick=()=>advance(browsing?0:step-1);
+byId('forward').onclick=()=>advance(browsing?0:step+1);
+play.onclick=()=>{
+ if(timer){pause();return}
+ advance(browsing||step===5?0:step,true);
+ const panel=one('.forge');
+ if(panel.getBoundingClientRect().bottom>innerHeight||panel.getBoundingClientRect().top<0)
+  panel.scrollIntoView({block:'center',behavior:reduced.matches?'instant':'smooth'});
+};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+if('IntersectionObserver'in window)new IntersectionObserver(entries=>{
+ if(!entries[0].isIntersecting&&timer)pause()
+}).observe(byId('workspace'));
+function setSetup(useCompany){
+ all('#setup-mode button').forEach(btn=>btn.setAttribute('aria-pressed',String((btn.dataset.mode==='company')===useCompany)));
+ byId('setup-description').textContent=useCompany?
+ tr('Company setup adapts to your teams, projects and existing folders. Use a separate company root.','La instalación empresarial se adapta a tus equipos, proyectos y carpetas actuales. Usa una raíz exclusiva de la empresa.'):
+ tr('Choose personal areas such as Finances, Ventures and Travel. Start with the ones you need.','Elige áreas personales como Finanzas, Empresas y Viajes. Empieza con las que necesitas.');
+ byId('prompt').textContent=useCompany?
+ tr('Use OS Forge to build a company OS. Learn how our team works, which folders we use, who owns each area and what must be restricted. Propose a structure around our existing folders. Show where drafts, deliverables, decisions and history will go before writing. Keep originals in place. Complete one approved task, then test a fresh session without sharing the result path.','Usa OS Forge para crear un OS de empresa. Averigua cómo trabajamos, qué carpetas usamos, quién responde por cada área y qué debe ser privado. Propón una estructura basada en nuestras carpetas. Antes de escribir, muestra dónde irán los borradores, entregables, decisiones e historial. Conserva los originales. Completa un encargo autorizado y comprueba que otra sesión lo retoma sin darle la ruta.'):
+ tr('Use OS Forge to build my personal OS. Ask what I want to work on first, which folders I already use and what should stay private. Show me the proposed structure before building. Leave originals in place. Finish one task, link its sources and show me how to find it in a new chat.','Usa OS Forge para crear mi OS personal. Pregúntame en qué quiero trabajar, qué carpetas uso y qué debe quedar en privado. Enséñame la estructura antes de crearla. Conserva los originales. Completa una tarea, enlaza sus fuentes y muéstrame cómo retomarla en un chat nuevo.');
+ byId('copied').textContent='';
+}
+all('#setup-mode button').forEach(btn=>btn.onclick=()=>setSetup(btn.dataset.mode==='company'));
+all('#demo-mode button').forEach(btn=>btn.onclick=()=>{setDemo(btn.dataset.mode==='company');setSetup(company)});
+setDemo(company,/^[1-6]$/.test(params.get('step'))?Number(params.get('step'))-1:0);
+setSetup(params.get('setup')?params.get('setup')==='company':company);
+if(params.has('file')&&tour.docs.has(params.get('file')))explore(params.get('file'),'preview');
+if(params.get('view')==='md')byId('raw')?.click();
+langButton.onclick=()=>{
+ const u=new URL(location.href);
+ if(spanish)u.searchParams.delete('lang');else u.searchParams.set('lang','es');
+ u.searchParams.set('mode',company?'company':'personal');
+ u.searchParams.set('setup',one('#setup-mode [aria-pressed=true]').dataset.mode);
+ u.searchParams.set('step',step+1);
+ if(byId('raw')?.getAttribute('aria-pressed')==='true')u.searchParams.set('view','md');else u.searchParams.delete('view');
+ if(browsing)u.searchParams.set('file',currentKey);else u.searchParams.delete('file');
+ location.href=u.href;
+};
+function jumpTo(n){
+ setDemo(true,n);setSetup(true);
+ byId('workspace').scrollIntoView({block:'start'});byId('play').focus({preventScroll:true});
+}
+all('[data-doc]').forEach(a=>a.onclick=e=>{
  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
- e.preventDefault();
- const n=+el.dataset.doc;
- try{history.replaceState(null,'','#file-'+n)}catch{}
- showFile(n,el.closest('.caption')?'jump':el.closest('.sheets')?'source':'link');
-}));
-all('.document a').forEach(el=>el.addEventListener('click',()=>{const target=one(el.hash);if(target)target.open=true}));
-window.addEventListener('hashchange',()=>hashAction());
-hashAction(true);
+ e.preventDefault();jumpTo(Number(a.dataset.doc));try{history.replaceState(null,'','#workspace')}catch{}
+});
+if(/^#file-[0-5]$/.test(location.hash))jumpTo([0,0,2,4,3,3][+location.hash.slice(-1)]);
 one('#copy').onclick=async()=>{
  const p=one('#prompt');let ok=false;
  try{await navigator.clipboard.writeText(p.textContent);ok=true}catch{
