@@ -6,6 +6,12 @@ OS Forge is a skill that helps a person or a company organize work in ordinary f
 
 [Explore the company example](https://jtcorthorn.github.io/os-forge/?mode=company#workspace) · [Explore a personal OS](https://jtcorthorn.github.io/os-forge/?mode=personal#workspace) · [Español](#español) · [Download the complete ZIP](https://github.com/jtcorthorn/os-forge/releases/latest/download/os-forge.zip)
 
+## Browse procedures with Playbook Atlas
+
+[Download the single HTML file](https://raw.githubusercontent.com/jtcorthorn/os-forge/main/references/playbook-atlas.html) with Save As, then open it locally in a modern browser. Search for `receipt` and open **Close the month**. The four examples are fictional.
+
+Choose **Open Markdown files** to replace the examples with your own procedures. Try the five method files under `assets/blueprint/00_System/Playbooks/`. Start each file with `# Title`, optionally add a separate `System: Finance` line, then add steps under `##` headings. Files without a system appear under General. Markdown is shown as text. Files stay in the current tab. Reselect after changes. No server, login or installation required.
+
 ## Follow a question through the folders
 
 > What was the last façade design approved by the client, and what do we still need to do?

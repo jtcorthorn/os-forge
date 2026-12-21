@@ -2,6 +2,10 @@
 
 Only verified, reusable product changes belong here. Repository changes do not imply installation or activation in an owner's existing OS.
 
+## 2026-12-21 · Playbook Atlas
+
+Browse and search local Markdown procedures by system in a single offline HTML file. Includes four fictional examples.
+
 ## 2026-12-15 · v2.0.1
 
 - The [sample command](references/company.md) now resolves a sibling directory even when a restricted Windows host leaves parent segments in new paths. The installer and verifier use the same path check. The download links follow the latest release.

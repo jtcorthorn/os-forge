@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Playbook Atlas | OS Forge</title>
+<style>
+*{box-sizing:border-box}body{background:#10161b;color:#e9efef;font:17px/1.55 system-ui;margin:0 auto;padding:4vw;max-width:1300px}
+header,nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid #425152;padding-bottom:22px}
+h1,h2,h3{line-height:1.2;margin:10px 0}h1{letter-spacing:-.045em;font-size:clamp(30px,5vw,55px)}
+small,#status{color:#adbfca;font-size:15px}input,button{font:inherit;color:inherit;padding:10px 14px;border:1px solid #45565c;border-radius:7px;background:#1b252b;max-width:100%}button{cursor:pointer;text-align:left}
+button:hover,:focus-visible{outline:2px solid #9cf0cf}#load{background:#a8e5c7;color:#102820}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:20px;margin:28px 0}
+section{border-top:3px solid #a8e5c7;padding-top:10px;min-width:0;overflow-wrap:anywhere}
+section:nth-child(3n+2){border-color:#f4bf85}section:nth-child(3n){border-color:#94bfee}
+section button{width:100%;display:block;margin:9px 0}
+dialog{background:#19232a;color:inherit;border:1px solid #536c71;border-radius:10px;padding:24px;width:min(94vw,660px);max-height:86vh;overflow-wrap:anywhere}
+dialog::backdrop{background:#050c10cc}dialog button{position:sticky;top:0;float:right}
+p{white-space:pre-wrap}h3{margin-top:26px;color:#a8e5c7}input{width:min(100%,440px)}
+</style>
+<header><div><small>OS Forge / Local viewer</small><h1>Playbook Atlas</h1></div>
+<nav><button id="load">Open Markdown files</button><button id="demo">Reset demo</button></nav></header>
+<p>Choose a procedure to see its steps and checks. Selected files stay in this tab. Reopen the files to see edits.</p>
+<input id="files" hidden multiple type="file" accept=".md,text/markdown">
+<input id="filter" type="search" aria-label="Search playbooks and steps" placeholder="Search playbooks and steps">
+<p id="status" role="status"></p><main></main>
+<dialog><form method="dialog"><button>Close</button></form><article></article></dialog>
+<script>
+const $=s=>document.querySelector(s)
+const examples=[
+'# Select a venue\nSystem: Events\n## Define constraints\nRecord capacity, travel limits and accessibility requirements.\n## Compare quotes\nCheck total cost including setup.\n## Check\nConfirm the organizer approved a shortlist before contacting venues.',
+'# Run a rehearsal\nSystem: Events\n1. Test the microphones.\n2. Time the opening segment.\n3. Log any cue that needs a backup.',
+'# Close the month\nSystem: Finance\n## Match receipts\nCompare each receipt with the statement.\n## Resolve gaps\nAssign each missing receipt to an owner.\n## Check\nEvery line is matched or has a documented exception.',
+'# Review a supplier\nSystem: Purchasing\n## Gather evidence\nConfirm sample quality and delivery time.\n## Decide\nRecord who can approve the order and the next review date.'
+]
+function parse(text){
+ const title=text.match(/^#\s+(.+)$/m)?.[1]
+ if(!title)throw Error('Missing title')
+ const system=text.match(/^System:[ \t]*(.+)$/mi)?.[1]||'General'
+ return {title,system,text}
+}
+let books=[],source='',batch=0
+function add(parent,tag,value){
+ const el=document.createElement(tag)
+ el.textContent=value
+ parent.append(el)
+ return el
+}
+function read(book){
+ const article=$('article')
+ article.replaceChildren()
+ add(article,'small',book.system)
+ add(article,'h2',book.title)
+ for(const line of book.text.split(/\r?\n/)){
+  if(!line.trim()||/^# |^System:/i.test(line))continue
+  const heading=/^##+ /.test(line)
+  add(article,heading?'h3':'p',line.replace(/^##+ /,''))
+ }
+ $('dialog').showModal()
+}
+function render(){
+ const filter=$('#filter').value.trim().toLowerCase()
+ const matches=books.filter(b=>b.text.toLowerCase().includes(filter))
+ const map=new Map()
+ $('main').replaceChildren()
+ for(const book of matches){
+  if(!map.has(book.system)){
+   const group=add($('main'),'section','')
+   map.set(book.system,group)
+   add(group,'h2',book.system)
+  }
+  add(map.get(book.system),'button',book.title).onclick=()=>read(book)
+ }
+ $('#status').textContent=source+' · '+matches.length+' of '+books.length+' playbooks'
+}
+function reset(){
+ batch++
+ books=examples.map(parse)
+ source='Fictional examples'
+ $('#filter').value=''
+ render()
+}
+$('#load').onclick=()=>$('#files').click()
+$('#files').onchange=async e=>{
+ const token=++batch,files=[...e.target.files]
+ e.target.value=''
+ if(!files.length)return
+ try{
+  if(files.length>100||files.some(f=>!/[.]md$/i.test(f.name)||f.size>250000))throw Error()
+  const items=await Promise.all(files.map(async f=>parse(await f.text())))
+  if(token!==batch)return
+  books=items
+  source='Local files'
+  $('#filter').value=''
+  render()
+ }catch{
+  if(token===batch)$('#status').textContent='Could not load this selection. Use up to 100 .md files under 250 KB each, each with a # Title. Previous map retained.'
+ }
+}
+$('#filter').oninput=render
+$('#demo').onclick=reset
+reset()
+</script></html>
