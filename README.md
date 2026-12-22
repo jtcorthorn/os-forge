@@ -56,7 +56,7 @@ Ask the question above without giving the file path. Expect V2, a pending V3 and
 | [Supercriterio](assets/blueprint/00_System/Skills/supercriterio/SKILL.md) | [Change the approval time](https://jtcorthorn.github.io/os-forge/supercriterio/) to see which façade to present. | [Standalone ZIP](https://github.com/jtcorthorn/os-forge/releases/latest/download/supercriterio.zip) |
 | [OS Integrate](assets/blueprint/00_System/Skills/os-integrate/SKILL.md) | [Record what changed](https://jtcorthorn.github.io/os-forge/os-integrate/), who owns the next step and what to reuse. | [Standalone ZIP](https://github.com/jtcorthorn/os-forge/releases/latest/download/os-integrate.zip) |
 
-Both standalone skills work with a Markdown-reading assistant. Unzip one folder, point the assistant at its `SKILL.md`, then ask “Use Supercriterio” or “Close and integrate”. Neither requires Python or the full workspace.
+Both standalone skills work with a Markdown-reading assistant. Unzip one folder, point the assistant at its `SKILL.md`, then ask “Use Supercriterio” or “Close and integrate” (“Integra OS” in Spanish). OS Integrate checks the current work, the procedure, opportunities for reuse and lessons for next time. Neither requires Python or the full workspace.
 
 ## Getting started
 

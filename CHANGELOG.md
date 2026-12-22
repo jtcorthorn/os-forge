@@ -2,6 +2,12 @@
 
 Only verified, reusable product changes belong here. Repository changes do not imply installation or activation in an owner's existing OS.
 
+## 2026-12-22 · v2.1.0
+
+Open Playbook Atlas from the guide.
+
+Ask “Integra OS” to review artifacts, playbooks, reuse and lessons at the end of a session. Try the four checks in the River Pavilion example in English or Spanish.
+
 ## 2026-12-21 · Playbook Atlas
 
 Browse and search local Markdown procedures by system in a single offline HTML file. Includes four fictional examples.

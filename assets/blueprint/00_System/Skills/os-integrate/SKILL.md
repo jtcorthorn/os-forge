@@ -1,6 +1,6 @@
 ---
 name: os-integrate
-description: Close a work session when explicitly asked to “Close and integrate”, “Integrate into my OS”, “Integra al OS”, “Integra en OS”, “Reflexiona e integra” or use $os-integrate. Reconcile decisions, preserve verified work and turn corrections and successful techniques into reusable lessons. English by default, Spanish on request.
+description: Close a work session when explicitly asked to “Close and integrate”, “Integrate into my OS”, “Integra OS”, “Integra al OS”, “Integra en OS”, “Reflexiona e integra” or use $os-integrate. Reconcile decisions, preserve verified work and turn corrections and successful techniques into reusable lessons. English by default, Spanish on request.
 ---
 
 # OS Integrate
@@ -17,6 +17,17 @@ With no authorized writable destination, return a concise, ready-to-save note an
 
 - Compare the request with the verified outcome. Distinguish a suggestion, approval, attempt and confirmed result. Mark a decision superseded only when a later authoritative decision covers the same scope. Retain its source, date and rationale. A single edit does not establish a standing preference.
 - Reconcile each promise with later events. Close completed actions, advance items whose prerequisites arrived and retain genuine dependencies with a known owner and next event or agreed date. Label missing owners or dates as unknown. Never infer that a draft was sent or a tentative booking confirmed. Check the destination before retrying an uncertain action.
+
+## Four questions for every closure
+
+Ask these internally. Report only useful findings and open decisions.
+
+1. **Artifacts.** What did we produce? Check where the current version lives, who can use it and whether it is a draft or a final result.
+2. **Playbooks.** Which procedure did we use, change or discover? Compare its steps with the work. Should we reuse it, propose a revision or suggest a new playbook?
+3. **Reuse.** Could an artifact become a template or reference example? Check for an existing equivalent and keep private details in the original case.
+4. **Learning.** What should we do differently or repeat next time? Connect the recommendation to a result.
+
+A routine review may need no changes. Apply the evidence and approval rules below.
 
 ## Learn something useful, when the evidence supports it
 

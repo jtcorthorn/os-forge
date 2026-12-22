@@ -2,7 +2,7 @@
 
 **Use when** work crosses a session, operator or tool and progress depends on a reliable next step.
 
-For an explicit session close such as “Close and integrate” or “Integra al OS”, use [OS Integrate](../Skills/os-integrate/SKILL.md). Keep open actions visible. Write or close a checkpoint only when separately requested.
+For an explicit session close such as “Close and integrate”, “Integra OS” or “Integra al OS”, use [OS Integrate](../Skills/os-integrate/SKILL.md). Keep open actions visible. Write or close a checkpoint only when separately requested.
 
 **Requires** the owning area, current result, original evidence and approved scope. The current owner authorizes a handoff. The receiving operator checks access before accepting responsibility.
 
