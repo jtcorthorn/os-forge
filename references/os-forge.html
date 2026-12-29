@@ -417,11 +417,17 @@ html[lang="es"] #middle .big{font-size:79px}
  #sheet{padding:13px 14px}#sheet .bodycopy{line-height:1.32}#sheet .sheetlinks{margin-top:11px}
  .plates{margin:12px 0}.maplink{font-size:15px}#stepname{padding-top:10px}#explanation{padding-bottom:10px}
 }
+</style><style>
+header nav{flex-wrap:wrap;row-gap:0}
+#maintenance-link{white-space:nowrap;color:var(--blue)}
+@media(max-width:1000px){header nav{column-gap:14px}}
+@media(max-width:820px){header{flex-wrap:wrap;padding-top:8px;gap:0}header nav{width:100%;justify-content:space-between}header nav a[href="#workspace"]{display:inline-flex}header #lang{position:absolute;right:var(--edge);top:8px}.word{min-height:44px}}
+@media(max-width:560px){header nav{display:grid;grid-template-columns:auto 1fr auto;column-gap:8px}header nav a{font-size:14px}header nav a[href="#skills"]{grid-column:1;grid-row:1}#maintenance-link{grid-column:2/4;grid-row:1;justify-self:end}header nav a[href="#start"]{justify-self:center}header nav a[href^="https"]{justify-self:end}}
 </style></head>
 <body id="home">
 <a class="skip" href="#start">Skip to installation</a>
 <header><a href="#home" class="word"><svg aria-hidden="true" width="38" height="34" viewBox="0 0 38 34" fill="currentColor"><path d="m0 10 19-10 19 10-19 10zM0 14l19 10 19-10v5L19 29 0 19zM0 23l19 10v-1L0 22z"/></svg>OS Forge</a>
-<nav aria-label="Main"><a href="#workspace">Tour</a><a href="#skills">Skills</a><a href="#start">Get started</a><a href="https://github.com/jtcorthorn/os-forge">GitHub <span aria-hidden="true">↗</span></a><button id="lang" lang="es">Español</button></nav></header>
+<nav aria-label="Main"><a href="#workspace">Tour</a><a href="#skills">Skills</a><a id="maintenance-link" href="maintenance.html">Ultimate Maintenance</a><a href="#start">Get started</a><a href="https://github.com/jtcorthorn/os-forge">GitHub <span aria-hidden="true">↗</span></a><button id="lang" lang="es">Español</button></nav></header>
 <main>
 <section class="opening" aria-labelledby="title">
 <div class="intro">
@@ -521,7 +527,7 @@ html[lang="es"] #middle .big{font-size:79px}
 <div class="choices"><div><a data-skill="supercriterio" href="skills.html?skill=supercriterio">Think with Supercriterio</a><a href="https://github.com/jtcorthorn/os-forge/releases/latest/download/supercriterio.zip">Download ZIP</a></div>
 <div><a data-skill="os-integrate" href="skills.html?skill=os-integrate">Learn with OS Integrate</a><a href="https://github.com/jtcorthorn/os-forge/releases/latest/download/os-integrate.zip">Download ZIP</a></div>
 <div><a href="https://jtcorthorn.github.io/yokoten/">Amplify with Yokoten</a><a href="https://github.com/jtcorthorn/yokoten/archive/refs/tags/v1.0.1.zip">Download ZIP</a></div>
-<div><a href="maintenance.html">Ultimate Maintenance</a><a href="https://github.com/jtcorthorn/os-forge/releases/download/v2.2.0/os-maintenance.zip">Download ZIP</a></div></div></section>
+<div><a href="maintenance.html">Ultimate Maintenance</a><a href="https://github.com/jtcorthorn/os-forge/releases/download/v2.2.1/os-maintenance.zip">Download ZIP</a></div></div></section>
 <section class="explain methods" id="methods"><div><h2>Five playbooks<br>to start with.</h2><p>Choose what you want to do. Each playbook is a Markdown file you can change as you learn what works.</p><p><a href="playbook-atlas.html" id="atlas">Browse procedures with Playbook Atlas ↗</a></p></div>
 <div><details id="intake"><summary><span>01</span>Organize new material</summary><div class="inside"><p>Record where an original lives and connect it to the right project. Leave unresolved items in the inbox with a specific question.</p><a href="https://github.com/jtcorthorn/os-forge/blob/main/assets/blueprint/00_System/Playbooks/INTAKE.md">Read the playbook on GitHub ↗</a></div></details><details id="research"><summary><span>02</span>Answer a question with sources</summary><div class="inside"><p>Read the relevant files, show which passages support the answer and say what the evidence leaves open.</p><a href="https://github.com/jtcorthorn/os-forge/blob/main/assets/blueprint/00_System/Playbooks/RESEARCH.md">Read the playbook on GitHub ↗</a></div></details><details id="decide"><summary><span>03</span>Make a decision</summary><div class="inside"><p>Compare options against the same criteria. Save the decision, the reasons behind it and the next step.</p><a href="https://github.com/jtcorthorn/os-forge/blob/main/assets/blueprint/00_System/Playbooks/DECIDE.md">Read the playbook on GitHub ↗</a></div></details><details id="continue"><summary><span>04</span>Resume work or hand it over</summary><div class="inside"><p>Reopen the last result, check its sources and pick up the next action without replaying the whole conversation.</p><a href="https://github.com/jtcorthorn/os-forge/blob/main/assets/blueprint/00_System/Playbooks/CONTINUE.md">Read the playbook on GitHub ↗</a></div></details><details id="maintain"><summary><span>05</span>Maintain or recover the OS</summary><div class="inside"><p>Check the paths your assistant follows. Preserve local edits and test recovery on a separate copy before relying on a change.</p><a href="https://github.com/jtcorthorn/os-forge/blob/main/assets/blueprint/00_System/Playbooks/MAINTAIN.md">Read the playbook on GitHub ↗</a></div></details>
 <details><summary><span>+</span>Skills and specialist roles</summary><div class="inside"><p>Start with one assistant and a <a href="https://github.com/jtcorthorn/os-forge/blob/main/assets/blueprint/00_System/Skills/MAPA.md">library of methods</a> for research, writing, spreadsheets, presentations and more.</p><p>The <a href="https://github.com/jtcorthorn/os-forge/blob/main/assets/blueprint/00_System/Skills/agent-fleet/SKILL.md">Agent Fleet guide</a> helps you assign a specialist a recurring responsibility. Running a separate agent requires a compatible tool and your permission.</p></div></details></div>
@@ -1050,5 +1056,5 @@ one('#copy').onclick=async()=>{
  one('#copied').textContent=spanish?(ok?'Copiado.':'Texto seleccionado. Usa Copiar.'):(ok?'Copied.':'Text selected. Use Copy.');
 };
 </script><script>
-document.querySelector('a[href="maintenance.html"]').href=(location.protocol==='file:'||location.pathname.endsWith('.html')?'maintenance.html':'./ultimate-maintenance/')+(new URLSearchParams(location.search).get('lang')==='es'?'?lang=es':'');
+document.querySelectorAll('a[href="maintenance.html"]').forEach(link=>link.href=(location.protocol==='file:'||location.pathname.endsWith('.html')?'maintenance.html':'./ultimate-maintenance/')+(new URLSearchParams(location.search).get('lang')==='es'?'?lang=es':''));
 </script></body></html>

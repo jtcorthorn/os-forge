@@ -1,6 +1,6 @@
 # Update the skills in an existing OS
 
-Unzip v2.2.0 outside the OS. Keep a restorable copy and pause other writers. Run from the package directory. Replace ../MyOS with the real root containing _meta/forge-manifest.json. Never point at a parent containing multiple workspaces.
+Unzip v2.2.1 outside the OS. Keep a restorable copy and pause other writers. Run from the package directory. Replace ../MyOS with the real root containing _meta/forge-manifest.json. Never point at a parent containing multiple workspaces.
 
 ```sh
 python scripts/forge.py update --target "../MyOS"

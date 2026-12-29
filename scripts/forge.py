@@ -12,7 +12,7 @@ from pathlib import Path
 from urllib.parse import unquote
 
 FACTORY = Path(__file__).resolve().parents[1]
-VERSION = '2.2.0'
+VERSION = '2.2.1'
 STARTER_DOMAINS = ('10_Finances', '20_Ventures', '30_Projects', '40_Health',
                    '50_Learning', '60_Travel', '70_Records', '80_Library', '90_Archive')
 DOMAIN_LINK = re.compile(r'\[([^\]]+)\]\((\d{2}_[A-Za-z]+)/MAPA\.md\)')
@@ -132,7 +132,7 @@ def plan(config, target):
     old = manifest.get('files', {})
     scoped = config.get('_skills_update')
     if scoped:
-        previous_hashes = read_json(FACTORY/'assets/previous-skills.json', {})
+        previous_hashes = read_json(FACTORY/'scripts/previous-skills.json', {})
         old = {k:v for k,v in old.items() if k in expected}
     rows = []
     # Detect case-fold collisions even when running on a case-sensitive host.

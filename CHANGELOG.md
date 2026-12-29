@@ -2,6 +2,10 @@
 
 Only verified, reusable product changes belong here. Repository changes do not imply installation or activation in an owner's existing OS.
 
+## 2026-12-29 · v2.2.1
+
+Open Ultimate Maintenance from the homepage navigation in English or Spanish. Keep previous template hashes beside the updater so the neutral distribution check can package the repository. Existing v2.2.0 workspaces need no migration.
+
 ## 2026-12-29 · v2.2.0
 
 - Include Yokoten in personal and company builds. Extend os-maintenance with local inventory, delivery comparison and isolated restore checks.
