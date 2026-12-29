@@ -59,7 +59,7 @@ class FirstBuildTests(unittest.TestCase):
                 config["entry_language"] = language
             package = forge.render(config)
             self.assertIn(title, package["EMPIEZA_AQUI.md"].decode())
-            for name in ("supercriterio", "os-integrate"):
+            for name in ("supercriterio", "os-integrate", "yokoten", "os-maintenance"):
                 base = "00_System/Skills/" + name + "/"
                 source = Path(forge.FACTORY) / "assets/blueprint" / base
                 for item in ("SKILL.md", "README.md"):

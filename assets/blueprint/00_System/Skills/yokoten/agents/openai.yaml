@@ -1,0 +1,6 @@
+interface:
+  display_name: "Yokoten"
+  short_description: "Find and test a second use for a success"
+  default_prompt: "Use $yokoten to find a second use for this result, challenge the fit and suggest one reversible test."
+policy:
+  allow_implicit_invocation: false

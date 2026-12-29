@@ -2,6 +2,11 @@
 
 Only verified, reusable product changes belong here. Repository changes do not imply installation or activation in an owner's existing OS.
 
+## 2026-12-29 · v2.2.0
+
+- Include Yokoten in personal and company builds. Extend os-maintenance with local inventory, delivery comparison and isolated restore checks.
+- Preview skills-only updates without reconstructing owner configuration. Preserve deleted controls, block unmanaged collisions and archive replaced files.
+
 ## 2026-12-22 · v2.1.0
 
 Open Playbook Atlas from the guide.

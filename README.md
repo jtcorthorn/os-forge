@@ -1,5 +1,7 @@
 # OS Forge
 
+**v2.2.0** includes Yokoten and Ultimate Maintenance. [Update an existing OS safely / Actualizar un OS existente](references/update.md). Run the update command from the extracted package with Python 3.10+.
+
 **Your files. Your structure. Any AI.**
 
 OS Forge is a skill that helps a person or a company organize work in ordinary folders. It adds small Markdown maps and instructions so an assistant with file access can find the right source, save the result in the agreed place and pick up in a new session.
@@ -55,8 +57,10 @@ Ask the question above without giving the file path. Expect V2, a pending V3 and
 | [OS Forge](SKILL.md) | [Browse the folders](https://jtcorthorn.github.io/os-forge/#workspace) and follow the decision back to its source. | [Complete ZIP](https://github.com/jtcorthorn/os-forge/releases/latest/download/os-forge.zip) |
 | [Supercriterio](assets/blueprint/00_System/Skills/supercriterio/SKILL.md) | [Change the approval time](https://jtcorthorn.github.io/os-forge/supercriterio/) to see which façade to present. | [Standalone ZIP](https://github.com/jtcorthorn/os-forge/releases/latest/download/supercriterio.zip) |
 | [OS Integrate](assets/blueprint/00_System/Skills/os-integrate/SKILL.md) | [Record what changed](https://jtcorthorn.github.io/os-forge/os-integrate/), who owns the next step and what to reuse. | [Standalone ZIP](https://github.com/jtcorthorn/os-forge/releases/latest/download/os-integrate.zip) |
+| [Yokoten](assets/blueprint/00_System/Skills/yokoten/SKILL.md) | [Find a second use](https://jtcorthorn.github.io/yokoten/) | [Kit](https://github.com/jtcorthorn/yokoten/archive/refs/tags/v1.0.1.zip) |
+| [Ultimate Maintenance](assets/blueprint/00_System/Skills/os-maintenance/SKILL.md) | [Check a delivery](references/maintenance.html) | [Standalone ZIP](https://github.com/jtcorthorn/os-forge/releases/download/v2.2.0/os-maintenance.zip) |
 
-Both standalone skills work with a Markdown-reading assistant. Unzip one folder, point the assistant at its `SKILL.md`, then ask “Use Supercriterio” or “Close and integrate” (“Integra OS” in Spanish). OS Integrate checks the current work, the procedure, opportunities for reuse and lessons for next time. Neither requires Python or the full workspace.
+Supercriterio and OS Integrate work with a Markdown-reading assistant. Unzip one folder, point the assistant at its `SKILL.md`, then ask “Use Supercriterio” or “Close and integrate” (“Integra OS” in Spanish). OS Integrate checks the current work, the procedure, opportunities for reuse and lessons for next time. Neither requires Python or the full workspace.
 
 ## Getting started
 

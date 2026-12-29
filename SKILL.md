@@ -7,6 +7,10 @@ description: Build or extend a personal or company operating system from authori
 
 Build a personal or company OS around the owner's work. Use the bundled ICM Architect method to give their files, projects, businesses and routines clear routes, ownership and a way to grow.
 
+## Existing OS
+
+For an existing Forge workspace, read [the upgrade guide](references/update.md) first. Preview the skills update and show conflicts before applying. Never rebuild a customized workspace to install a method. Route “Aplica Yokoten” to [Yokoten](assets/blueprint/00_System/Skills/yokoten/SKILL.md) and “Ultimate Maintenance” to [OS maintenance](assets/blueprint/00_System/Skills/os-maintenance/SKILL.md).
+
 ## Start with a short setup conversation
 
 Identify whether the requested workspace is personal or belongs to a company. Reuse known answers. For routine work, read the existing entry, maps and project contract and skip setup. For a new workspace or a structural change, show the proposed folders and filing rules before writing. Use the owner's language, with English as the default and Spanish available.

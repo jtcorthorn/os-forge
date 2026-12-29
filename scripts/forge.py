@@ -12,7 +12,7 @@ from pathlib import Path
 from urllib.parse import unquote
 
 FACTORY = Path(__file__).resolve().parents[1]
-VERSION = '2.0.1+20261215'
+VERSION = '2.2.0'
 STARTER_DOMAINS = ('10_Finances', '20_Ventures', '30_Projects', '40_Health',
                    '50_Learning', '60_Travel', '70_Records', '80_Library', '90_Archive')
 DOMAIN_LINK = re.compile(r'\[([^\]]+)\]\((\d{2}_[A-Za-z]+)/MAPA\.md\)')
@@ -104,7 +104,7 @@ def render(config):
     if entry_language == 'en' and ('EMPIEZA_AQUI.md' in result or 'entry_language' in config):
         entry = (FACTORY / 'assets' / 'entries' / 'en.md').read_text(encoding='utf-8-sig')
         result['EMPIEZA_AQUI.md'] = entry.replace('{{OWNER}}', config['owner']).encode('utf-8')
-    if mode == 'company':
+    if mode == 'company' and not config.get('_skills_update'):
         render_company(result, config, entry_language)
     for relative, extra in config.get('append', {}).items():
         contained(blueprint, relative)
@@ -119,10 +119,21 @@ def render(config):
             result['00_System/Intake/MAPA.md'] = b'# Company intake\n\nNo source inventory was supplied at installation. Record new sources in their owning area. Read [the contract](CONTEXT.md).\n'
     return result
 
+def update_files(config):
+    files = render(config)
+    if not config.get('_skills_update'):
+        return files
+    return {k:v for k,v in files.items() if k.startswith('00_System/Skills/')}
+
+
 def plan(config, target):
-    expected = render(config)
+    expected = update_files(config)
     manifest = read_json(target / '_meta/forge-manifest.json', {'files': {}})
     old = manifest.get('files', {})
+    scoped = config.get('_skills_update')
+    if scoped:
+        previous_hashes = read_json(FACTORY/'assets/previous-skills.json', {})
+        old = {k:v for k,v in old.items() if k in expected}
     rows = []
     # Detect case-fold collisions even when running on a case-sensitive host.
     folded = {}
@@ -152,10 +163,18 @@ def plan(config, target):
                 state = 'unchanged'
             elif incoming == baseline:
                 state = 'kept-local'
+            elif scoped and baseline != previous_hashes.get(rel):
+                # A rendered append can be customized even when it matches the manifest.
+                state = 'conflict'
             elif current == baseline:
                 state = 'update'
             else:
                 state = 'conflict'
+        if scoped and state == 'add' and rel in old:
+            state = 'kept-local'
+        if (scoped and state == 'conflict' and rel in old and dest.is_file()
+                and config.get('_keep_local')):
+            state = 'kept-local'
         rows.append({'path': rel, 'action': state, 'current_sha256': current,
                      'incoming_sha256': incoming})
     for rel in sorted(set(old) - set(expected)):
@@ -233,7 +252,7 @@ def inspect_pending(target, expected, config, entry, manifest_hash):
         raise ValueError('Invalid recovery archive')
     rows = entry['rows']
     if (len(rows) != len(expected) or {r['path'] for r in rows} != set(expected)
-            or entry['manifest']['files'] != {p:{'sha256':sha(data)} for p, data in expected.items()}):
+            or {k:v for k,v in entry['manifest']['files'].items() if k in expected} != {p:{'sha256':sha(data)} for p, data in expected.items()}):
         raise ValueError('Recovery plan differs from the requested workspace')
     conflicts = []
     todo = []
@@ -269,7 +288,7 @@ def deploy(config, target, apply=False):
     resuming = pending_hash is not None
     if resuming:
         job = read_json(pending, {})
-        expected = render(config)
+        expected = update_files(config)
         conflicts, todo = inspect_pending(target, expected, config, job, baseline)
         rows = job['rows']
     else:
@@ -282,6 +301,9 @@ def deploy(config, target, apply=False):
     summary = {'target': str(target), 'version': VERSION, 'applied': False,
                'counts': counts, 'conflicts': conflicts, 'resuming': resuming, 'remaining': len(todo),
                'workspace_type': config.get('workspace_type', 'personal')}
+    if config.get('_skills_update'):
+        summary['changes'] = {r['path']:r['action'] for r in rows if r['action'] != 'unchanged'}
+        summary['scope'] = 'skills only'
     if conflicts:
         summary['blocked'] = 'No files changed this attempt. Resolve local or unmanaged conflicts before applying.'
         return summary
@@ -296,6 +318,10 @@ def deploy(config, target, apply=False):
                     'deployed_at': datetime.now().astimezone().isoformat(),
                     'files': {rel: {'sha256': sha(data)} for rel, data in expected.items()},
                     'retained_upstream_removals': sorted(set(previous.get('retained_upstream_removals', [])) | set(removals))}
+        if config.get('_skills_update'):
+            manifest = {**previous, 'skills_version':VERSION,
+                        'skills_updated_at':manifest['deployed_at'],
+                        'files':{**previous['files'], **manifest['files']}}
         active = [r for r in rows if r['path'] in expected]
         job = {'request': request_id(config, expected), 'baseline': baseline, 'manifest': manifest,
                'archive': unique_archive(target).relative_to(target).as_posix(),
@@ -336,9 +362,27 @@ def deploy(config, target, apply=False):
     if file_state(pending) != pending_hash:
         raise RuntimeError('Progress changed before completion')
     pending.unlink()
+    summary['archive'] = job['archive']
     summary.update(applied=True, verified_files=len(todo), remaining=0)
     return summary
 
+
+
+def update(target, apply=False, keep_local=False):
+    """Upgrade the shared library without rebuilding owner-specific areas."""
+    target = canonical_path(target)
+    for rel in (MANIFEST, JOURNAL, '_archive/forge'):
+        if contained(target, rel) != target / rel:
+            raise ValueError('Indirect control path. Review the workspace first.')
+    prior = read_json(target / MANIFEST, {})
+    files = prior.get('files', {})
+    if not prior.get('version') or '00_System/Skills/MAPA.md' not in files or 'MAPA.md' not in files:
+        raise ValueError('No supported Forge baseline. Preserve the OS and compare manually.')
+    config = {'owner':prior['owner'], 'workspace_type':prior.get('workspace_type','personal'),
+              '_skills_update':True, '_keep_local':keep_local}
+    # Company rendering normally needs the original area configuration.
+    # Skill templates are common across modes.
+    return deploy(config, target, apply)
 
 
 def verify(target):
@@ -384,7 +428,7 @@ def verify(target):
                 broken.append({'file':p.relative_to(target).as_posix(),'link':link})
     has_map = 'MAPA.md' in manifest['files']
     return {'target':str(target),'managed_files':len(manifest['files']), 'markdown_checked':len(docs),
-            'deployed_version':manifest.get('version'), 'checker_version':VERSION,
+            'deployed_version':manifest.get('version'), 'skills_version':manifest.get('skills_version',manifest.get('version')), 'checker_version':VERSION,
             'root_map_managed':has_map, 'source_currency':'not verified',
             'missing_managed':missing,'locally_modified':modified,'broken_links':broken,
             'outside_root_links':external,'unresolved_tokens':unresolved,'maps_over_60_lines':long_maps,
@@ -399,11 +443,23 @@ def main():
     d.add_argument('--config',type=Path,required=True)
     d.add_argument('--target',type=Path,required=True)
     d.add_argument('--apply',action='store_true')
+    u = sub.add_parser('update', help='Preview or apply a skills-only upgrade')
+    u.add_argument('--target', type=Path, required=True)
+    u.add_argument('--apply', action='store_true')
+    u.add_argument('--keep-local', action='store_true', help='Preserve all managed conflicts after review')
     v = sub.add_parser('verify')
     v.add_argument('--target',type=Path,required=True)
     args = parser.parse_args()
     try:
-        result = deploy(read_json(args.config,{}),args.target,args.apply) if args.command=='deploy' else verify(args.target)
+        if args.command == 'update':
+            result = update(args.target, args.apply, args.keep_local)
+        elif args.command == 'deploy':
+            config = read_json(args.config,{})
+            if '_skills_update' in config:
+                raise ValueError('Use the update command for library updates')
+            result = deploy(config,args.target,args.apply)
+        else:
+            result = verify(args.target)
     except ValueError as error:
         parser.error(str(error))
     print(json.dumps(result,ensure_ascii=False,indent=2))

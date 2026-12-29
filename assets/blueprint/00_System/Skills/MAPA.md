@@ -9,6 +9,7 @@ Status: packaged for the recipient OS. Verify discovery, loading and use on the 
 | Resolve supplier or forwarder correspondence within the owning case | [Supplier correspondence](supplier-correspondence/SKILL.md) |
 | Test the assumption that could reverse a choice | [Supercriterio](supercriterio/SKILL.md) on “Use Supercriterio” or “Aplica supercriterio”. [Delibera](delibera/SKILL.md) remains available. |
 | Close a session and learn from it | [OS Integrate](os-integrate/SKILL.md) on “Close and integrate” or “Reflexiona e integra”. A single save keeps the session open. |
+| Reuse a proven result elsewhere | [Yokoten](yokoten/SKILL.md) on “Apply Yokoten” or “Aplica Yokoten”. |
 | Retrieve web, social, developer, or media evidence | [Agent Reach](agent-reach/SKILL.md) (portable adapter) |
 | Research and trace claims to sources | [Evidence research](evidence-research/SKILL.md) |
 | Create a visual direction | [Visual design](visual-design/SKILL.md) |
@@ -19,7 +20,7 @@ Status: packaged for the recipient OS. Verify discovery, loading and use on the 
 | Capture knowledge or hand off work | [Knowledge capture](knowledge-capture/SKILL.md), [Task checkpoint](task-checkpoint/SKILL.md) |
 | Read unfamiliar formats or preserve extraction coverage | [Document access](document-access/SKILL.md) |
 | Discover and operate authorized ongoing improvement | [Continuous improvement](continuous-improvement/SKILL.md) |
-| Improve a skill or maintain an OS | [Skill improvement](skill-improvement/SKILL.md), [OS maintenance](os-maintenance/SKILL.md) |
+| Improve a skill or maintain an OS | [Skill improvement](skill-improvement/SKILL.md), [Ultimate Maintenance](os-maintenance/SKILL.md) |
 | Compare upstream skill content or verify actual runtime reads/use | [Skill maintenance](skill-maintenance/SKILL.md) (portable helper; explicit host coverage) |
 
 ## Runtime dependencies
